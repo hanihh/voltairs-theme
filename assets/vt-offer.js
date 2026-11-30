@@ -205,6 +205,10 @@ function initOffer(root) {
       if (price) price.textContent = money.format(t / 100);
       const orig = tier.querySelector('[data-vt-orig]');
       if (orig) orig.textContent = money.format((variant.price * q) / 100);
+      const per = tier.querySelector('[data-vt-per]');
+      const bags = Number(i.dataset.bags) || 0;
+      // Whole cents, rounded down, the same way the Liquid render does.
+      if (per && bags) per.textContent = money.format(Math.floor(t / bags) / 100);
       const unit = tier.querySelector('[data-vt-unit]');
       // Round to a whole cent the same way the Liquid render does.
       if (unit) unit.textContent = money.format(Math.round(t / q) / 100);

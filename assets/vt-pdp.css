@@ -639,3 +639,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vt-btn--claim::after { animation: none; display: none; }
 }
+
+.vt-offer__prices--per { flex-direction: column; align-items: flex-end; gap: 0; }
+.vt-offer__prices--per .vt-offer__price { font-size: 20px; line-height: 1.2; }
+.vt-offer__prices--per .vt-offer__price small { margin-left: 2px; font-size: 14px; font-weight: 600; }
+.vt-offer__total { font-size: 13px; color: #767676; font-variant-numeric: tabular-nums; }

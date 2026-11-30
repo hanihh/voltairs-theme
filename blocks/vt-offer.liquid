@@ -132,6 +132,11 @@
             assign t_off = t_full | minus: t_total | at_least: 0
           endif
           assign t_unit = t_total | times: 1.0 | divided_by: t_qty | round
+          assign t_bags = tier.unit_count.value | default: 0 | plus: 0
+          assign t_per = 0
+          if t_bags > 0
+            assign t_per = t_total | divided_by: t_bags
+          endif
         -%}
         <label class="vt-offer__tier" data-vt-tier>
           <input
@@ -140,6 +145,7 @@
             name="vt-offer-{{ vt_uid }}"
             value="{{ forloop.index }}"
             data-quantity="{{ t_qty }}"
+            {% if t_bags > 0 %}data-bags="{{ t_bags }}"{% endif %}
             data-discount-percent="{{ t_pct }}"
             data-discounted-units="{{ t_units }}"
             {% if t_gift_count > 0 %}data-gifts="{{ t_gifts_json | escape }}"{% endif %}
@@ -154,7 +160,7 @@
                   <span class="vt-offer__title">{{ tier.title.value | escape }}</span>
                   {%- if tier.badge.value != blank -%}
                     <span class="vt-offer__pill">{{ tier.badge.value | escape }}</span>
-                  {%- elsif t_off > 0 and t_qty > 1 -%}
+                  {%- elsif t_off > 0 and t_qty > 1 and t_bags == 0 -%}
                     <span class="vt-offer__pill">{{ block.settings.unit_prefix | escape }} <span data-vt-unit>{{ t_unit | money }}</span> {{ block.settings.unit_label | escape }}</span>
                   {%- endif -%}
                 </span>
@@ -163,14 +169,21 @@
                 {%- endif -%}
                 <span class="vt-offer__stock" data-vt-stock hidden>{{ block.settings.label_stock | escape }}</span>
               </span>
-              <span class="vt-offer__prices">
-                {%- if t_off > 0 -%}
-                  <s class="vt-offer__was" data-vt-orig>{{ t_full | money }}</s>
-                  <strong class="vt-offer__price vt-offer__price--sale" data-vt-price>{{ t_total | money }}</strong>
-                {%- else -%}
-                  <strong class="vt-offer__price" data-vt-price>{{ t_total | money }}</strong>
-                {%- endif -%}
-              </span>
+              {%- if t_bags > 0 -%}
+                <span class="vt-offer__prices vt-offer__prices--per">
+                  <strong class="vt-offer__price{% if t_off > 0 %} vt-offer__price--sale{% endif %}"><span data-vt-per>{{ t_per | money }}</span><small>{{ block.settings.per_label | escape }}</small></strong>
+                  <span class="vt-offer__total"><span data-vt-price>{{ t_total | money }}</span> {{ block.settings.total_label | escape }}</span>
+                </span>
+              {%- else -%}
+                <span class="vt-offer__prices">
+                  {%- if t_off > 0 -%}
+                    <s class="vt-offer__was" data-vt-orig>{{ t_full | money }}</s>
+                    <strong class="vt-offer__price vt-offer__price--sale" data-vt-price>{{ t_total | money }}</strong>
+                  {%- else -%}
+                    <strong class="vt-offer__price" data-vt-price>{{ t_total | money }}</strong>
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
             </span>
             {%- if t_gift_count > 0 -%}
               <span class="vt-offer__extras">
@@ -255,6 +268,8 @@
     { "type": "text", "id": "label_stock", "label": "Note when stock is too low for a tier", "default": "Not enough in stock" },
     { "type": "text", "id": "low_stock_text", "label": "Low stock note, [n] is the number left", "default": "Only [n] left in stock" },
     { "type": "range", "id": "low_stock_max", "label": "Show the note at or below", "min": 3, "max": 100, "step": 1, "default": 30 },
+    { "type": "text", "id": "per_label", "label": "Per-bag price: label after the amount", "default": "/bag" },
+    { "type": "text", "id": "total_label", "label": "Per-bag price: label after the total", "default": "total" },
     { "type": "text", "id": "save_prefix", "label": "Savings prefix", "default": "Save" },
     { "type": "text", "id": "gift_free_label", "label": "Gift price label", "default": "FREE" },
     { "type": "text", "id": "ribbon_gift", "label": "Ribbon: text for one gift", "default": "Free gift" },
