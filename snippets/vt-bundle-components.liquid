@@ -74,9 +74,6 @@
               <span class="vt-bundle__sub">{{ c_note | escape }}</span>
             {%- endif -%}
             {%- if vt_gift_mode and forloop.first -%}
-              {%- if c_val > item.final_line_price -%}
-                <s>{{ c_val | money }}</s>
-              {%- endif -%}
               <span class="vt-bundle__now">{{ item.final_line_price | money }}</span>
             {%- elsif vt_gift_mode -%}
               <s>{{ c_val | money }}</s>
@@ -104,17 +101,6 @@
     align-items: center;
     gap: 4px 8px;
     margin: 0;
-  }
-
-  .cart-items__details .vt-bundle__tag {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: rgb(from var(--color-foreground) r g b / 8%);
-    color: var(--color-foreground);
   }
 
   .vt-bundle__save {
