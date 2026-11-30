@@ -596,3 +596,10 @@
 /* The offer carries its own price and button: hide the plain ones while it shows. */
 .product-information:has(.vt-offer) product-price,
 .product-information:has(.vt-offer) .buy-buttons-block { display: none !important; }
+
+.vt-offer__low {
+  margin: var(--vt-s2) 0 0;
+  color: var(--vt-sale, #d10a0a);
+  font-size: var(--vt-fs-small);
+  font-weight: 600;
+}

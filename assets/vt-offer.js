@@ -185,6 +185,14 @@ function initOffer(root) {
       if (stock) stock.hidden = !(short || bundleOut);
       tier.classList.toggle('is-disabled', i.disabled);
     }
+    // Real stock only: variant.stock is null unless inventory is tracked and cannot be oversold.
+    const low = /** @type {HTMLElement | null} */ (root.querySelector('[data-vt-low]'));
+    if (low) {
+      const max = Number(low.dataset.max) || 0;
+      const show = variant.stock !== null && variant.stock > 0 && variant.stock <= max;
+      low.hidden = !show;
+      if (show) low.textContent = (low.dataset.text || '').replace('[n]', String(variant.stock));
+    }
     // Move off a disabled tier to the first one that still works.
     if (selected()?.disabled) {
       const ok = tiers.map(input).find((i) => !i.disabled);

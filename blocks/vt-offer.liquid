@@ -199,6 +199,14 @@
       {%- endfor -%}
     </fieldset>
 
+    <p
+      class="vt-offer__low"
+      data-vt-low
+      data-text="{{ block.settings.low_stock_text | escape }}"
+      data-max="{{ block.settings.low_stock_max }}"
+      hidden
+    ></p>
+
     <p class="vt-offer__error vt-small" data-vt-error role="status" hidden></p>
 
     <button class="vt-btn vt-btn--block" type="button" data-vt-cta>
@@ -224,6 +232,8 @@
     { "type": "text", "id": "label_done", "label": "Button label when added", "default": "Added" },
     { "type": "text", "id": "label_soldout", "label": "Button label when sold out", "default": "Sold out" },
     { "type": "text", "id": "label_stock", "label": "Note when stock is too low for a tier", "default": "Not enough in stock" },
+    { "type": "text", "id": "low_stock_text", "label": "Low stock note, [n] is the number left", "default": "Only [n] left in stock" },
+    { "type": "range", "id": "low_stock_max", "label": "Show the note at or below", "min": 3, "max": 100, "step": 1, "default": 30 },
     { "type": "text", "id": "save_prefix", "label": "Savings prefix", "default": "Save" },
     { "type": "text", "id": "gift_free_label", "label": "Gift price label", "default": "FREE" },
     { "type": "text", "id": "ribbon_gift", "label": "Ribbon: text for one gift", "default": "Free gift" },

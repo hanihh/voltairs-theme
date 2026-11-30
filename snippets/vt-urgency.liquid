@@ -3,32 +3,19 @@
 
   1. Sale countdown. Reads the shop metafield vtx.sale_ends_at. Shown only while that
      time is in the future and the cart is not empty. Empty or past: nothing shows.
-  2. Low stock. Shown for a line when its variant tracks inventory, cannot be
-     oversold, and 30 or fewer are left. The number is the real inventory.
+  Low stock is not shown here. It lives on the product page (vt-offer block).
 
   Nothing resets, nothing is invented.
 
   @param {object} cart - The cart
   @param {string} [label_sale] - Text before the countdown
-  @param {string} [label_stock] - Text for the low stock line, [n] is the number left
 {%- enddoc -%}
 
 {%- liquid
   assign l_sale = label_sale | default: 'Sale price ends in'
-  assign l_stock = label_stock | default: 'Only [n] left in stock'
   assign v_end = shop.metafields.vtx.sale_ends_at.value
   assign v_end_ts = v_end | date: '%s' | plus: 0
   assign v_now_ts = 'now' | date: '%s' | plus: 0
-  assign v_low = 0
-  for item in cart.items
-    if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny'
-      if item.variant.inventory_quantity > 0 and item.variant.inventory_quantity <= 30
-        if v_low == 0 or item.variant.inventory_quantity < v_low
-          assign v_low = item.variant.inventory_quantity
-        endif
-      endif
-    endif
-  endfor
 
   assign v_show_sale = false
   if cart.item_count > 0 and v_end != blank
@@ -36,23 +23,14 @@
       assign v_show_sale = true
     endif
   endif
-  assign v_show_any = v_show_sale
-  if cart.item_count > 0 and v_low > 0
-    assign v_show_any = true
-  endif
 -%}
 
-{%- if v_show_any -%}
+{%- if v_show_sale -%}
   <div class="vt-urgency" role="status">
-    {%- if v_show_sale -%}
-      <p class="vt-urgency__line">
-        <span>{{ l_sale | escape }}</span>
-        <time class="vt-urgency__clock" data-vt-countdown="{{ v_end_ts }}" datetime="{{ v_end | date: '%Y-%m-%dT%H:%M:%SZ' }}">{{ v_end | date: '%b %e, %l:%M %p' }}</time>
-      </p>
-    {%- endif -%}
-    {%- if v_low > 0 -%}
-      <p class="vt-urgency__line vt-urgency__line--stock">{{ l_stock | escape | replace: '[n]', v_low }}</p>
-    {%- endif -%}
+    <p class="vt-urgency__line">
+      <span>{{ l_sale | escape }}</span>
+      <time class="vt-urgency__clock" data-vt-countdown="{{ v_end_ts }}" datetime="{{ v_end | date: '%Y-%m-%dT%H:%M:%SZ' }}">{{ v_end | date: '%b %e, %l:%M %p' }}</time>
+    </p>
   </div>
 {%- endif -%}
 
