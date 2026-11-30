@@ -41,6 +41,8 @@
         class="cart-items spacing-style{% if block.settings.dividers %} cart-items--dividers{% endif %}"
         style="{%  render 'spacing-style', settings: block.settings %} --cart-items-gap:{{ block.settings.gap | append: "px" }};"
       >
+{%- render 'vt-urgency', cart: cart -%}
+
         <table
           class="cart-items__table"
           role="table"
@@ -197,6 +199,7 @@
                     </ul>
                   {% endif %}
 
+                  {%- if item.item_components.size == 0 -%}
                   <div>
                     {% if item.original_price != item.final_price %}
                       <span class="visually-hidden">{{ 'content.price_sale' | t }}</span>
@@ -224,6 +227,7 @@
                       {% endif %}
                     {% endif %}
                   </div>
+                  {%- endif -%}
                 </td>
                 <td
                   class="cart-items__quantity"
