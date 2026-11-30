@@ -610,7 +610,7 @@
         "text_kit_mq": {
           "type": "text",
           "settings": {
-            "text": "<p>1 Bag + 30W Pump</p>",
+            "text": "<p>1 Bag + USB-C Pump</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -791,6 +791,7 @@
     },
     "section_pdp_problem": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "The real cost",
       "settings": {
         "custom_liquid": "<section id=\"VoltairsTripSavings\" class=\"voltairs-trip-savings\" aria-labelledby=\"VoltairsTripSavingsTitle\">\n  <div class=\"voltairs-trip-savings__inner\">\n    <header class=\"voltairs-trip-savings__header\">\n      <p class=\"voltairs-trip-savings__eyebrow\">THE REAL COST</p>\n      <h2 id=\"VoltairsTripSavingsTitle\">What You Save in One Trip</h2>\n      <p>Skip the checked bag. Keep the space, money, time, and peace of mind.</p>\n    </header>\n    <div class=\"voltairs-trip-savings__grid\" role=\"list\">\n      <article class=\"voltairs-trip-savings__card\" role=\"listitem\">\n        <div class=\"voltairs-trip-savings__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 7.5h16v11H4zM9 7.5V5h6v2.5M8 11h8M12 7.5v11\"/></svg></div>\n        <p class=\"voltairs-trip-savings__label\">Space saved</p>\n        <p class=\"voltairs-trip-savings__value\">60%</p>\n        <p class=\"voltairs-trip-savings__note\">More room in the same carry-on.</p>\n      </article>\n      <article class=\"voltairs-trip-savings__card\" role=\"listitem\">\n        <div class=\"voltairs-trip-savings__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.5 8.5h-3.2a2 2 0 0 0 0 4h1.4a2 2 0 0 1 0 4H9.5M12 6.5v2M12 16.5v2\"/></svg></div>\n        <p class=\"voltairs-trip-savings__label\">Money saved</p>\n        <p class=\"voltairs-trip-savings__value\">$112</p>\n        <p class=\"voltairs-trip-savings__note\">One round-trip checked bag.</p>\n      </article>\n      <article class=\"voltairs-trip-savings__card\" role=\"listitem\">\n        <div class=\"voltairs-trip-savings__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg></div>\n        <p class=\"voltairs-trip-savings__label\">Time saved</p>\n        <p class=\"voltairs-trip-savings__value\">1h 45m+</p>\n        <p class=\"voltairs-trip-savings__note\">45m check-in + 1h carousel. A missing-bag claim can add ~4h.</p>\n      </article>\n      <article class=\"voltairs-trip-savings__card\" role=\"listitem\">\n        <div class=\"voltairs-trip-savings__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3.5 19 6v5.2c0 4.3-2.9 7.7-7 9.3-4.1-1.6-7-5-7-9.3V6z\"/><path d=\"m8.5 12 2.2 2.2 4.8-5\"/></svg></div>\n        <p class=\"voltairs-trip-savings__label\">Less stress</p>\n        <p class=\"voltairs-trip-savings__value voltairs-trip-savings__value--words\">Bag stays with you</p>\n        <p class=\"voltairs-trip-savings__note\">No check-in line. No missing luggage.</p>\n      </article>\n    </div>\n  </div>\n</section>\n<style>\n  #VoltairsTripSavings{--navy:#03275b;--ink:#14213d;--mist:#f3f5f8;--white:#fff;--gold:#fdc656;background:var(--mist);color:var(--ink);padding:58px 0 64px}\n  #VoltairsTripSavings .voltairs-trip-savings__inner{width:min(1160px,calc(100% - 40px));margin:0 auto}\n  #VoltairsTripSavings .voltairs-trip-savings__header{max-width:720px;margin:0 auto 28px;text-align:center}\n  #VoltairsTripSavings .voltairs-trip-savings__eyebrow{display:inline-block;margin:0 0 10px;padding:8px 11px;border-radius:10px;background:#e8edf5;color:var(--navy);font-size:.75rem;font-weight:800;letter-spacing:.08em;line-height:1}\n  #VoltairsTripSavings h2{margin:0;color:var(--navy);font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}\n  #VoltairsTripSavings .voltairs-trip-savings__header>p:last-child{margin:10px 0 0;color:#4a556d;font-size:1rem;line-height:1.45}\n  #VoltairsTripSavings .voltairs-trip-savings__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n  #VoltairsTripSavings .voltairs-trip-savings__card{min-height:230px;padding:24px 22px;border:1px solid rgba(3,39,91,.12);border-top:4px solid var(--navy);border-radius:18px;background:var(--white);box-shadow:0 12px 28px rgba(3,39,91,.06)}\n  #VoltairsTripSavings .voltairs-trip-savings__icon{display:grid;width:42px;height:42px;margin-bottom:20px;place-items:center;border-radius:12px;background:var(--navy);color:var(--gold)}\n  #VoltairsTripSavings .voltairs-trip-savings__icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}\n  #VoltairsTripSavings .voltairs-trip-savings__label{margin:0 0 6px;color:#697389;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}\n  #VoltairsTripSavings .voltairs-trip-savings__value{margin:0;color:var(--navy);font-size:clamp(2rem,3.1vw,2.75rem);font-weight:800;letter-spacing:-.04em;line-height:1}\n  #VoltairsTripSavings .voltairs-trip-savings__value--words{max-width:12ch;font-size:clamp(1.45rem,2vw,1.9rem);line-height:1.05}\n  #VoltairsTripSavings .voltairs-trip-savings__note{margin:13px 0 0;color:#4e596e;font-size:.92rem;line-height:1.45}\n  @media screen and (max-width:989px){#VoltairsTripSavings .voltairs-trip-savings__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n  @media screen and (max-width:549px){\n    #VoltairsTripSavings{padding:44px 0 48px}\n    #VoltairsTripSavings .voltairs-trip-savings__inner{width:min(100% - 28px,520px)}\n    #VoltairsTripSavings .voltairs-trip-savings__header{margin-bottom:22px;text-align:left}\n    #VoltairsTripSavings .voltairs-trip-savings__grid{grid-template-columns:1fr;gap:10px}\n    #VoltairsTripSavings .voltairs-trip-savings__card{display:grid;min-height:0;padding:18px;grid-template-columns:42px 1fr;column-gap:14px}\n    #VoltairsTripSavings .voltairs-trip-savings__icon{grid-row:1/4;margin:0}\n    #VoltairsTripSavings .voltairs-trip-savings__label,#VoltairsTripSavings .voltairs-trip-savings__value,#VoltairsTripSavings .voltairs-trip-savings__note{grid-column:2}\n    #VoltairsTripSavings .voltairs-trip-savings__value{font-size:1.8rem}\n    #VoltairsTripSavings .voltairs-trip-savings__value--words{font-size:1.35rem}\n    #VoltairsTripSavings .voltairs-trip-savings__note{margin-top:8px}\n  }\n</style>",
@@ -863,6 +864,7 @@
         "text_066",
         "voltairs_savings_calc_067"
       ],
+      "disabled": true,
       "name": "Savings calculator",
       "settings": {
         "content_direction": "column",
@@ -1106,6 +1108,7 @@
         "ai_gen_block_3e3bf49_063",
         "button_064"
       ],
+      "disabled": true,
       "name": "Comparison table",
       "settings": {
         "content_direction": "column",
@@ -1194,7 +1197,7 @@
                 "row_kit_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Solo order: 1 compression kit + 1 bonus travel bag.<br/><br/>Family order: 2 compression kits + 2 bonus travel bags + AI Travel Upgrade.<br/><br/>Each compression kit includes one 18.5″ × 11.8″ × 5.9″ vacuum travel bag and one multi-function air pump. The bag fits any carry-on and holds 8 to 10 days of clothes. The pump also inflates air mattresses and pool floats and works as a reading light or emergency torch.</p>",
+                    "text": "<p>Solo order: 1 compression kit + 1 bonus travel bag.<br/><br/>Family order: 2 compression kits + 2 bonus travel bags + AI Travel Upgrade.<br/><br/>Each compression kit includes one 18.5″ × 11.8″ × 5.9″ vacuum travel bag and one multi-function air pump. The bag fits most carry-ons and holds about 8 to 10 days of clothes, depending on the clothes. The pump also has nozzles for small inflatables and a built-in LED light.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1233,7 +1236,7 @@
                 "row_specs_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<ul><li>Bag size: 18.5\" &times; 11.8\" &times; 5.9\"</li><li>Capacity: 18 to 22 lb of clothing per bag</li><li>Compression: down to about 40% of original size, up to 60% space saved</li><li>Shell: anti-rip nylon with an IPX8 water-resistant coating</li><li>Closure: airtight zipper with a D-ring on both sides</li><li>Pump: 30W, USB-C rechargeable, built-in LED light, multiple nozzles</li></ul>",
+                    "text": "<ul><li>Bag size: 18.5\" × 11.8\" × 5.9\"</li><li>Compression: up to 60% space saved, depending on the fabric</li><li>Shell: nylon with a water-resistant coating. Water test: IPX8, 10 m deep for 1 hour</li><li>Closure: airtight zipper with a D-ring on both sides</li><li>Pump: USB-C rechargeable, 4.44 Wh battery, built-in LED light, multiple nozzles</li></ul>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1359,7 +1362,7 @@
                 "faq_wrinkle_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Compression presses clothes flat rather than crumpling them, so jeans, knits, and casual wear come out fine. Fold delicate shirts on top of the stack and give them a quick shake-out when you arrive.</p>",
+                    "text": "<p>Compression can crease some clothes. Pack jeans, knits and hoodies at the bottom. Put shirts flat on top. Shake shirts out when you arrive.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1437,7 +1440,7 @@
                 "faq_security_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Compression bags are allowed in both carry-on and checked luggage. A screener may still open your case and unzip a bag for a closer look, which happens with any densely packed item. If they do, the pump is right there with you, so re-compressing takes seconds.</p>",
+                    "text": "<p>Compression bags are allowed in carry-on and checked luggage. A screener may still open your bag for a closer look. If that happens, use the pump to make it flat again.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1476,7 +1479,7 @@
                 "faq_fit_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes. Each bag measures 18.5\" &times; 11.8\" &times; 5.9\" and compresses down to roughly 3\" thick, sized for standard carry-ons and backpacks. Your suitcase still needs to meet your airline's size rules; Voltairs just makes sure everything fits inside it.</p>",
+                    "text": "<p>Yes, in most cases. Each bag is 18.5\" × 11.8\" × 5.9\" before compression and fits standard carry-ons and backpacks. Your suitcase must still meet your airline's size rule.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1515,7 +1518,7 @@
                 "faq_sixty_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Honestly, no. Up to 60% is the maximum we measured, and the result depends on the fabric. Fluffy items that trap air, like sweaters, hoodies, and jackets, compress the most. Dense fabrics like denim compress less. Most mixed loads still shrink far beyond what rolling or packing cubes can do.</p>",
+                    "text": "<p>Honestly, no. Up to 60% is the maximum, and the result depends on the fabric. Air-filled items like sweaters, hoodies and jackets shrink most. Dense fabrics like denim shrink less.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1554,7 +1557,7 @@
                 "faq_pump_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>No. The 30W pump is USB-C rechargeable and doubles as an LED light. It deflates a full bag in seconds, and with the included nozzles it inflates air mattresses and pool floats too.</p>",
+                    "text": "<p>No. The pump charges by USB-C and has a built-in LED light. Its battery is 4.44 Wh. You can take it in your carry-on: the FAA limit is 100 Wh per battery.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1593,7 +1596,7 @@
                 "faq_howto_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Pack the bag, zip it shut, hold the pump against the valve, and wait a few seconds. That is the whole process, and the three steps above cover it. If anything is unclear once your kit arrives, email info@voltairs.com and a human will walk you through it.</p>",
+                    "text": "<p>Pack the bag and zip it shut. Hold the pump on the valve until the bag is flat. Press the bag lightly to push the air out. If anything is unclear, email info@voltairs.com and a person will help you.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1632,7 +1635,7 @@
                 "faq_capacity_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Up to 22 lb of clothing, roughly 8 to 10 days of outfits once compressed to about 40% of their original size. Each kit includes one bag and one 30W pump.</p>",
+                    "text": "<p>About 8 to 10 days of outfits after compression, depending on the clothes. Each kit has one bag and one pump.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1671,7 +1674,7 @@
                 "faq_guarantee_t": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Every kit comes with a 100-day money-back guarantee, counted from the day it is delivered. Take it on a real trip. If it does not save you the space and the fees, email info@voltairs.com and return it for a full refund. Kits bought with a discount are covered too.</p>",
+                    "text": "<p>Every kit has a 100-day money-back guarantee from the day of delivery, also at sale prices. Take it on a real trip. If it does not work for you, email info@voltairs.com to start a return. You pay return shipping, unless the item arrived damaged, defective or wrong.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
