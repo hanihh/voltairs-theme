@@ -7,6 +7,10 @@ import { CartAddEvent, CartUpdateEvent, ThemeEvents } from '@theme/events';
  * cart through Shopify automatic discounts (see docs/vt-offer-setup.md), so the
  * script checks that a gift really came out free and leaves it out when it did not.
  *
+ * A tier with a bundle product (metaobject field bundle_product) adds only that
+ * fixed bundle. The bundle holds the kits and the gifts as components, and its
+ * variant price is the price the card shows and checkout charges. No discount needed.
+ *
  * Gift rule travels on the gift cart lines, so no per-product config is needed:
  *   gift line:  _vt_gift = 'true', _vt_gift_for (product id), _vt_gift_min
  * Underscore properties stay out of the cart display but exist in cart.js.
@@ -151,27 +155,34 @@ function initOffer(root) {
   /** Total in cents for a tier at the current variant price. */
   const total = (/** @type {HTMLInputElement} */ i) => {
     const q = Number(i.dataset.quantity);
+    const full = variant.price * q;
+    // A bundle tier charges the bundle variant's own price, so the card shows exactly that.
+    const bundlePrice = Number(i.dataset.bundlePrice);
+    if (i.dataset.bundleVariant && bundlePrice > 0) return { total: bundlePrice, off: Math.max(0, full - bundlePrice) };
     // Shopify rounds a percentage discount down to the cent, so the card does too.
     const off = Math.floor((variant.price * Number(i.dataset.discountPercent) * Number(i.dataset.discountedUnits)) / 100);
-    return { total: variant.price * q - off, off };
+    return { total: full - off, off };
   };
 
   const render = () => {
     for (const tier of tiers) {
       const i = input(tier);
       const { total: t, off } = total(i);
+      const q = Number(i.dataset.quantity) || 1;
       const price = tier.querySelector('[data-vt-price]');
       const save = tier.querySelector('[data-vt-save-amt]');
       const stock = /** @type {HTMLElement | null} */ (tier.querySelector('[data-vt-stock]'));
       if (price) price.textContent = money.format(t / 100);
       const orig = tier.querySelector('[data-vt-orig]');
-      if (orig) orig.textContent = money.format((variant.price * Number(i.dataset.quantity)) / 100);
+      if (orig) orig.textContent = money.format((variant.price * q) / 100);
       const unit = tier.querySelector('[data-vt-unit]');
-      if (unit) unit.textContent = money.format(t / Number(i.dataset.quantity) / 100);
+      // Round to a whole cent the same way the Liquid render does.
+      if (unit) unit.textContent = money.format(Math.round(t / q) / 100);
       if (save) save.textContent = money.format(off / 100);
-      const short = variant.stock !== null && variant.stock < Number(i.dataset.quantity);
-      i.disabled = short || !variant.available;
-      if (stock) stock.hidden = !short;
+      const short = variant.stock !== null && variant.stock < q;
+      const bundleOut = Boolean(i.dataset.bundleVariant) && i.dataset.bundleAvailable === 'false';
+      i.disabled = short || bundleOut || !variant.available;
+      if (stock) stock.hidden = !(short || bundleOut);
       tier.classList.toggle('is-disabled', i.disabled);
     }
     // Move off a disabled tier to the first one that still works.
@@ -203,9 +214,13 @@ function initOffer(root) {
     if (ctaLabel) ctaLabel.textContent = root.dataset.labelBusy || idleLabel;
 
     const quantity = Number(pick.dataset.quantity) || 1;
+    const bundleId = Number(pick.dataset.bundleVariant) || 0;
     /** @type {{v: number, q: number}[]} */
-    const gifts = pick.dataset.gifts ? JSON.parse(pick.dataset.gifts) : [];
-    const items = [{ id: variant.id, quantity, properties: {} }];
+    const gifts = !bundleId && pick.dataset.gifts ? JSON.parse(pick.dataset.gifts) : [];
+    // A bundle tier adds one fixed bundle: the kits and gifts are its components.
+    const items = bundleId
+      ? [{ id: bundleId, quantity: 1, properties: {} }]
+      : [{ id: variant.id, quantity, properties: {} }];
     for (const gift of gifts) {
       items.push({
         id: gift.v,
@@ -217,6 +232,7 @@ function initOffer(root) {
     try {
       const sections = cartSectionIds().join(',');
       const data = await post(Theme.routes.cart_add_url, sections ? { items, sections } : { items });
+      let renderedSections = data.sections;
 
       // Every gift line has to come out at 0.00, or the discount is missing or not combining.
       let giftFailed = false;
@@ -231,14 +247,25 @@ function initOffer(root) {
         }
       }
 
+      // The add response rendered the cart before a gift was taken out. Render it again
+      // from the server cart, so the drawer never shows a line or total checkout drops.
+      if (giftFailed && sections) {
+        const fresh = await post(js(Theme.routes.cart_update_url), {
+          updates: {},
+          sections,
+          sections_url: window.location.pathname,
+        });
+        renderedSections = fresh.sections;
+      }
+
       if (ctaLabel) ctaLabel.textContent = root.dataset.labelDone || idleLabel;
       root.dispatchEvent(
         new CartAddEvent({}, root.id, {
           source: SOURCE_ID,
           productId,
-          variantId: String(variant.id),
-          itemCount: quantity,
-          sections: data.sections,
+          variantId: String(bundleId || variant.id),
+          itemCount: bundleId ? 1 : quantity,
+          sections: renderedSections,
         })
       );
       if (giftFailed) showError(root.dataset.errorGift || '');
