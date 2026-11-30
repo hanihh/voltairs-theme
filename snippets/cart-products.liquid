@@ -144,16 +144,7 @@
                   {% endif %}
 
                   {%- if item.item_components.size != 0 -%}
-                    <ul class="cart-items__bundle list-unstyled">
-                      {%- for component in item.item_components -%}
-                        <li>
-                          {{- component.title -}}
-                          {%- if component.quantity > 1 -%}
-                            <span> × {{ component.quantity }}</span>
-                          {%- endif -%}
-                        </li>
-                      {%- endfor -%}
-                    </ul>
+                    {% render 'vt-bundle-components', item: item %}
                   {%- endif -%}
 
                   {%- if item.product.has_only_default_variant == false
