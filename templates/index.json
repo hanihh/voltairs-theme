@@ -14,8 +14,8 @@
       "settings": {
         "eyebrow": "BLACK FRIDAY · ENDS DEC 1",
         "heading_1": "Our Biggest Sale |of the Year.",
-        "heading_2": "Up to 50% Off.",
-        "subheading": "Voltairs Kit + <b>FREE</b> extra bag + <b>FREE</b> AI Travel Planner",
+        "heading_2": "Up to 40% Off.",
+        "subheading": "Voltairs Kit + <strong>FREE</strong> extra bag + <strong>FREE</strong> AI Travel Planner",
         "product_image": "shopify://shop_images/vbf-bf2026-kit-cutout.webp",
         "product_size_mobile": 120,
         "product_x_mobile": 60,
@@ -252,8 +252,8 @@
         },
         "ai_gen_block_17c9414_011": {
           "type": "ai_gen_block_17c9414",
-          "disabled": true,
           "name": "Custom Text",
+          "disabled": true,
           "settings": {
             "text": "<p><strong>SEE THE DIFFERENCE</strong></p>",
             "text_color": "#03275b",
@@ -385,8 +385,8 @@
       "blocks": {
         "ai_gen_block_17c9414_065": {
           "type": "ai_gen_block_17c9414",
-          "disabled": true,
           "name": "Custom Text",
+          "disabled": true,
           "settings": {
             "text": "<p><strong>DO THE MATH</strong></p>",
             "text_color": "#03275b",
@@ -479,8 +479,8 @@
       "blocks": {
         "ai_gen_block_17c9414_060": {
           "type": "ai_gen_block_17c9414",
-          "disabled": true,
           "name": "Custom Text",
+          "disabled": true,
           "settings": {
             "text": "<p><strong>COMPARE</strong></p>",
             "text_color": "#03275b",
@@ -1628,8 +1628,8 @@
               "blocks": {
                 "ai_gen_block_17c9414_078": {
                   "type": "ai_gen_block_17c9414",
-          "disabled": true,
                   "name": "Custom Text",
+                  "disabled": true,
                   "settings": {
                     "text": "<p><strong>THE COMPLETE KIT</strong></p>",
                     "text_color": "#03275b",
