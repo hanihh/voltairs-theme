@@ -10,9 +10,9 @@ function tick() {
   for (const el of document.querySelectorAll('[data-vt-countdown]')) {
     const left = Number(el.dataset.vtCountdown) - now;
     if (left <= 0) {
-      const box = el.closest('.vt-urgency');
+      const box = el.closest('.vt-urgency, [data-vt-urgency]');
       el.closest('.vt-urgency__line')?.remove();
-      if (box && !box.querySelector('.vt-urgency__line')) box.remove();
+      if (box && (box.hasAttribute('data-vt-urgency') || !box.querySelector('.vt-urgency__line'))) box.remove();
       continue;
     }
     const d = Math.floor(left / 86400);

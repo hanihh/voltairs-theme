@@ -598,8 +598,44 @@
 .product-information:has(.vt-offer) .buy-buttons-block { display: none !important; }
 
 .vt-offer__low {
-  margin: var(--vt-s2) 0 0;
+  margin: 8px 0 0;
   color: var(--vt-sale, #d10a0a);
   font-size: var(--vt-fs-small);
   font-weight: 600;
+}
+
+.vt-offer__sale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin: 16px 0 8px;
+  font-size: var(--vt-fs-small);
+}
+
+.vt-offer__clock {
+  color: var(--vt-sale, #d10a0a);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One sheen across the button when the page loads while the sale runs. */
+.vt-btn--claim { position: relative; overflow: hidden; }
+
+.vt-btn--claim::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 30%), transparent);
+  transform: skewX(-20deg);
+  animation: vt-sheen 1.1s ease-out 0.8s 1 both;
+  pointer-events: none;
+}
+
+@keyframes vt-sheen {
+  to { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-btn--claim::after { animation: none; display: none; }
 }
