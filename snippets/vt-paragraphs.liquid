@@ -1,0 +1,12 @@
+{%- doc -%}
+  Renders multi-line text as paragraphs (one <p> per non-blank line), escaped.
+  Stored text is output exactly as stored.
+
+  @param {string} text - the text to render
+  @param {string} [class] - optional class for each <p>
+{%- enddoc -%}
+{%- assign vt_p_lines = text | escape | newline_to_br | split: '<br />' -%}
+{%- for line in vt_p_lines -%}
+  {%- assign vt_p_line = line | strip -%}
+  {%- if vt_p_line != blank -%}<p{% if class != blank %} class="{{ class }}"{% endif %}>{{ vt_p_line }}</p>{%- endif -%}
+{%- endfor -%}

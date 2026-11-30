@@ -22,14 +22,13 @@
 >
   <div class="{{ cart_summary_inner_class }}">
     <div class="cart__summary-brand">
-      <p>Carry-on checkout</p>
-      <h2>Ready for takeoff.</h2>
+      <h2>Order summary</h2>
     </div>
     {% render 'cart-summary' %}
     <ul class="cart__assurances" role="list">
-      <li><span aria-hidden="true">✓</span> Free US shipping</li>
-      <li><span aria-hidden="true">✓</span> 100-day money-back guarantee</li>
-      <li><span aria-hidden="true">✓</span> 2 business days processing, then 6 to 10 in transit</li>
+      <li><svg class="cart__assurance-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Free US shipping</li>
+      <li><svg class="cart__assurance-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> 100-day money-back guarantee</li>
+      <li><svg class="cart__assurance-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> 2 business days processing, then 6 to 10 in transit</li>
     </ul>
   </div>
 </div>
@@ -49,10 +48,8 @@
   }
 
   .voltairs-cart .cart__summary-inner {
-    border-block-start: 0.4rem solid var(--voltairs-amber);
     border-radius: 1.5rem;
     background: var(--voltairs-navy);
-    box-shadow: 0 1.5rem 3.5rem rgb(3 39 91 / 16%);
   }
 
   .voltairs-cart .cart__summary-brand {
@@ -61,24 +58,13 @@
     border-block-end: 1px solid rgb(239 238 235 / 20%);
   }
 
-  .voltairs-cart .cart__summary-brand p {
-    margin: 0 0 0.55rem;
-    color: var(--voltairs-amber);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
   .voltairs-cart .cart__summary-brand h2 {
     margin: 0;
     color: var(--voltairs-cream);
     font-family: var(--font-body--family);
-    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.2;
   }
 
   .voltairs-cart .cart__assurances {
@@ -89,7 +75,7 @@
     padding: 1.1rem 0 0;
     border-block-start: 1px solid rgb(239 238 235 / 20%);
     color: rgb(239 238 235 / 78%);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     line-height: 1.35;
     list-style: none;
   }
@@ -100,17 +86,15 @@
     align-items: center;
   }
 
-  .voltairs-cart .cart__assurances span {
-    display: inline-grid;
+  .voltairs-cart .cart__assurance-icon {
     flex: 0 0 1.15rem;
     width: 1.15rem;
     height: 1.15rem;
-    place-items: center;
-    border-radius: 999px;
-    background: var(--voltairs-amber);
-    color: var(--voltairs-navy);
-    font-size: 0.7rem;
-    font-weight: 800;
+    fill: none;
+    stroke: var(--voltairs-cream);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .voltairs-cart .cart__checkout-button {
@@ -131,6 +115,12 @@
   .voltairs-cart .cart__tax-note,
   .voltairs-cart .cart__installments {
     color: rgb(239 238 235 / 68%);
+  }
+
+  /* The base theme paints this link with the dark link color, which vanishes on navy. */
+  .voltairs-cart .cart__tax-note a {
+    color: inherit;
+    text-decoration: underline;
   }
 
   .voltairs-cart .cart-actions,

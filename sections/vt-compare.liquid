@@ -1,0 +1,64 @@
+{%- assign vt_rows = product.metafields.vtx.compare_rows.value -%}
+{%- assign vt_heads = product.metafields.vtx.compare_headers.value -%}
+{%- if vt_rows.size > 0 -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="vt-sec__inner">
+      {%- if section.settings.heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      <div class="vt-table-wrap" role="region" aria-labelledby="vt-h-{{ section.id }}" tabindex="0">
+        <table class="vt-table">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">{{ section.settings.first_column_label | escape }}</span></th>
+              {%- for head in vt_heads limit: 3 -%}
+                <th scope="col"{% if forloop.first %} class="vt-table__hi"{% endif %}>{{ head | escape }}</th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in vt_rows -%}
+              <tr>
+                <th scope="row">{{ row.label.value | escape }}</th>
+                <td class="vt-table__hi">{{ row.col_a.value | escape }}</td>
+                <td>{{ row.col_b.value | escape }}</td>
+                <td>{{ row.col_c.value | escape }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VT Compare",
+  "tag": "section",
+  "class": "vt-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why not the other options?"
+    },
+    {
+      "type": "text",
+      "id": "first_column_label",
+      "label": "Hidden label for first column (screen readers)",
+      "default": "Feature"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VT Compare"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,429 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 12,
+            "large_first_image": true,
+            "icons_style": "arrows_large",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "hint",
+            "thumbnail_position": "left",
+            "thumbnail_width": 47,
+            "aspect_ratio": "adapt",
+            "media_radius": 7,
+            "extend_media": false,
+            "constrain_to_viewport": true,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 7,
+            "sticky_details_desktop": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 3,
+            "padding-block-end": 16,
+            "padding-inline-start": 5,
+            "padding-inline-end": 5
+          },
+          "blocks": {
+            "custom_liquid_aEtyWt": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n  var price = document.querySelector('PRICE_SELECTOR');\n  if (!price) return;\n  function painted() {\n    return document.querySelector('.bx-widget-container, .bx-offers');\n  }\n  if (painted()) { price.style.display = 'none'; return; }\n  var obs = new MutationObserver(function () {\n    if (painted()) { price.style.display = 'none'; obs.disconnect(); }\n  });\n  obs.observe(document.body, { childList: true, subtree: true });\n  setTimeout(function () { obs.disconnect(); }, 15000);\n});\n</script>\n<style>.product-information:has(.bx-widget .bx-offer) product-price { display: none !important; }</style>\n<style>.product-information:has(.bx-widget .bx-offer) .shopify-payment-button, .product-information:has(.bx-widget .bx-offer) shopify-accelerated-checkout { display: none !important; }</style>"
+              },
+              "blocks": {}
+            },
+            "heading_m7KmQQ": {
+              "type": "text",
+              "name": "Title",
+              "settings": {
+                "text": "<h1>{{ closest.product.title }}</h1>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-heading--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground-heading)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "custom_liquid_RFAUMb": {
+              "type": "custom-liquid",
+              "name": "Code - Back to Top",
+              "settings": {
+                "custom_liquid": "<a name=\"productinfo\"> </a>"
+              },
+              "blocks": {}
+            },
+            "vt_benefits": {
+              "type": "vt-benefits",
+              "settings": {},
+              "blocks": {}
+            },
+            "vt_notice": {
+              "type": "vt-notice",
+              "settings": {},
+              "blocks": {}
+            },
+            "price_a7krng": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": true,
+                "show_tax_info": false,
+                "type_preset": "custom",
+                "width": "fit-content",
+                "alignment": "left",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.25rem",
+                "line_height": "tight",
+                "letter_spacing": "tight",
+                "case": "uppercase",
+                "color": "var(--color-foreground-heading)",
+                "padding-block-start": 5,
+                "padding-block-end": 1,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "disabled": true,
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": true,
+                "alignment": "left",
+                "padding-block-start": 12,
+                "padding-block-end": 12,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "voltairs_preorder_offers_WVpQXg": {
+              "type": "voltairs-preorder-offers",
+              "name": "Voltairs pre-order offers",
+              "disabled": true,
+              "settings": {
+                "modes_legend": "Choose a product version",
+                "mode_now_enabled": false,
+                "mode_now_label": "V1 \u00b7 Original version",
+                "mode_now_sub": "Ships within 2 business days",
+                "mode_now_locked_note": "Out of stock",
+                "mode_now_ship_text": "Estimated delivery in 2 to 4 business days.",
+                "mode_pre_label": "V2 \u00b7 Upgraded version",
+                "mode_pre_sub": "Pre-order \u00b7 Estimated delivery: 10 business days",
+                "mode_pre_badge": "",
+                "modes_note": "",
+                "upgrades_enabled": true,
+                "upgrade_1_name": "Easier to zip and seal",
+                "upgrade_2_name": "More room while still fitting carry-ons and backpacks",
+                "upgrade_3_name": "Holds compression longer",
+                "upgrade_4_name": "Better water resistance",
+                "ship_min_days": 5,
+                "ship_max_days": 14,
+                "delivery_icon": "truck",
+                "shipping_highlight": "Free US shipping.",
+                "shipping_was": "",
+                "ship_fallback_text": "Tracking lands in your inbox the moment it ships.",
+                "offer_1_variant": "",
+                "offer_1_qty": 1,
+                "offer_1_units": 1,
+                "offer_1_title": "1 Kit",
+                "offer_1_contents": "1 bag + 1 air pump",
+                "offer_1_sub": "One traveler, one carry-on",
+                "offer_1_flag": "",
+                "offer_2_variant": "",
+                "offer_2_qty": 2,
+                "offer_2_units": 2,
+                "offer_2_title": "2 Kits",
+                "offer_2_contents": "2 bags + 2 air pumps",
+                "offer_2_sub": "Best for families \u00b7 Free planner included",
+                "offer_2_flag": "",
+                "offer_2_discount_percent": 0,
+                "offer_2_fixed_total": "159.99",
+                "offer_2_save_label": "Save {pct}%",
+                "default_offer": "1",
+                "per_unit_word": "per kit",
+                "addon_enabled": true,
+                "addon_product": "voltairs-ai-travel-planner-digital-bonus",
+                "addon_paid_variant": "",
+                "addon_free_product": "",
+                "addon_free_variant": "",
+                "addon_free_with": "2",
+                "addon_default_checked": false,
+                "addon_eyebrow_free": "Free bonus with 2 Kits",
+                "addon_eyebrow_paid": "Optional digital add-on",
+                "addon_free_word": "Included free",
+                "addon_paid_price_suffix": "with 1 Kit",
+                "addon_promo_text": "Included free when you choose 2 Kits",
+                "addon_promo_action": "Choose 2 Kits",
+                "addon_title": "Smart Travel Planner",
+                "addon_sub": "80+ pages that help your AI plan the full trip, find smarter ways to save, and guide you before and during it.",
+                "providers_label": "Works with",
+                "provider_logo_height": 20,
+                "provider_1_name": "ChatGPT",
+                "provider_1_logo": "shopify://shop_images/ChatGPT-Logo.png",
+                "provider_2_name": "Gemini",
+                "provider_2_logo": "shopify://shop_images/gemini-google-icon-symbol-logo-free-png.webp",
+                "provider_3_name": "Claude",
+                "provider_3_logo": "shopify://shop_images/Claude_AI_symbol_svg.webp",
+                "provider_4_name": "Grok",
+                "provider_4_logo": "shopify://shop_images/grok-ai-icon.png",
+                "providers_suffix": "+ more",
+                "addon_icon": "map_pin",
+                "addon_link": "",
+                "addon_link_label": "See how the planner works",
+                "addon_badge": "Voltairs exclusive",
+                "details_label": "See how it helps",
+                "details_col_without": "Planning on your own",
+                "details_col_with": "With the planner",
+                "details_rows": "Hours jumping between travel sites and reviews|Helps your AI research Reddit, Tripadvisor and travel sites for useful traveler insights\nEasy to miss better deals and hidden costs|Compares the real trip cost and recommends smarter ways to save\nGeneric itineraries that do not fit you|Builds a complete plan around your dates, budget, interests and travel style\nReplanning alone when plans change|Helps you decide what to do next before and during your trip",
+                "cta_label": "Pre-order {offer}",
+                "cta_label_express": "Order {offer} now",
+                "cta_addon_paid_suffix": "+ Planner",
+                "cta_addon_free_suffix": "+ Free Planner",
+                "cta_label_busy": "Adding",
+                "cta_label_done": "Added to cart",
+                "trust_line": "Secure checkout. 100-day money-back guarantee, so you can take it on a real trip first.",
+                "offers_legend": "Choose a bundle",
+                "show_stock": false,
+                "stock_threshold": 30,
+                "stock_text": "",
+                "stock_dot_color": "#c2571c",
+                "nudge_text": "",
+                "nudge_action": "Switch",
+                "property_name": "Fulfilment",
+                "property_value": "Pre-order",
+                "property_value_express": "Express",
+                "dispatch_property_name": "Expected batch arrival",
+                "surface_color": "#ffffff",
+                "text_color": "#03275b",
+                "muted_color": "#5a6c85",
+                "border_color": "#d6dbe3",
+                "accent_color": "#fdc656",
+                "accent_text_color": "#03275b",
+                "error_color": "#b3261e",
+                "corner_radius": 14
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": false,
+                "show_pickup_availability": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "vt_checklist": {
+              "type": "vt-checklist",
+              "settings": {},
+              "blocks": {}
+            },
+            "payment_icons": {
+              "type": "payment-icons",
+              "settings": {
+                "gap": 8,
+                "horizontal_alignment": "flex-start",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "vt_offer": {
+              "type": "vt-offer",
+              "settings": {},
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "custom_liquid_aEtyWt",
+            "heading_m7KmQQ",
+            "custom_liquid_RFAUMb",
+            "vt_benefits",
+            "vt_notice",
+            "price_a7krng",
+            "variant_picker_R3rGDr",
+            "vt_offer",
+            "voltairs_preorder_offers_WVpQXg",
+            "buy_buttons_eYQEYi",
+            "vt_checklist",
+            "payment_icons"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": true,
+        "limit_details_width": false,
+        "gap": 20,
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c",
+        "padding-block-start": 7,
+        "padding-block-end": 10
+      }
+    },
+    "vt_proof_media": {
+      "type": "vt-proof-media",
+      "settings": {
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      },
+      "blocks": {
+        "voltairs_compare_slider_014": {
+          "type": "voltairs-compare-slider",
+          "settings": {
+            "before_image": "shopify://shop_images/14.png",
+            "after_image": "shopify://shop_images/voltairs-after-packed_f82489dd-d8bc-4b8a-b1ad-63adecb3e517.png",
+            "before_label": "10 days of clothes",
+            "after_label": "One Voltairs carry-on",
+            "start_position": 50,
+            "aspect": "16 / 9",
+            "max_width": 1000,
+            "corner_radius": 25,
+            "handle_color": "#03275b",
+            "sweep_on_view": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "voltairs_compare_slider_014"
+      ]
+    },
+    "vt_steps": {
+      "type": "vt-steps",
+      "settings": {
+        "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
+      }
+    },
+    "vt_specs": {
+      "type": "vt-specs",
+      "settings": {
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      }
+    },
+    "vt_fit": {
+      "type": "vt-fit",
+      "settings": {
+        "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
+      }
+    },
+    "vt_compare": {
+      "type": "vt-compare",
+      "settings": {
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      }
+    },
+    "vt_reviews": {
+      "type": "vt-reviews",
+      "settings": {
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      }
+    },
+    "vt_faq": {
+      "type": "vt-faq",
+      "settings": {
+        "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
+      }
+    },
+    "vt_guarantee": {
+      "type": "vt-guarantee",
+      "settings": {
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      }
+    },
+    "vt_cross_sell": {
+      "type": "vt-cross-sell",
+      "settings": {
+        "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "vt_proof_media",
+    "vt_steps",
+    "vt_specs",
+    "vt_fit",
+    "vt_compare",
+    "vt_reviews",
+    "vt_faq",
+    "vt_guarantee",
+    "vt_cross_sell"
+  ]
+}

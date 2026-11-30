@@ -1,0 +1,29 @@
+{%- doc -%}
+  vt-notice: product metafield vtx.notice (multi-line text) in a highlighted box.
+  Renders nothing when blank.
+{%- enddoc -%}
+{%- assign vt_notice = closest.product.metafields.vtx.notice.value -%}
+{%- if vt_notice != blank -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <div class="vt-notice" role="note" {{ block.shopify_attributes }}>
+    {%- assign vt_lines = vt_notice | escape | newline_to_br | split: '<br />' -%}
+    {%- for line in vt_lines -%}
+      {%- assign vt_line = line | strip -%}
+      {%- if vt_line != blank -%}<p>{{ vt_line }}</p>{%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "VT Notice",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Reads product metafield vtx.notice. Renders nothing when empty."
+    }
+  ],
+  "presets": [{ "name": "VT Notice" }]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+{%- comment -%}
+  Loads assets/vt-offer.js on every page. The script cleans up free gifts when the kit
+  quantity in the cart drops below the tier that earned them, from any page or the drawer.
+  It does nothing unless a gift line added by the vt-offer block is in the cart.
+{%- endcomment -%}
+<script
+  src="{{ 'vt-offer.js' | asset_url }}"
+  type="module"
+></script>

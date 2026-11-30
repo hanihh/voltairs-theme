@@ -1,0 +1,47 @@
+{%- assign vt_video = product.metafields.vtx.proof_video.value -%}
+{%- assign vt_slider = product.metafields.vtx.show_slider.value -%}
+{%- if vt_video != blank or vt_slider == true -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="vt-sec__inner">
+      {%- if section.settings.heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if vt_video != blank -%}
+        {{ vt_video | video_tag: controls: true, autoplay: false, muted: false, loop: false, playsinline: true, preload: 'none', image_size: '1100x', class: 'vt-video' }}
+      {%- endif -%}
+      {%- if vt_slider == true -%}
+        <div class="vt-proof-media__slider">{% content_for 'blocks' %}</div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VT Proof media",
+  "tag": "section",
+  "class": "vt-section",
+  "blocks": [
+    {
+      "type": "voltairs-compare-slider"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Does it really work?"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VT Proof media"
+    }
+  ]
+}
+{% endschema %}
