@@ -520,8 +520,9 @@
   background: radial-gradient(var(--vt-white) 0 3.5px, var(--vt-navy) 4px);
 }
 
-.vt-offer__title { font-size: 16px; font-weight: 700; line-height: 1.25; color: #333; }
-.vt-offer__sub, .vt-offer__stock { font-size: 12px; font-weight: 700; line-height: 1.25; color: #474747; }
+.vt-offer__title { font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--vt-navy); }
+.vt-offer__sub { font-size: 15px; font-weight: 600; line-height: 1.3; color: #333; }
+.vt-offer__stock { font-size: 12px; font-weight: 700; line-height: 1.25; color: #474747; }
 
 .vt-offer__pill {
   padding: 2px 8px;
@@ -553,9 +554,10 @@
 .vt-offer__extraimg { flex: none; display: block; width: 49px; height: 49px; border-radius: 6px; overflow: hidden; background: var(--vt-cream); }
 .vt-offer__extraimg img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vt-offer__extratext { display: grid; gap: 1px; flex: 1 1 auto; min-width: 0; }
-.vt-offer__extratitle { font-size: 12px; font-weight: 600; line-height: 1.3; }
-.vt-offer__extrasub { font-size: 12px; line-height: 1.3; opacity: 0.85; }
-.vt-offer__extraprice { flex: none; margin-left: auto; font-size: 12px; }
+.vt-offer__extrahead { font-size: 13px; font-weight: 700; }
+.vt-offer__extratitle { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.vt-offer__extrasub { font-size: 13px; line-height: 1.3; opacity: 0.85; }
+.vt-offer__extraprice { flex: none; margin-left: auto; font-size: 14px; }
 .vt-offer__extraprice s { font-weight: 400; }
 .vt-offer__extraprice strong { font-weight: 700; }
 

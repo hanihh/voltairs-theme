@@ -187,6 +187,9 @@
             </span>
             {%- if t_gift_count > 0 -%}
               <span class="vt-offer__extras">
+                {%- if block.settings.extras_label != blank -%}
+                  <span class="vt-offer__extrahead">{{ block.settings.extras_label | escape }}</span>
+                {%- endif -%}
                 {%- for g in t_gifts -%}
                   {%- assign g_product = g.product.value -%}
                   {%- assign g_variant = g_product.selected_or_first_available_variant -%}
@@ -269,6 +272,7 @@
     { "type": "text", "id": "low_stock_text", "label": "Low stock note, [n] is the number left", "default": "Only [n] left in stock" },
     { "type": "range", "id": "low_stock_max", "label": "Show the note at or below", "min": 3, "max": 100, "step": 1, "default": 30 },
     { "type": "text", "id": "per_label", "label": "Text after the price per bag", "default": "/bag" },
+    { "type": "text", "id": "extras_label", "label": "Heading above the free items", "default": "Free with this pack" },
     { "type": "text", "id": "save_prefix", "label": "Savings prefix", "default": "Save" },
     { "type": "text", "id": "gift_free_label", "label": "Gift price label", "default": "FREE" },
     { "type": "text", "id": "ribbon_gift", "label": "Ribbon: text for one gift", "default": "Free gift" },
