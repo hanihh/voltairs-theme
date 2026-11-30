@@ -131,6 +131,10 @@
             assign t_total = t_bundle_variant.price
             assign t_off = t_full | minus: t_total | at_least: 0
           endif
+          if tier.compare_at_price.value != blank
+            assign t_full = tier.compare_at_price.value | times: 100 | round
+            assign t_off = t_full | minus: t_total | at_least: 0
+          endif
           assign t_unit = t_total | times: 1.0 | divided_by: t_qty | round
           assign t_bags = tier.unit_count.value | default: 0 | plus: 0
           assign t_per = 0
@@ -171,8 +175,8 @@
               </span>
               {%- if t_bags > 0 -%}
                 <span class="vt-offer__prices vt-offer__prices--per">
-                  <strong class="vt-offer__price{% if t_off > 0 %} vt-offer__price--sale{% endif %}" data-vt-price>{{ t_total | money }}</strong>
-                  <span class="vt-offer__total"><span data-vt-per>{{ t_per | money }}</span>{{ block.settings.per_label | escape }}</span>
+                  <strong class="vt-offer__price{% if t_off > 0 %} vt-offer__price--sale{% endif %}"><span data-vt-per>{{ t_per | money }}</span><small>{{ block.settings.per_label | escape }}</small></strong>
+                  <span class="vt-offer__total"><span data-vt-price>{{ t_total | money }}</span> {{ block.settings.total_label | escape }}</span>
                 </span>
               {%- else -%}
                 <span class="vt-offer__prices">
@@ -187,9 +191,6 @@
             </span>
             {%- if t_gift_count > 0 -%}
               <span class="vt-offer__extras">
-                {%- if block.settings.extras_label != blank -%}
-                  <span class="vt-offer__extrahead">{{ block.settings.extras_label | escape }}</span>
-                {%- endif -%}
                 {%- for g in t_gifts -%}
                   {%- assign g_product = g.product.value -%}
                   {%- assign g_variant = g_product.selected_or_first_available_variant -%}
@@ -216,7 +217,7 @@
               </span>
             {%- endif -%}
           </span>
-          {%- if t_off > 0 or t_gift_count > 0 -%}
+          {%- if tier.ribbon.value != blank -%}<span class="vt-offer__badge">{{ tier.ribbon.value | escape }}</span>{%- elsif t_off > 0 or t_gift_count > 0 -%}
             <span class="vt-offer__badge">
               {%- if t_off > 0 -%}{{ block.settings.save_prefix | escape }} <span data-vt-save-amt>{{ t_off | money }}</span>{%- endif -%}
               {%- if t_off > 0 and t_gift_count > 0 %} + {% endif -%}
@@ -271,8 +272,8 @@
     { "type": "text", "id": "label_stock", "label": "Note when stock is too low for a tier", "default": "Not enough in stock" },
     { "type": "text", "id": "low_stock_text", "label": "Low stock note, [n] is the number left", "default": "Only [n] left in stock" },
     { "type": "range", "id": "low_stock_max", "label": "Show the note at or below", "min": 3, "max": 100, "step": 1, "default": 30 },
-    { "type": "text", "id": "per_label", "label": "Text after the price per bag", "default": "/bag" },
-    { "type": "text", "id": "extras_label", "label": "Heading above the free items", "default": "Free with this pack" },
+    { "type": "text", "id": "per_label", "label": "Per-bag price: label after the amount", "default": "/bag" },
+    { "type": "text", "id": "total_label", "label": "Per-bag price: label after the total", "default": "total" },
     { "type": "text", "id": "save_prefix", "label": "Savings prefix", "default": "Save" },
     { "type": "text", "id": "gift_free_label", "label": "Gift price label", "default": "FREE" },
     { "type": "text", "id": "ribbon_gift", "label": "Ribbon: text for one gift", "default": "Free gift" },
