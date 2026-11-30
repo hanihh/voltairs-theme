@@ -19,9 +19,9 @@
             {%- for row in vt_rows -%}
               <tr>
                 <th scope="row">{{ row.label.value | escape }}</th>
-                <td class="vt-table__hi">{{ row.col_a.value | escape }}</td>
-                <td>{{ row.col_b.value | escape }}</td>
-                <td>{{ row.col_c.value | escape }}</td>
+                <td class="vt-table__hi" data-label="{{ vt_heads[0] | escape }}">{{ row.col_a.value | escape }}</td>
+                <td data-label="{{ vt_heads[1] | escape }}">{{ row.col_b.value | escape }}</td>
+                <td data-label="{{ vt_heads[2] | escape }}">{{ row.col_c.value | escape }}</td>
               </tr>
             {%- endfor -%}
           </tbody>
