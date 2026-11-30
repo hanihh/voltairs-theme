@@ -13,14 +13,6 @@
       style="{% render 'spacing-style', settings: section.settings %}"
     >
       <header class="cart-page__masthead">
-        <p class="voltairs-cart__eyebrow">
-          {%- if cart.empty? -%}
-            Carry-on mode
-          {%- else -%}
-            Almost packed
-          {%- endif -%}
-        </p>
-
         <div class="cart-page__title">
           {%- content_for 'block', id: 'cart-page-title', type: '_cart-title' %}
         </div>
@@ -33,15 +25,6 @@
           {%- endif -%}
         </p>
 
-        {%- unless cart.empty? -%}
-          <div class="voltairs-cart__compression" aria-label="Compresses to 40% of the original size">
-            <span class="voltairs-cart__compression-label">Packed size</span>
-            <span class="voltairs-cart__compression-track" aria-hidden="true">
-              <span></span>
-            </span>
-            <strong>40% of the space</strong>
-          </div>
-        {%- endunless -%}
       </header>
 
       <div class="cart-page__items">
@@ -102,34 +85,13 @@
     padding-block-end: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .voltairs-cart__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin: 0 0 1rem;
-    color: var(--voltairs-navy);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .voltairs-cart__eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 0.2rem;
-    border-radius: 999px;
-    background: var(--voltairs-amber);
-  }
-
   .voltairs-cart .cart-title h1 {
     color: var(--voltairs-navy);
     font-family: var(--font-body--family);
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 0.92;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   .voltairs-cart .cart-title .cart-bubble {
@@ -156,33 +118,6 @@
     line-height: 1.55;
   }
 
-  .voltairs-cart__compression {
-    display: grid;
-    grid-template-columns: max-content minmax(5rem, 1fr) max-content;
-    gap: 0.75rem;
-    align-items: center;
-    max-width: 35rem;
-    margin-block-start: 1.75rem;
-    color: var(--voltairs-navy);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .voltairs-cart__compression-track {
-    display: flex;
-    height: 0.35rem;
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgb(3 39 91 / 12%);
-  }
-
-  .voltairs-cart__compression-track span {
-    width: 40%;
-    border-radius: inherit;
-    background: var(--voltairs-amber);
-  }
 
   .voltairs-cart .cart-items__table-row {
     padding: clamp(0.9rem, 2vw, 1.25rem);
@@ -197,6 +132,9 @@
 
   .voltairs-cart .cart-items--dividers .cart-items__table-row:last-child {
     border: 1px solid rgb(3 39 91 / 12%);
+    /* The base theme strips the last row's bottom padding because it expects a divider list.
+       These rows are cards, so the last one keeps the same padding as the others. */
+    padding-block-end: clamp(0.9rem, 2vw, 1.25rem);
   }
 
   .voltairs-cart .cart-items__media-container {
@@ -206,7 +144,7 @@
 
   .voltairs-cart .cart-items__title {
     color: var(--voltairs-navy);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
   }
 
@@ -216,7 +154,8 @@
 
   .voltairs-cart .cart-items__price {
     color: var(--voltairs-navy);
-    font-weight: 700;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .voltairs-cart .quantity-selector {
@@ -262,10 +201,6 @@
 
   .voltairs-cart .cart-page--empty .cart-page__title {
     margin-block-start: 0;
-  }
-
-  .cart-page--empty .voltairs-cart__eyebrow {
-    justify-content: center;
   }
 
   .cart-page--empty .voltairs-cart__intro {
@@ -346,25 +281,7 @@
     }
 
     .voltairs-cart .cart-title h1 {
-      font-size: clamp(2.75rem, 16vw, 4.25rem);
-    }
-
-    .voltairs-cart__compression {
-      grid-template-columns: 1fr max-content;
-      row-gap: 0.55rem;
-    }
-
-    .voltairs-cart__compression-label {
-      grid-column: 1;
-    }
-
-    .voltairs-cart__compression strong {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .voltairs-cart__compression-track {
-      grid-column: 1 / -1;
+      font-size: clamp(2rem, 9vw, 2.75rem);
     }
 
     .voltairs-cart .cart-items__table-row {

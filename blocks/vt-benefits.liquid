@@ -1,0 +1,31 @@
+{%- doc -%}
+  vt-benefits: product metafield vtx.benefits (list of text) as a check list.
+  Renders nothing when the list is empty.
+{%- enddoc -%}
+{%- assign vt_items = closest.product.metafields.vtx.benefits.value -%}
+{%- if vt_items.size > 0 -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <div class="vt-benefits" {{ block.shopify_attributes }}>
+    <ul class="vt-check-list" role="list">
+      {%- for line in vt_items -%}
+        {%- if line != blank -%}
+          <li class="vt-check-list__item"><svg class="vt-check-list__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>{{ line | escape }}</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "VT Benefits",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Reads product metafield vtx.benefits. Renders nothing when empty."
+    }
+  ],
+  "presets": [{ "name": "VT Benefits" }]
+}
+{% endschema %}

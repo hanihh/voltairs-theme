@@ -1,0 +1,235 @@
+{%- doc -%}
+  vt-offer: quantity offer for any product. Replaces a third-party bundle app.
+
+  Tiers come from the product metafield vtx.offer_tiers (list of vt_offer_tier
+  metaobjects, each with a list of vt_offer_gift). Each tier is a quantity, an optional percent off some of its units,
+  and an optional free gift product. The block renders nothing when the product has
+  no tiers, and the normal price and buy buttons stay visible.
+
+  The page shows a price, Shopify charges the same price. Prices come from the real
+  variant price. Percent-off and gifts only reach the cart if a matching automatic
+  discount exists in Shopify admin (see docs/vt-offer-setup.md). The script checks
+  that a gift really came out free and leaves it out if it did not.
+{%- enddoc -%}
+
+{%- liquid
+  comment
+    Read the template's product first. A block that declares a product setting rebinds
+    closest.product to that setting, so reading the template product first keeps this
+    safe if one is ever added.
+  endcomment
+  assign vt_product = product
+  if vt_product == blank
+    assign vt_product = closest.product
+  endif
+  assign vt_tiers = vt_product.metafields.vtx.offer_tiers.value
+  assign vt_variant = vt_product.selected_or_first_available_variant
+  assign vt_default = 1
+  for tier in vt_tiers
+    if tier.preselected.value == true
+      assign vt_default = forloop.index
+      break
+    endif
+  endfor
+-%}
+
+{%- if vt_product != blank and vt_tiers.size > 0 and vt_variant != blank -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+
+  {%- assign vt_uid = block.id | replace: '_', '' | downcase -%}
+
+  <div
+    class="vt-offer"
+    id="vt-offer-{{ vt_uid }}"
+    data-vt-offer
+    data-product-id="{{ vt_product.id }}"
+    style="--vt-ribbon: {{ block.settings.ribbon_color }}; --vt-sale: {{ block.settings.sale_color }};"
+    data-currency="{{ cart.currency.iso_code }}"
+    data-label-busy="{{ block.settings.label_busy | escape }}"
+    data-label-done="{{ block.settings.label_done | escape }}"
+    data-label-soldout="{{ block.settings.label_soldout | escape }}"
+    data-error-generic="{{ block.settings.error_generic | escape }}"
+    data-error-gift="{{ block.settings.error_gift | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <script type="application/json" data-vt-variants>
+      [
+        {%- for v in vt_product.variants -%}
+          {
+            "id": {{ v.id }},
+            "price": {{ v.price }},
+            "available": {{ v.available | json }},
+            "stock": {% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}{{ v.inventory_quantity }}{% else %}null{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+
+    <fieldset class="vt-offer__tiers">
+      {%- if block.settings.legend != blank -%}
+        <legend class="visually-hidden">{{ block.settings.legend | escape }}</legend>
+      {%- endif -%}
+
+      {%- for tier in vt_tiers -%}
+        {%- liquid
+          assign t_qty = tier.quantity.value | default: 1 | plus: 0
+          assign t_pct = tier.discount_percent.value | default: 0 | plus: 0
+          assign t_units = tier.discounted_units.value | default: 0 | plus: 0
+          assign t_gifts = tier.gifts.value
+          assign t_gift_value = 0
+          assign t_gift_count = 0
+          capture t_gifts_json
+            echo '['
+            for g in t_gifts
+              assign g_product = g.product.value
+              assign g_variant = g_product.selected_or_first_available_variant
+              assign g_qty = g.quantity.value | default: 1 | plus: 0
+              if g_product != blank and g_variant != blank
+                if t_gift_count > 0
+                  echo ','
+                endif
+                echo '{"v":' | append: g_variant.id | append: ',"q":' | append: g_qty | append: '}'
+                assign t_gift_count = t_gift_count | plus: g_qty
+                assign g_line = g_variant.price | times: g_qty
+                assign t_gift_value = t_gift_value | plus: g_line
+              endif
+            endfor
+            echo ']'
+          endcapture
+          assign t_unit_price = vt_variant.price
+          assign t_full = t_unit_price | times: t_qty
+          assign t_off = t_unit_price | times: t_pct | times: t_units | divided_by: 100.0 | floor
+          assign t_total = t_full | minus: t_off
+        -%}
+        <label class="vt-offer__tier" data-vt-tier>
+          <input
+            class="vt-offer__input"
+            type="radio"
+            name="vt-offer-{{ vt_uid }}"
+            value="{{ forloop.index }}"
+            data-quantity="{{ t_qty }}"
+            data-discount-percent="{{ t_pct }}"
+            data-discounted-units="{{ t_units }}"
+            {% if t_gift_count > 0 %}data-gifts="{{ t_gifts_json | escape }}"{% endif %}
+            {% if forloop.index == vt_default %}checked{% endif %}
+          >
+          <span class="vt-offer__card">
+            <span class="vt-offer__main">
+              <span class="vt-offer__radio" aria-hidden="true"></span>
+              <span class="vt-offer__content">
+                <span class="vt-offer__titlerow">
+                  <span class="vt-offer__title">{{ tier.title.value | escape }}</span>
+                  {%- if tier.badge.value != blank -%}
+                    <span class="vt-offer__pill">{{ tier.badge.value | escape }}</span>
+                  {%- elsif t_pct > 0 and t_units > 0 and t_qty > 1 -%}
+                    <span class="vt-offer__pill">{{ block.settings.unit_prefix | escape }} <span data-vt-unit>{{ t_total | divided_by: t_qty | money }}</span> {{ block.settings.unit_label | escape }}</span>
+                  {%- endif -%}
+                </span>
+                {%- if tier.subtitle.value != blank -%}
+                  <span class="vt-offer__sub">{{ tier.subtitle.value | escape }}</span>
+                {%- endif -%}
+                <span class="vt-offer__stock" data-vt-stock hidden>{{ block.settings.label_stock | escape }}</span>
+              </span>
+              <span class="vt-offer__prices">
+                {%- if t_off > 0 -%}
+                  <s class="vt-offer__was" data-vt-orig>{{ t_full | money }}</s>
+                  <strong class="vt-offer__price vt-offer__price--sale" data-vt-price>{{ t_total | money }}</strong>
+                {%- else -%}
+                  <strong class="vt-offer__price" data-vt-price>{{ t_total | money }}</strong>
+                {%- endif -%}
+              </span>
+            </span>
+            {%- if t_gift_count > 0 -%}
+              <span class="vt-offer__extras">
+                {%- for g in t_gifts -%}
+                  {%- assign g_product = g.product.value -%}
+                  {%- assign g_variant = g_product.selected_or_first_available_variant -%}
+                  {%- assign g_qty = g.quantity.value | default: 1 | plus: 0 -%}
+                  {%- if g_product != blank and g_variant != blank -%}
+                    {%- assign g_name = g.title.value | default: g_product.title -%}
+                    <span class="vt-offer__extra">
+                      {%- if g_product.featured_image != blank -%}
+                        <span class="vt-offer__extraimg">{{ g_product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 49, height: 49, alt: '' }}</span>
+                      {%- endif -%}
+                      <span class="vt-offer__extratext">
+                        <span class="vt-offer__extratitle">{% if g_qty > 1 %}{{ g_qty }}x {% endif %}{{ g_name | escape }}</span>
+                        {%- if g.subtitle.value != blank -%}
+                          <span class="vt-offer__extrasub">{{ g.subtitle.value | escape }}</span>
+                        {%- endif -%}
+                        {%- if block.settings.modal_gift_handle != blank and g_product.handle == block.settings.modal_gift_handle and block.settings.modal_match_text != blank -%}
+                          <span class="visually-hidden">{{ block.settings.modal_match_text | escape }}</span>
+                        {%- endif -%}
+                      </span>
+                      <span class="vt-offer__extraprice"><s>{{ g_variant.price | times: g_qty | money }}</s> <strong>{{ block.settings.gift_free_label | escape }}</strong></span>
+                    </span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </span>
+            {%- endif -%}
+          </span>
+          {%- if t_off > 0 or t_gift_count > 0 -%}
+            <span class="vt-offer__badge">
+              {%- if t_off > 0 -%}{{ block.settings.save_prefix | escape }} <span data-vt-save-amt>{{ t_off | money }}</span>{%- endif -%}
+              {%- if t_off > 0 and t_gift_count > 0 %} + {% endif -%}
+              {%- if t_gift_count > 0 -%}{% if t_gift_count > 1 %}{{ block.settings.ribbon_gifts | escape }}{% else %}{{ block.settings.ribbon_gift | escape }}{% endif %} ({{ t_gift_value | money }} {{ block.settings.value_word | escape }}){%- endif -%}
+            </span>
+          {%- endif -%}
+        </label>
+      {%- endfor -%}
+    </fieldset>
+
+    <p class="vt-offer__error vt-small" data-vt-error role="status" hidden></p>
+
+    <button class="vt-btn vt-btn--block" type="button" data-vt-cta>
+      <span data-vt-cta-label>{{ block.settings.label_add | escape }}</span>
+    </button>
+  </div>
+
+  <script src="{{ 'vt-offer.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "VT Offer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Reads the product metafield vtx.offer_tiers. Renders nothing when empty. Put it after the variant picker. The normal price and buy buttons hide while it shows."
+    },
+    { "type": "text", "id": "legend", "label": "Group label (screen readers)", "default": "Choose a quantity" },
+    { "type": "text", "id": "label_add", "label": "Button label", "default": "Add to cart" },
+    { "type": "text", "id": "label_busy", "label": "Button label while adding", "default": "Adding" },
+    { "type": "text", "id": "label_done", "label": "Button label when added", "default": "Added" },
+    { "type": "text", "id": "label_soldout", "label": "Button label when sold out", "default": "Sold out" },
+    { "type": "text", "id": "label_stock", "label": "Note when stock is too low for a tier", "default": "Not enough in stock" },
+    { "type": "text", "id": "save_prefix", "label": "Savings prefix", "default": "Save" },
+    { "type": "text", "id": "gift_free_label", "label": "Gift price label", "default": "FREE" },
+    { "type": "text", "id": "ribbon_gift", "label": "Ribbon: text for one gift", "default": "Free gift" },
+    { "type": "text", "id": "ribbon_gifts", "label": "Ribbon: text for several gifts", "default": "Free gifts" },
+    { "type": "text", "id": "value_word", "label": "Ribbon: word after the gift value", "default": "value" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "ribbon_color", "label": "Ribbon color", "default": "#d10a0a" },
+    { "type": "color", "id": "sale_color", "label": "Sale price color", "default": "#d10a0a" },
+    { "type": "text", "id": "unit_prefix", "label": "Per-item pill: before the amount", "default": "Only" },
+    { "type": "text", "id": "unit_label", "label": "Per-item pill: after the amount", "default": "per kit" },
+    {
+      "type": "text",
+      "id": "modal_gift_handle",
+      "label": "Gift handle that shows the 'See how it works' modal",
+      "info": "Product handle of the gift. Uses the existing planner modal (snippets/voltairs-planner-modal).",
+      "default": "voltairs-ai-travel-planner-digital-bonus"
+    },
+    {
+      "type": "text",
+      "id": "modal_match_text",
+      "label": "Text the planner modal looks for",
+      "info": "Must match one of the labels in snippets/voltairs-planner-modal.liquid.",
+      "default": "AI Travel Planner"
+    },
+    { "type": "text", "id": "error_generic", "label": "Error: add failed", "default": "That did not go through. Please try again." },
+    { "type": "text", "id": "error_gift", "label": "Error: gift could not be applied", "default": "The free gift could not be applied, so it was left out." }
+  ],
+  "presets": [{ "name": "VT Offer" }]
+}
+{% endschema %}

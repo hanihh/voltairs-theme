@@ -1,0 +1,48 @@
+{%- assign vt_x = product.metafields.vtx.cross_sell.value -%}
+{%- assign vt_x_text = product.metafields.vtx.cross_sell_text.value -%}
+{%- if vt_x != blank -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="vt-sec__inner">
+      {%- if vt_x_text != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ vt_x_text | escape }}</h2>{%- endif -%}
+      <div class="vt-xsell">
+        {%- if vt_x.featured_image != blank -%}
+          <a href="{{ vt_x.url }}" tabindex="-1" aria-hidden="true">
+            {{ vt_x.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '240, 360, 480', sizes: '(min-width: 750px) 176px, 100vw', class: 'vt-xsell__img', alt: vt_x.title }}
+          </a>
+        {%- endif -%}
+        <div>
+          <h3 class="vt-card__title vt-xsell__title"><a href="{{ vt_x.url }}">{{ vt_x.title | escape }}</a></h3>
+          <p class="vt-xsell__price">{{ vt_x.price | money }}</p>
+          <a class="vt-btn" href="{{ vt_x.url }}">{{ section.settings.button_label | escape }}<span class="visually-hidden">: {{ vt_x.title | escape }}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VT Cross-sell",
+  "tag": "section",
+  "class": "vt-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View product"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VT Cross-sell"
+    }
+  ]
+}
+{% endschema %}
