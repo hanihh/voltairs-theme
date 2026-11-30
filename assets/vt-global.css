@@ -1,0 +1,8 @@
+/* vt-global: one heading voice for every page.
+   The theme presets render headings at weight 400. The product page, cart and
+   Black Friday hero already use 600 and tight tracking, so the rest follows. */
+body {
+  --font-h1--weight: 600;
+  --font-h2--weight: 600;
+  --font-h3--weight: 600;
+}
