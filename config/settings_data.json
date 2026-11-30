@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/More_Space_Less_stress.svg",
-    "logo_inverse": "shopify://shop_images/More_Space_Less_stress_3.png",
+    "logo": "shopify://shop_images/voltairs-logo-travel-smarter.png",
+    "logo_inverse": "shopify://shop_images/voltairs-logo-travel-smarter-white.png",
     "favicon": "shopify://shop_images/logo-square.svg",
     "type_body_font": "urbanist_n4",
     "type_subheading_font": "urbanist_n4",
@@ -20,7 +20,6 @@
     "type_size_h1": "48",
     "type_line_height_h1": "display-loose",
     "type_letter_spacing_h1": "heading-tight",
-    "badge_sale_color_scheme": "scheme-vt-sale",
     "type_case_h1": "none",
     "type_size_h2": "32",
     "type_case_h2": "none",
@@ -29,6 +28,7 @@
     "type_size_h5": "16",
     "type_case_h6": "none",
     "page_width": "narrow",
+    "badge_sale_color_scheme": "scheme-vt-sale",
     "secondary_button_border_width": 0,
     "cart_type": "drawer",
     "product_title_case": "default",
