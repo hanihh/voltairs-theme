@@ -136,7 +136,19 @@ function initOffer(root) {
   const ctaLabel = root.querySelector('[data-vt-cta-label]');
   const errorEl = /** @type {HTMLElement} */ (root.querySelector('[data-vt-error]'));
   const productId = root.dataset.productId;
-  const idleLabel = ctaLabel?.textContent ?? '';
+  let idleLabel = ctaLabel?.textContent ?? '';
+  // While the sale runs the button says the claim label. At the end time it goes back.
+  const saleEnd = Number(root.dataset.saleEnd) || 0;
+  const endSale = () => {
+    cta.classList.remove('vt-btn--claim');
+    idleLabel = root.dataset.labelAdd || idleLabel;
+    if (ctaLabel && !cta.disabled && cta.getAttribute('aria-disabled') !== 'true') ctaLabel.textContent = idleLabel;
+  };
+  if (saleEnd) {
+    const ms = saleEnd * 1000 - Date.now();
+    if (ms <= 0) endSale();
+    else setTimeout(endSale, Math.min(ms, 2 ** 31 - 1));
+  }
   const money = new Intl.NumberFormat(document.documentElement.lang || undefined, {
     style: 'currency',
     currency: root.dataset.currency || 'USD',
@@ -164,6 +176,24 @@ function initOffer(root) {
     return { total: full - off, off };
   };
 
+  // Real stock only. A bundle tier counts sets, so it uses the bundle's own stock.
+  // Other tiers count how many of that tier the kit stock still covers.
+  const updateLow = () => {
+    const low = /** @type {HTMLElement | null} */ (root.querySelector('[data-vt-low]'));
+    const pick = selected();
+    if (!low || !pick) return;
+    const max = Number(low.dataset.max) || 0;
+    let left = null;
+    if (pick.dataset.bundleVariant) {
+      left = pick.dataset.bundleStock !== undefined ? Number(pick.dataset.bundleStock) : null;
+    } else if (variant.stock !== null) {
+      left = Math.floor(variant.stock / (Number(pick.dataset.quantity) || 1));
+    }
+    const show = left !== null && left > 0 && left <= max;
+    low.hidden = !show;
+    if (show) low.textContent = (low.dataset.text || '').replace('[n]', String(left));
+  };
+
   const render = () => {
     for (const tier of tiers) {
       const i = input(tier);
@@ -185,6 +215,7 @@ function initOffer(root) {
       if (stock) stock.hidden = !(short || bundleOut);
       tier.classList.toggle('is-disabled', i.disabled);
     }
+    updateLow();
     // Move off a disabled tier to the first one that still works.
     if (selected()?.disabled) {
       const ok = tiers.map(input).find((i) => !i.disabled);
@@ -195,7 +226,7 @@ function initOffer(root) {
     if (ctaLabel) ctaLabel.textContent = none ? root.dataset.labelSoldout || idleLabel : idleLabel;
   };
 
-  tiers.forEach((t) => input(t).addEventListener('change', () => showError('')));
+  tiers.forEach((t) => input(t).addEventListener('change', () => { showError(''); updateLow(); }));
 
   document.addEventListener(ThemeEvents.variantUpdate, (event) => {
     const id = Number(/** @type {CustomEvent} */ (event).detail?.resource?.id);
