@@ -6,6 +6,11 @@
   and an optional free gift product. The block renders nothing when the product has
   no tiers, and the normal price and buy buttons stay visible.
 
+  A tier can name a bundle product (field bundle_product). That tier then adds only the
+  fixed bundle, whose components are the kits and gifts, and shows the bundle variant's
+  own price. Use it when a tier needs a price cut and gifts together: Shopify lets one
+  kit feed only one automatic discount, so those cannot stack on single kits.
+
   The page shows a price, Shopify charges the same price. Prices come from the real
   variant price. Percent-off and gifts only reach the cart if a matching automatic
   discount exists in Shopify admin (see docs/vt-offer-setup.md). The script checks
@@ -100,6 +105,21 @@
           assign t_full = t_unit_price | times: t_qty
           assign t_off = t_unit_price | times: t_pct | times: t_units | divided_by: 100.0 | floor
           assign t_total = t_full | minus: t_off
+
+          comment
+            A bundle tier charges the bundle variant's own price. The card shows that price,
+            and the savings against the single-kit price.
+          endcomment
+          assign t_bundle = tier.bundle_product.value
+          assign t_bundle_variant = nil
+          if t_bundle != blank
+            assign t_bundle_variant = t_bundle.selected_or_first_available_variant
+          endif
+          if t_bundle_variant != blank
+            assign t_total = t_bundle_variant.price
+            assign t_off = t_full | minus: t_total | at_least: 0
+          endif
+          assign t_unit = t_total | times: 1.0 | divided_by: t_qty | round
         -%}
         <label class="vt-offer__tier" data-vt-tier>
           <input
@@ -111,6 +131,7 @@
             data-discount-percent="{{ t_pct }}"
             data-discounted-units="{{ t_units }}"
             {% if t_gift_count > 0 %}data-gifts="{{ t_gifts_json | escape }}"{% endif %}
+            {% if t_bundle_variant != blank %}data-bundle-variant="{{ t_bundle_variant.id }}" data-bundle-price="{{ t_bundle_variant.price }}" data-bundle-available="{{ t_bundle_variant.available | json }}"{% endif %}
             {% if forloop.index == vt_default %}checked{% endif %}
           >
           <span class="vt-offer__card">
@@ -121,8 +142,8 @@
                   <span class="vt-offer__title">{{ tier.title.value | escape }}</span>
                   {%- if tier.badge.value != blank -%}
                     <span class="vt-offer__pill">{{ tier.badge.value | escape }}</span>
-                  {%- elsif t_pct > 0 and t_units > 0 and t_qty > 1 -%}
-                    <span class="vt-offer__pill">{{ block.settings.unit_prefix | escape }} <span data-vt-unit>{{ t_total | divided_by: t_qty | money }}</span> {{ block.settings.unit_label | escape }}</span>
+                  {%- elsif t_off > 0 and t_qty > 1 -%}
+                    <span class="vt-offer__pill">{{ block.settings.unit_prefix | escape }} <span data-vt-unit>{{ t_unit | money }}</span> {{ block.settings.unit_label | escape }}</span>
                   {%- endif -%}
                 </span>
                 {%- if tier.subtitle.value != blank -%}
