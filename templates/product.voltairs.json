@@ -154,6 +154,37 @@
               },
               "blocks": {}
             },
+            "vt_offer": {
+              "type": "vt-offer",
+              "settings": {
+                "legend": "Choose a quantity",
+                "label_add": "Add to cart",
+                "label_claim": "Claim your offer now",
+                "sale_label": "Black Friday offer ends in",
+                "label_busy": "Adding",
+                "label_done": "Added",
+                "label_soldout": "Sold out",
+                "label_stock": "Not enough in stock",
+                "low_stock_text": "Only [n] left in stock",
+                "low_stock_max": 30,
+                "per_label": "/bag",
+                "total_label": "total",
+                "save_prefix": "Save",
+                "gift_free_label": "FREE",
+                "ribbon_gift": "Free gift",
+                "ribbon_gifts": "Free gifts",
+                "value_word": "value",
+                "ribbon_color": "#d10a0a",
+                "sale_color": "#d10a0a",
+                "unit_prefix": "Only",
+                "unit_label": "per kit",
+                "modal_gift_handle": "voltairs-ai-travel-planner-digital-bonus",
+                "modal_match_text": "AI Travel Planner",
+                "error_generic": "That did not go through. Please try again.",
+                "error_gift": "The free gift could not be applied, so it was left out."
+              },
+              "blocks": {}
+            },
             "voltairs_preorder_offers_WVpQXg": {
               "type": "voltairs-preorder-offers",
               "name": "Voltairs pre-order offers",
@@ -161,12 +192,12 @@
               "settings": {
                 "modes_legend": "Choose a product version",
                 "mode_now_enabled": false,
-                "mode_now_label": "V1 \u00b7 Original version",
+                "mode_now_label": "V1 · Original version",
                 "mode_now_sub": "Ships within 2 business days",
                 "mode_now_locked_note": "Out of stock",
                 "mode_now_ship_text": "Estimated delivery in 2 to 4 business days.",
-                "mode_pre_label": "V2 \u00b7 Upgraded version",
-                "mode_pre_sub": "Pre-order \u00b7 Estimated delivery: 10 business days",
+                "mode_pre_label": "V2 · Upgraded version",
+                "mode_pre_sub": "Pre-order · Estimated delivery: 10 business days",
                 "mode_pre_badge": "",
                 "modes_note": "",
                 "upgrades_enabled": true,
@@ -192,7 +223,7 @@
                 "offer_2_units": 2,
                 "offer_2_title": "2 Kits",
                 "offer_2_contents": "2 bags + 2 air pumps",
-                "offer_2_sub": "Best for families \u00b7 Free planner included",
+                "offer_2_sub": "Best for families · Free planner included",
                 "offer_2_flag": "",
                 "offer_2_discount_percent": 0,
                 "offer_2_fixed_total": "159.99",
@@ -305,18 +336,13 @@
             "payment_icons": {
               "type": "payment-icons",
               "settings": {
-                "gap": 8,
                 "horizontal_alignment": "flex-start",
+                "gap": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "vt_offer": {
-              "type": "vt-offer",
-              "settings": {},
               "blocks": {}
             }
           },
@@ -336,6 +362,11 @@
           ]
         }
       },
+      "custom_css": [
+        "@media screen and (min-width: 750px) {.product-information__grid--half:not(:has(.product-information__media:empty)) {grid-template-columns: var(--full-page-grid-margin) calc(var(--full-page-grid-central-column-width) * 0.58) calc(var(--full-page-grid-central-column-width) * 0.42) var(--full-page-grid-margin) !important; } }",
+        ".product-details h1 {font-size: 1.75rem; }",
+        ".vt-check-list__item, .vt-check-list__item span {font-size: 0.9375rem; }"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -349,9 +380,6 @@
     },
     "vt_proof_media": {
       "type": "vt-proof-media",
-      "settings": {
-        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
-      },
       "blocks": {
         "voltairs_compare_slider_014": {
           "type": "voltairs-compare-slider",
@@ -372,53 +400,74 @@
       },
       "block_order": [
         "voltairs_compare_slider_014"
-      ]
+      ],
+      "settings": {
+        "heading": "Does it really work?",
+        "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
+      }
     },
     "vt_steps": {
       "type": "vt-steps",
       "settings": {
+        "heading": "How it works",
         "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
       }
     },
     "vt_specs": {
       "type": "vt-specs",
       "settings": {
+        "heading": "Specs and what is in the box",
         "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
       }
     },
     "vt_fit": {
       "type": "vt-fit",
       "settings": {
+        "heading": "Is this for you?",
+        "box_label": "Not for you if",
         "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
       }
     },
     "vt_compare": {
       "type": "vt-compare",
       "settings": {
+        "heading": "Why not the other options?",
+        "first_column_label": "Feature",
         "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
       }
     },
     "vt_reviews": {
       "type": "vt-reviews",
       "settings": {
+        "heading": "What other buyers say",
+        "min_reviews": 5,
         "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
       }
     },
     "vt_faq": {
       "type": "vt-faq",
       "settings": {
+        "heading": "Questions before you buy",
+        "contact_line": "Questions? Email info@voltairs.com",
         "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
       }
     },
     "vt_guarantee": {
       "type": "vt-guarantee",
       "settings": {
+        "heading": "Take it on a real trip first.",
+        "body": "You have 100 days from delivery. If it does not work for you, you get the purchase price back.",
+        "step_1": "Email info@voltairs.com with your order number.",
+        "step_2": "We send you the return address.",
+        "step_3": "We refund to your original payment method.",
+        "small_print": "You pay return shipping, unless the item arrived damaged, defective or wrong.",
         "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
       }
     },
     "vt_cross_sell": {
       "type": "vt-cross-sell",
       "settings": {
+        "button_label": "View product",
         "color_scheme": "scheme-cae25dfa-a3e1-4115-b96a-f752034e569c"
       }
     }
