@@ -108,6 +108,12 @@
     font-weight: 600;
   }
 
+  /* In the drawer the details column is too narrow for the contents list, so a bundle line
+     spans under the price column. The line price stays top right. */
+  cart-drawer-component .cart-items__details:has(.vt-bundle) {
+    grid-column: 2 / -1;
+  }
+
   .vt-bundle__list {
     display: grid;
     gap: 12px;
