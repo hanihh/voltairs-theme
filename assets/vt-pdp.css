@@ -717,8 +717,13 @@
 .vt-story__who strong { color: var(--vt-navy); }
 .vt-story__who span { opacity: 0.75; }
 
+.vt-stories--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vt-stories--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vt-s4); }
+.vt-stories--two .vt-story__media { aspect-ratio: 4 / 3; }
+.vt-stories--two .vt-story__quote { font-size: 1.125rem; }
+
 @media (max-width: 989px) {
-  .vt-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vt-stories, .vt-stories--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Phones: swipe row with the next card peeking, so 4 tall cards do not stack into a long scroll. */
@@ -734,4 +739,6 @@
     -webkit-overflow-scrolling: touch;
   }
   .vt-story { flex: 0 0 78%; scroll-snap-align: start; }
+  /* Two stories: stack full width, nothing to swipe. */
+  .vt-stories--two { display: grid; grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; overflow: visible; }
 }

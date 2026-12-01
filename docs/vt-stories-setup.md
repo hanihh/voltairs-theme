@@ -18,6 +18,16 @@ Product metafield `vtx.stories`: list of `vt_story` metaobjects. Optional `vtx.s
 
 1. Shopify admin, Settings, Custom data: create metaobject definition `vt_story` (fields above), then product metafield `vtx.stories` (list, reference to `vt_story`).
 2. On each product, fill the list. Different product, different stories.
-3. Add the "VT Stories" section to that product's template (once).
+3. Add the "VT Stories" section to that product's template (once). Products that share a template share the section, but each reads its own metafield.
 
-Empty metafield: the section falls back to its own blocks (same on every product). Both empty: nothing renders.
+## Display rules (by story count)
+
+| Stories | Result |
+| --- | --- |
+| 0 | section hidden |
+| 1 | section hidden (one story is weak proof) |
+| 2 | two large cards across the full width (stacked on phones) |
+| 3 | three cards in a row (swipe row on phones) |
+| 4 or more | four-column grid (swipe row on phones) |
+
+No fallback stories: a product without its own stories shows nothing.

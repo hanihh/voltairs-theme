@@ -791,13 +791,6 @@
     },
     "section_pdp_stories": {
       "type": "vt-stories",
-      "blocks": {
-        "story_sister": {"type": "story", "settings": {"result": "1 carry-on", "quote": "I packed my whole Spain trip in a single carry-on.", "name": "My sister", "context": "Spain trip"}},
-        "story_hani": {"type": "story", "settings": {"result": "2 bags, 10 days", "quote": "Ten days in Dubai on a business trip, two bags. One held clean clothes, the other held worn ones.", "name": "Hani", "context": "Founder, Dubai business trip"}},
-        "story_ubay": {"type": "story", "settings": {"result": "No carry-on", "quote": "I pack it in my backpack on short trips instead of taking a carry-on.", "name": "Ubay", "context": "Repeat short trips"}},
-        "story_family": {"type": "story", "settings": {"result": "4 checked bags to 2", "quote": "We compressed all our clothes and cut our checked bags from 4 to 2.", "name": "Hani's family", "context": "Family kit"}}
-      },
-      "block_order": ["story_sister", "story_hani", "story_ubay", "story_family"],
       "settings": {"heading": "First trip with Voltairs", "color_scheme": "scheme-1"}
     },
     "section_pdp_problem": {
