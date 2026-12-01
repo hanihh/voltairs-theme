@@ -21,18 +21,18 @@
           {%- if item.rating_decimal.value != blank -%}{%- assign vt_r = item.rating_decimal.value | times: 1.0 -%}{%- endif -%}
           {%- if vt_r >= 1 -%}{%- assign vt_sum = vt_sum | plus: vt_r -%}{%- assign vt_n = vt_n | plus: 1 -%}{%- endif -%}
         {%- endfor -%}
+        {%- if vt_n >= 2 -%}
+          {%- assign vt_avg = vt_sum | divided_by: vt_n | round: 1 -%}
+          <li class="vt-story vt-story--avg">
+            <div class="vt-story__body">
+              <p class="vt-story__avg-num">{{ vt_avg }}<span> / 5</span></p>
+              {% render 'vt-stars', value: vt_avg %}
+              <p class="vt-story__avg-note">Based on {{ vt_n }} ratings</p>
+            </div>
+          </li>
+        {%- endif -%}
         {%- for item in vt_items -%}
           {% render 'vt-story-card', image: item.image.value, rating: item.rating.value, rating_decimal: item.rating_decimal.value, quote: item.quote.value, name: item.name.value, context: item.context.value %}
-          {%- if forloop.index == 2 and vt_n >= 2 -%}
-            {%- assign vt_avg = vt_sum | divided_by: vt_n | round: 1 -%}
-            <li class="vt-story vt-story--avg">
-              <div class="vt-story__body">
-                <p class="vt-story__avg-num">{{ vt_avg }}<span> / 5</span></p>
-                {% render 'vt-stars', value: vt_avg %}
-                <p class="vt-story__avg-note">Based on {{ vt_n }} ratings</p>
-              </div>
-            </li>
-          {%- endif -%}
         {%- endfor -%}
       </ul>
     </div>
