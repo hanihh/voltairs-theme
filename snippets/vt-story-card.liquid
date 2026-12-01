@@ -1,4 +1,4 @@
-{%- comment -%} Params: image, rating (1-5, optional), result, quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
+{%- comment -%} Params: image, rating (1-5 integer, optional), rating_decimal (1-5, halves, optional, wins over rating), quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
 <li class="vt-story">
   {%- if image != blank -%}
     {%- assign vt_alt = image.alt | default: quote -%}
@@ -8,12 +8,9 @@
   {%- endif -%}
   <div class="vt-story__body">
     {%- assign vt_rating = rating | plus: 0 -%}
+    {%- if rating_decimal != blank -%}{%- assign vt_rating = rating_decimal | times: 1.0 -%}{%- endif -%}
     {%- if vt_rating >= 1 and vt_rating <= 5 -%}
-      <p class="vt-story__stars" role="img" aria-label="{{ vt_rating }} out of 5 stars">
-        {%- for i in (1..5) -%}
-          <svg class="vt-story__star{% if i > vt_rating %} is-off{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
-        {%- endfor -%}
-      </p>
+      {% render 'vt-stars', value: vt_rating %}
     {%- endif -%}
     {%- if quote != blank -%}<blockquote class="vt-story__quote">{{ quote | escape }}</blockquote>{%- endif -%}
     <p class="vt-story__who">
