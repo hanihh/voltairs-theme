@@ -43,7 +43,11 @@
 }
 
 .vpm-open-arrow {
-  margin-left: 3px;
+  margin-left: 0;
+}
+
+.vpm-open-arrow::before {
+  content: "\00a0";
 }
 
 /* ------------------------------------------------------------------ shell */
