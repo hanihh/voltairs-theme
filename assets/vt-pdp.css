@@ -115,6 +115,34 @@
 /* ---------- Zone A blocks ---------- */
 .vt-benefits { width: 100%; }
 
+/* Benefits list: round check badge + divider lines (brand navy / cream) */
+.vt-benefits .vt-check-list { gap: 0; }
+
+.vt-benefits .vt-check-list__item {
+  grid-template-columns: 2.25rem 1fr;
+  gap: var(--vt-s3);
+  align-items: center;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--vt-line);
+  color: var(--color-foreground);
+  font-size: var(--vt-fs-body);
+  line-height: 1.35;
+}
+
+.vt-benefits .vt-check-list__item:first-child { padding-top: 0; }
+.vt-benefits .vt-check-list__item:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.vt-benefits .vt-check-list__icon {
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--vt-cream);
+  stroke-width: 2.5;
+}
+
 .vt-notice {
   width: 100%;
   box-sizing: border-box;
