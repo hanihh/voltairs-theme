@@ -168,13 +168,16 @@
                 "low_stock_text": "Only [n] left in stock",
                 "low_stock_max": 30,
                 "per_label": "/bag",
-                "total_label": "total",
+                "extras_label": "Free with this pack",
                 "save_prefix": "Save",
                 "gift_free_label": "FREE",
+                "gift_prefix": "+ Free",
+                "shipping_row": "+ Free Shipping",
+                "total_label": "total",
                 "ribbon_gift": "Free gift",
                 "ribbon_gifts": "Free gifts",
                 "value_word": "value",
-                "ribbon_color": "#d10a0a",
+                "ribbon_color": "#000000",
                 "sale_color": "#d10a0a",
                 "unit_prefix": "Only",
                 "unit_label": "per kit",
@@ -363,9 +366,9 @@
         }
       },
       "custom_css": [
-        "@media screen and (min-width: 750px) {.product-information__grid--half:not(:has(.product-information__media:empty)) {grid-template-columns: var(--full-page-grid-margin) calc(var(--full-page-grid-central-column-width) * 0.58) calc(var(--full-page-grid-central-column-width) * 0.42) var(--full-page-grid-margin) !important; } }",
-        ".product-details h1 {font-size: 1.75rem; }",
-        ".vt-check-list__item, .vt-check-list__item span {font-size: 0.9375rem; }"
+        "@media screen and (min-width: 750px) {.product-information__grid--half:not( :has(.product-information__media:empty) ) {grid-template-columns: var(--full-page-grid-margin) calc( var(--full-page-grid-central-column-width) * 0.58 ) calc(var(--full-page-grid-central-column-width) * 0.42) var( --full-page-grid-margin ) !important; }}",
+        ".product-details h1 {font-size: 1.75rem;}",
+        ".vt-check-list__item,.vt-check-list__item span {font-size: 0.9375rem;}"
       ],
       "settings": {
         "content_width": "content-center-aligned",
@@ -408,7 +411,11 @@
     },
     "vt_stories": {
       "type": "vt-stories",
-      "settings": {"heading": "First trip with Voltairs", "color_scheme": "scheme-1"}
+      "settings": {
+        "heading": "First trip with Voltairs",
+        "subheading": "",
+        "color_scheme": "scheme-1"
+      }
     },
     "vt_steps": {
       "type": "vt-steps",
