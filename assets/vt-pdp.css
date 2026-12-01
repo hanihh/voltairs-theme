@@ -701,111 +701,130 @@
   }
 }
 
-/* ---------- Stories (vt-stories): photo + quote + one result per card ---------- */
-.vt-stories__sub { margin: calc(var(--vt-s2) * -1) 0 var(--vt-s4); color: var(--color-foreground); opacity: 0.8; }
+/* ---------- Stories (vt-stories): summary strip + one card system ----------
+   Card = optional photo, quote, footer (name left, stars right). Same frame for every card.
+   Stars live in the footer, so a story without a rating keeps the same quote and name position.
+   Desktop: 12-track grid. Liquid sets the span per card (--wide 6, --mid 4, default 3) so every row is full.
+   Below 990px: swipe row with snap (two stories: side by side, stacked on phones). */
+.vt-stories__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vt-s3); margin-bottom: var(--vt-s4); }
+.vt-stories__head .vt-sec__title { margin: 0; }
+.vt-stories__sub { margin: var(--vt-s2) 0 0; color: var(--color-foreground); opacity: 0.8; }
 
+/* Summary strip: average, stars, count. Only rendered with 2+ ratings. */
+.vt-stories__summary {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--vt-s1) var(--vt-s2);
+  padding: var(--vt-s2) var(--vt-s3);
+  background: var(--vt-cream);
+  border-radius: var(--vt-radius);
+  color: var(--vt-navy);
+  line-height: 1.2;
+}
+.vt-stories__avg { margin: 0; font-family: var(--font-heading--family); font-size: 1.5rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+.vt-stories__avg span { font-family: var(--font-body--family); font-size: var(--vt-fs-small); font-weight: 400; letter-spacing: 0; opacity: 0.75; }
+.vt-stories__count { margin: 0; padding-inline-start: var(--vt-s2); border-inline-start: 1px solid rgb(3 39 91 / 0.2); font-size: var(--vt-fs-small); line-height: 1.2; opacity: 0.8; }
+
+/* Stars: one style everywhere. Navy outline keeps them readable on white and cream. */
+.vt-story__stars { display: flex; flex: none; gap: 1px; margin: 0; line-height: 0; }
+.vt-story__star-wrap { position: relative; display: inline-block; width: 1rem; height: 1rem; }
+.vt-story__star { display: block; width: 100%; height: 100%; fill: var(--vt-gold); stroke: var(--vt-navy); stroke-width: 1.25; stroke-linejoin: round; }
+.vt-story__star.is-off { fill: var(--vt-white); }
+.vt-story__star--fill { position: absolute; inset: 0; }
+.vt-stories__summary .vt-story__star-wrap { width: 1.125rem; height: 1.125rem; }
+
+/* Swipe row (default, phones and tablets) */
 .vt-stories {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 calc(var(--page-margin, 16px) * -1);
+  padding: var(--vt-s1) var(--page-margin, 16px) var(--vt-s3);
+  display: flex;
   gap: var(--vt-s3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin, 16px);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.vt-stories::-webkit-scrollbar { display: none; }
 
 .vt-story {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  flex: 0 0 min(80%, 19rem);
   overflow: hidden;
   background: var(--vt-white);
   border: 1px solid var(--vt-line);
   border-radius: var(--vt-radius);
+  box-shadow: 0 1px 2px rgb(3 39 91 / 0.05), 0 10px 24px -16px rgb(3 39 91 / 0.25);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-.vt-story__media { aspect-ratio: 4 / 5; background: var(--vt-cream); }
+.vt-story__media { flex: none; aspect-ratio: 3 / 2; background: var(--vt-cream); }
 .vt-story__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-.vt-story__body { display: flex; flex-direction: column; gap: var(--vt-s2); flex: 1; padding: var(--vt-s3); }
+.vt-story__body { display: flex; flex-direction: column; flex: 1; gap: var(--vt-s3); padding: var(--vt-s3); }
 
-.vt-story__stars { display: flex; gap: 2px; margin: 0; }
-.vt-story__star-wrap { position: relative; display: inline-block; width: 1.125rem; height: 1.125rem; }
-.vt-story__star { width: 1.125rem; height: 1.125rem; fill: var(--vt-gold); stroke: var(--vt-navy); stroke-width: 1; stroke-linejoin: round; }
-.vt-story__star.is-off { fill: none; stroke: var(--vt-navy); }
-.vt-story__star--fill { position: absolute; inset: 0; stroke: none; }
-
-/* Text-only card (no photo): compact, cream, gold accent line, stars on top. */
-.vt-story--text { align-self: start; background: var(--vt-cream); border-color: transparent; border-inline-start: 4px solid var(--vt-gold); border-radius: var(--vt-radius); }
-.vt-story--text .vt-story__body { gap: var(--vt-s2); padding: var(--vt-s3); }
-.vt-story--text .vt-story__stars { order: -1; }
-.vt-story--text .vt-story__quote { font-size: 1.0625rem; line-height: 1.4; }
-.vt-story--text .vt-story__who { margin: 0; padding-top: var(--vt-s1); }
-
-/* Average card: big number, stars, count. Centered, no photo. */
-.vt-story--avg { justify-content: center; text-align: center; background: var(--vt-cream); align-self: start; }
-.vt-story--avg .vt-story__body { align-items: center; justify-content: center; gap: var(--vt-s1); padding: var(--vt-s3); }
-.vt-story--avg .vt-story__stars { gap: 4px; }
-.vt-story--avg .vt-story__star-wrap, .vt-story--avg .vt-story__star { width: 1.5rem; height: 1.5rem; }
-.vt-story__avg-num { margin: 0; font-family: var(--font-heading--family); font-size: 3rem; font-weight: 600; line-height: 1; color: var(--vt-navy); }
-.vt-story__avg-num span { font-size: 1.125rem; font-weight: 400; opacity: 0.7; }
-.vt-story__avg-note { margin: 0; font-size: var(--vt-fs-small); opacity: 0.75; }
-
-.vt-story__result {
-  align-self: flex-start;
-  margin: 0;
-  padding: 2px var(--vt-s2);
-  background: var(--vt-navy);
-  color: var(--vt-cream);
-  border-radius: 999px;
-  font-size: var(--vt-fs-small);
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.vt-story__quote { margin: 0; font-size: var(--vt-fs-body); font-style: italic; line-height: 1.5; color: var(--color-foreground); }
+.vt-story__quote { margin: 0; font-size: var(--vt-fs-body); font-style: italic; line-height: 1.5; color: var(--color-foreground); overflow-wrap: anywhere; }
 .vt-story__quote::before { content: '\201C'; }
 .vt-story__quote::after { content: '\201D'; }
 
-.vt-story__who { margin: auto 0 0; padding-top: var(--vt-s2); display: grid; font-size: var(--vt-fs-small); line-height: 1.4; }
-.vt-story__who strong { color: var(--vt-navy); }
+/* Footer: pinned to the card bottom. Name left, stars right (when a rating exists). */
+.vt-story__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--vt-s2); margin-top: auto; padding-top: var(--vt-s3); border-top: 1px solid var(--vt-line); }
+.vt-story__who { display: grid; min-width: 0; margin: 0; font-size: var(--vt-fs-small); line-height: 1.4; }
+.vt-story__who strong { color: var(--vt-navy); font-weight: 700; }
 .vt-story__who span { opacity: 0.75; }
 
-.vt-stories--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.vt-stories--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vt-s4); }
-.vt-stories--two .vt-story__media { aspect-ratio: 4 / 3; }
-.vt-stories--two .vt-story__quote { font-size: 1.125rem; }
+/* No photo: same frame. A gold opening mark takes the photo's place and the quote steps up one size. */
+.vt-story--text .vt-story__body::before {
+  content: '\201C';
+  display: block;
+  height: 1.75rem;
+  margin-bottom: calc(var(--vt-s2) * -1);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vt-gold);
+}
+.vt-story--text .vt-story__quote { font-size: var(--vt-fs-h3); line-height: 1.45; color: var(--vt-navy); }
+.vt-story--text .vt-story__quote::before { content: none; }
 
-@media (max-width: 989px) {
-  .vt-stories, .vt-stories--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Two stories: nothing to swipe. Stacked on phones, side by side from 750px. */
+.vt-stories--two { display: grid; grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; overflow: visible; }
+
+@media (min-width: 750px) {
+  .vt-stories__head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--vt-s4); }
+  .vt-stories__summary { flex: none; }
+  .vt-stories--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vt-s4); }
+  .vt-story__body { padding: var(--vt-s4) var(--vt-s3) var(--vt-s3); }
 }
 
-/* Phones: swipe row with the next card peeking, so 4 tall cards do not stack into a long scroll. */
-@media (max-width: 749px) {
-  .vt-stories {
-    display: flex;
-    gap: var(--vt-s3);
-    margin-inline: calc(var(--page-margin, 16px) * -1);
-    padding-inline: var(--page-margin, 16px);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin, 16px);
-    -webkit-overflow-scrolling: touch;
+/* Desktop: full rows only, equal height per row. */
+@media (min-width: 990px) {
+  .vt-stories,
+  .vt-stories--two {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--vt-s4);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
   }
-  .vt-stories::-webkit-scrollbar { display: none; }
-  .vt-stories { scrollbar-width: none; padding-bottom: var(--vt-s1); }
-  .vt-story { flex: 0 0 82%; max-width: 20rem; scroll-snap-align: start; scroll-snap-stop: always; }
-  /* Shorter photo so quote, name and result show without a tall card. */
-  .vt-story__media { aspect-ratio: 4 / 3; }
-  .vt-story--text { flex: 0 0 72%; align-self: center; }
-  .vt-story--avg { flex: 0 0 auto; width: 9.5rem; max-width: none; align-self: center; }
-  .vt-story--avg .vt-story__avg-num { font-size: 2.25rem; }
-  .vt-story--avg .vt-story__star-wrap, .vt-story--avg .vt-story__star { width: 1.125rem; height: 1.125rem; }
-  .vt-story--avg .vt-story__avg-note { font-size: 0.75rem; }
-  .vt-story__body { padding: var(--vt-s3); gap: var(--vt-s1); }
-  .vt-story__who { padding-top: var(--vt-s1); }
-  .vt-story__quote { font-size: var(--vt-fs-body); line-height: 1.45; overflow-wrap: anywhere; }
-  /* Two stories: stack full width, nothing to swipe. */
-  .vt-stories--two { display: grid; grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; overflow: visible; }
-  .vt-stories--two .vt-story { max-width: none; }
-  .vt-stories--two .vt-story__media { aspect-ratio: 4 / 3; }
-  .vt-stories--two .vt-story__quote { font-size: var(--vt-fs-body); }
+  .vt-story { grid-column: span 3; }
+  .vt-story--mid { grid-column: span 4; }
+  .vt-story--wide { grid-column: span 6; }
+
+  .vt-story__media { aspect-ratio: 1 / 1; }
+  .vt-story--mid .vt-story__media { aspect-ratio: 4 / 3; }
+  .vt-story__body { padding: var(--vt-s4); }
+  .vt-story--text .vt-story__body { padding-top: var(--vt-s4); }
+
+  /* Wide card: photo beside the text. */
+  .vt-story--wide { flex-direction: row; }
+  .vt-story--wide .vt-story__media { flex: 0 0 42%; aspect-ratio: 4 / 5; }
+  .vt-story--wide .vt-story__quote { font-size: var(--vt-fs-h3); }
 }

@@ -1,21 +1,28 @@
-{%- comment -%} Params: image, rating (1-5 integer, optional), rating_decimal (1-5, halves, optional, wins over rating), quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
-<li class="vt-story{% if image == blank %} vt-story--text{% endif %}">
+{%- comment -%}
+  One story card, used by sections/vt-stories.liquid.
+  Params: image (optional), rating (1-5 integer, optional), rating_decimal (1-5, halves, optional, wins over rating), quote, name, context,
+  size ('wide', 'mid' or blank: desktop grid span, set by the section).
+  Layout: optional photo, quote, footer with the name left and the stars right. No rating = no stars, nothing else moves.
+{%- endcomment -%}
+<li class="vt-story{% if image == blank %} vt-story--text{% endif %}{% if size != blank %} vt-story--{{ size }}{% endif %}">
   {%- if image != blank -%}
     {%- assign vt_alt = image.alt | default: quote -%}
     <div class="vt-story__media">
-      {{ image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 250px, (min-width: 750px) 45vw, 78vw', alt: vt_alt }}
+      {{ image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '350, 500, 700, 800', sizes: '(min-width: 990px) 350px, 310px', alt: vt_alt }}
     </div>
   {%- endif -%}
   <div class="vt-story__body">
+    {%- if quote != blank -%}<blockquote class="vt-story__quote">{{ quote | escape }}</blockquote>{%- endif -%}
     {%- assign vt_rating = rating | plus: 0 -%}
     {%- if rating_decimal != blank -%}{%- assign vt_rating = rating_decimal | times: 1.0 -%}{%- endif -%}
-    {%- if vt_rating >= 1 and vt_rating <= 5 -%}
-      {% render 'vt-stars', value: vt_rating %}
-    {%- endif -%}
-    {%- if quote != blank -%}<blockquote class="vt-story__quote">{{ quote | escape }}</blockquote>{%- endif -%}
-    <p class="vt-story__who">
-      <strong>{{ name | escape }}</strong>
-      {%- if context != blank -%}<span>{{ context | escape }}</span>{%- endif -%}
-    </p>
+    <div class="vt-story__foot">
+      <p class="vt-story__who">
+        <strong>{{ name | escape }}</strong>
+        {%- if context != blank -%}<span>{{ context | escape }}</span>{%- endif -%}
+      </p>
+      {%- if vt_rating >= 1 and vt_rating <= 5 -%}
+        {% render 'vt-stars', value: vt_rating %}
+      {%- endif -%}
+    </div>
   </div>
 </li>

@@ -1,38 +1,59 @@
 {%- comment -%}
-  VT Stories: real trip stories with a photo, a quote and one scannable result.
+  VT Stories: real trip stories. One card system: optional photo, quote, name, optional stars.
   Data per product: metafield vtx.stories (list of vt_story metaobjects). Optional vtx.stories_heading. Optional per-story rating (1-5): stars show only when set.
-  Rules by story count: 0 or 1 = section hidden. 2 = two large cards across the full width. 3 or more = card grid.
+  Rules by story count: 0 or 1 = section hidden. 2 = two wide cards. 3 or more = grid on desktop, swipe row below 990px.
+  Summary strip (average, stars, count) is computed here from the ratings that exist and shows only with 2+ ratings. Never hard-code it.
   No fallback stories. A product without its own stories shows nothing. See docs/vt-stories-setup.md.
 {%- endcomment -%}
 {%- assign vt_items = product.metafields.vtx.stories.value -%}
 {%- assign vt_heading = product.metafields.vtx.stories_heading.value | default: section.settings.heading -%}
 {%- if vt_items.size >= 2 -%}
   {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} Average of the ratings that are set (1-5). Stories without a rating are left out. {%- endcomment -%}
+  {%- assign vt_sum = 0.0 -%}
+  {%- assign vt_n = 0 -%}
+  {%- for item in vt_items -%}
+    {%- assign vt_r = item.rating.value | plus: 0 -%}
+    {%- if item.rating_decimal.value != blank -%}{%- assign vt_r = item.rating_decimal.value | times: 1.0 -%}{%- endif -%}
+    {%- if vt_r >= 1 and vt_r <= 5 -%}{%- assign vt_sum = vt_sum | plus: vt_r -%}{%- assign vt_n = vt_n | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- comment -%}
+    Desktop grid has 12 tracks. Card spans are chosen so every row is full (no orphan card):
+    wide = 6 tracks (2 per row), mid = 4 (3 per row), default = 3 (4 per row).
+    2 stories: 2 wide. 5: 2 wide + 3 mid. Otherwise rows of 3 first, then rows of 4 (3: 3, 4: 4, 6: 3+3, 7: 3+4, 8: 4+4, 9: 3+3+3 ...).
+  {%- endcomment -%}
+  {%- assign vt_count = vt_items.size -%}
+  {%- assign vt_wide = 0 -%}
+  {%- if vt_count == 2 -%}
+    {%- assign vt_wide = 2 -%}
+    {%- assign vt_mid = 0 -%}
+  {%- elsif vt_count == 5 -%}
+    {%- assign vt_wide = 2 -%}
+    {%- assign vt_mid = 3 -%}
+  {%- else -%}
+    {%- assign vt_mid = vt_count | modulo: 4 | times: -1 | plus: 4 | modulo: 4 | times: 3 -%}
+  {%- endif -%}
+  {%- assign vt_mid_end = vt_wide | plus: vt_mid -%}
   <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
     <div class="vt-sec__inner">
-      {%- if vt_heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ vt_heading | escape }}</h2>{%- endif -%}
-      {%- if section.settings.subheading != blank -%}<p class="vt-stories__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
-      <ul class="vt-stories{% if vt_items.size == 2 %} vt-stories--two{% elsif vt_items.size == 3 %} vt-stories--three{% endif %}" role="list">
-        {%- comment -%} Average of the ratings that are set. Stories without a rating are left out. Shown only with 2+ ratings. {%- endcomment -%}
-        {%- assign vt_sum = 0.0 -%}
-        {%- assign vt_n = 0 -%}
-        {%- for item in vt_items -%}
-          {%- assign vt_r = item.rating.value | plus: 0 -%}
-          {%- if item.rating_decimal.value != blank -%}{%- assign vt_r = item.rating_decimal.value | times: 1.0 -%}{%- endif -%}
-          {%- if vt_r >= 1 -%}{%- assign vt_sum = vt_sum | plus: vt_r -%}{%- assign vt_n = vt_n | plus: 1 -%}{%- endif -%}
-        {%- endfor -%}
+      <div class="vt-stories__head">
+        <div class="vt-stories__intro">
+          {%- if vt_heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ vt_heading | escape }}</h2>{%- endif -%}
+          {%- if section.settings.subheading != blank -%}<p class="vt-stories__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+        </div>
         {%- if vt_n >= 2 -%}
           {%- assign vt_avg = vt_sum | divided_by: vt_n | round: 1 -%}
-          <li class="vt-story vt-story--avg">
-            <div class="vt-story__body">
-              <p class="vt-story__avg-num">{{ vt_avg }}<span> / 5</span></p>
-              {% render 'vt-stars', value: vt_avg %}
-              <p class="vt-story__avg-note">Based on {{ vt_n }} ratings</p>
-            </div>
-          </li>
+          <div class="vt-stories__summary">
+            <p class="vt-stories__avg">{{ vt_avg }}<span> / 5</span></p>
+            {% render 'vt-stars', value: vt_avg %}
+            <p class="vt-stories__count">Based on {{ vt_n }} ratings</p>
+          </div>
         {%- endif -%}
+      </div>
+      <ul class="vt-stories{% if vt_count == 2 %} vt-stories--two{% endif %}" role="list">
         {%- for item in vt_items -%}
-          {% render 'vt-story-card', image: item.image.value, rating: item.rating.value, rating_decimal: item.rating_decimal.value, quote: item.quote.value, name: item.name.value, context: item.context.value %}
+          {%- if forloop.index <= vt_wide -%}{%- assign vt_size = 'wide' -%}{%- elsif forloop.index <= vt_mid_end -%}{%- assign vt_size = 'mid' -%}{%- else -%}{%- assign vt_size = '' -%}{%- endif -%}
+          {% render 'vt-story-card', image: item.image.value, rating: item.rating.value, rating_decimal: item.rating_decimal.value, quote: item.quote.value, name: item.name.value, context: item.context.value, size: vt_size %}
         {%- endfor -%}
       </ul>
     </div>
