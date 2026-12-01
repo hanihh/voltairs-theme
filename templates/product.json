@@ -789,6 +789,10 @@
         "padding-block-end": 48
       }
     },
+    "section_pdp_stories": {
+      "type": "vt-stories",
+      "settings": {"heading": "First trip with Voltairs", "color_scheme": "scheme-1"}
+    },
     "section_pdp_problem": {
       "type": "custom-liquid",
       "disabled": true,
@@ -1897,6 +1901,7 @@
     "main",
     "marquee_z9PeaH",
     "voltairs_social_proof",
+    "section_pdp_stories",
     "section_pdp_problem",
     "section_pdp_savings",
     "section_pdp_compare",

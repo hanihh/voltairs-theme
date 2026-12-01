@@ -1,0 +1,25 @@
+{%- comment -%} Params: image, rating (1-5, optional), result, quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
+<li class="vt-story">
+  {%- if image != blank -%}
+    {%- assign vt_alt = image.alt | default: quote -%}
+    <div class="vt-story__media">
+      {{ image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 250px, (min-width: 750px) 45vw, 78vw', alt: vt_alt }}
+    </div>
+  {%- endif -%}
+  <div class="vt-story__body">
+    {%- assign vt_rating = rating | plus: 0 -%}
+    {%- if vt_rating >= 1 and vt_rating <= 5 -%}
+      <p class="vt-story__stars" role="img" aria-label="{{ vt_rating }} out of 5 stars">
+        {%- for i in (1..5) -%}
+          <svg class="vt-story__star{% if i > vt_rating %} is-off{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        {%- endfor -%}
+      </p>
+    {%- endif -%}
+    {%- if result != blank -%}<p class="vt-story__result">{{ result | escape }}</p>{%- endif -%}
+    {%- if quote != blank -%}<blockquote class="vt-story__quote">{{ quote | escape }}</blockquote>{%- endif -%}
+    <p class="vt-story__who">
+      <strong>{{ name | escape }}</strong>
+      {%- if context != blank -%}<span>{{ context | escape }}</span>{%- endif -%}
+    </p>
+  </div>
+</li>

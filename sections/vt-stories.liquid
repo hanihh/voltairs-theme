@@ -1,0 +1,40 @@
+{%- comment -%}
+  VT Stories: real trip stories with a photo, a quote and one scannable result.
+  Data per product: metafield vtx.stories (list of vt_story metaobjects). Optional vtx.stories_heading. Optional per-story rating (1-5): stars show only when set.
+  Rules by story count: 0 or 1 = section hidden. 2 = two large cards across the full width. 3 or more = card grid.
+  No fallback stories. A product without its own stories shows nothing. See docs/vt-stories-setup.md.
+{%- endcomment -%}
+{%- assign vt_items = product.metafields.vtx.stories.value -%}
+{%- assign vt_heading = product.metafields.vtx.stories_heading.value | default: section.settings.heading -%}
+{%- if vt_items.size >= 2 -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="vt-sec__inner">
+      {%- if vt_heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ vt_heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.subheading != blank -%}<p class="vt-stories__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      <ul class="vt-stories{% if vt_items.size == 2 %} vt-stories--two{% elsif vt_items.size == 3 %} vt-stories--three{% endif %}" role="list">
+        {%- for item in vt_items -%}
+          {% render 'vt-story-card', image: item.image.value, rating: item.rating.value, result: item.result.value, quote: item.quote.value, name: item.name.value, context: item.context.value %}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VT Stories",
+  "tag": "section",
+  "class": "vt-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "First trip with Voltairs" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "info": "Optional. Keep it factual." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [
+    {
+      "name": "VT Stories",
+      "settings": { "heading": "First trip with Voltairs" }
+    }
+  ]
+}
+{% endschema %}

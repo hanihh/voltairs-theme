@@ -672,3 +672,77 @@
     color: var(--vt-navy);
   }
 }
+
+/* ---------- Stories (vt-stories): photo + quote + one result per card ---------- */
+.vt-stories__sub { margin: calc(var(--vt-s2) * -1) 0 var(--vt-s4); color: var(--color-foreground); opacity: 0.8; }
+
+.vt-stories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--vt-s3);
+}
+
+.vt-story {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--vt-white);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+}
+
+.vt-story__media { aspect-ratio: 4 / 5; background: var(--vt-cream); }
+.vt-story__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.vt-story__body { display: flex; flex-direction: column; gap: var(--vt-s2); flex: 1; padding: var(--vt-s3); }
+
+.vt-story__stars { display: flex; gap: 2px; margin: 0; }
+.vt-story__star { width: 1.125rem; height: 1.125rem; fill: var(--vt-gold); stroke: var(--vt-navy); stroke-width: 1; stroke-linejoin: round; }
+.vt-story__star.is-off { fill: none; stroke: var(--vt-line); }
+
+.vt-story__result {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px var(--vt-s2);
+  background: var(--vt-navy);
+  color: var(--vt-cream);
+  border-radius: 999px;
+  font-size: var(--vt-fs-small);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.vt-story__quote { margin: 0; font-size: var(--vt-fs-body); line-height: 1.5; color: var(--color-foreground); }
+
+.vt-story__who { margin: auto 0 0; padding-top: var(--vt-s2); display: grid; font-size: var(--vt-fs-small); line-height: 1.4; }
+.vt-story__who strong { color: var(--vt-navy); }
+.vt-story__who span { opacity: 0.75; }
+
+.vt-stories--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vt-stories--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vt-s4); }
+.vt-stories--two .vt-story__media { aspect-ratio: 4 / 3; }
+.vt-stories--two .vt-story__quote { font-size: 1.125rem; }
+
+@media (max-width: 989px) {
+  .vt-stories, .vt-stories--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: swipe row with the next card peeking, so 4 tall cards do not stack into a long scroll. */
+@media (max-width: 749px) {
+  .vt-stories {
+    display: flex;
+    gap: var(--vt-s3);
+    margin-inline: calc(var(--page-margin, 16px) * -1);
+    padding-inline: var(--page-margin, 16px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin, 16px);
+    -webkit-overflow-scrolling: touch;
+  }
+  .vt-story { flex: 0 0 78%; scroll-snap-align: start; }
+  /* Two stories: stack full width, nothing to swipe. */
+  .vt-stories--two { display: grid; grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
