@@ -1,0 +1,17 @@
+{%- comment -%} Params: image, result, quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
+<li class="vt-story">
+  {%- if image != blank -%}
+    {%- assign vt_alt = image.alt | default: quote -%}
+    <div class="vt-story__media">
+      {{ image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 250px, (min-width: 750px) 45vw, 78vw', alt: vt_alt }}
+    </div>
+  {%- endif -%}
+  <div class="vt-story__body">
+    {%- if result != blank -%}<p class="vt-story__result">{{ result | escape }}</p>{%- endif -%}
+    {%- if quote != blank -%}<blockquote class="vt-story__quote">{{ quote | escape }}</blockquote>{%- endif -%}
+    <p class="vt-story__who">
+      <strong>{{ name | escape }}</strong>
+      {%- if context != blank -%}<span>{{ context | escape }}</span>{%- endif -%}
+    </p>
+  </div>
+</li>

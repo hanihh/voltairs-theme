@@ -1,36 +1,30 @@
 {%- comment -%}
   VT Stories: real trip stories with a photo, a quote and one scannable result.
-  Fully block-driven, so the same section works for any product or app: add this
-  section to a template, then add, remove or reorder story blocks in the theme editor.
-  A story without a photo still renders (text only). Never add a story you cannot back up.
+  Per product: fill the product metafield vtx.stories (list of vt_story metaobjects).
+  Optional vtx.stories_heading overrides the heading for that product.
+  Fallback: if the metafield is empty, the section's own story blocks show (same on every product).
+  If both are empty the section renders nothing. Only add stories you can back up.
 {%- endcomment -%}
-{%- if section.blocks.size > 0 -%}
+{%- assign vt_items = product.metafields.vtx.stories.value -%}
+{%- assign vt_heading = product.metafields.vtx.stories_heading.value | default: section.settings.heading -%}
+{%- if vt_items.size > 0 or section.blocks.size > 0 -%}
   {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
   <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
     <div class="vt-sec__inner">
-      {%- if section.settings.heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if vt_heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ vt_heading | escape }}</h2>{%- endif -%}
       {%- if section.settings.subheading != blank -%}<p class="vt-stories__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
       <ul class="vt-stories" role="list">
-        {%- for block in section.blocks -%}
-          <li class="vt-story" {{ block.shopify_attributes }}>
-            {%- if block.settings.image != blank -%}
-              {%- assign vt_alt = block.settings.image.alt | default: block.settings.quote -%}
-              <div class="vt-story__media">
-                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 250px, (min-width: 750px) 45vw, 78vw', alt: vt_alt }}
-              </div>
-            {%- endif -%}
-            <div class="vt-story__body">
-              {%- if block.settings.result != blank -%}<p class="vt-story__result">{{ block.settings.result | escape }}</p>{%- endif -%}
-              {%- if block.settings.quote != blank -%}
-                <blockquote class="vt-story__quote">{{ block.settings.quote | escape }}</blockquote>
-              {%- endif -%}
-              <p class="vt-story__who">
-                <strong>{{ block.settings.name | escape }}</strong>
-                {%- if block.settings.context != blank -%}<span>{{ block.settings.context | escape }}</span>{%- endif -%}
-              </p>
-            </div>
-          </li>
-        {%- endfor -%}
+        {%- if vt_items.size > 0 -%}
+          {%- for item in vt_items -%}
+            {% render 'vt-story-card', image: item.image.value, result: item.result.value, quote: item.quote.value, name: item.name.value, context: item.context.value %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            <span {{ block.shopify_attributes }} style="display: contents">
+              {% render 'vt-story-card', image: block.settings.image, result: block.settings.result, quote: block.settings.quote, name: block.settings.name, context: block.settings.context %}
+            </span>
+          {%- endfor -%}
+        {%- endif -%}
       </ul>
     </div>
   </section>
