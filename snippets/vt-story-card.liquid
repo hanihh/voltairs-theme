@@ -1,5 +1,5 @@
 {%- comment -%} Params: image, rating (1-5 integer, optional), rating_decimal (1-5, halves, optional, wins over rating), quote, name, context. One story card, used by sections/vt-stories.liquid. {%- endcomment -%}
-<li class="vt-story">
+<li class="vt-story{% if image == blank %} vt-story--text{% endif %}">
   {%- if image != blank -%}
     {%- assign vt_alt = image.alt | default: quote -%}
     <div class="vt-story__media">

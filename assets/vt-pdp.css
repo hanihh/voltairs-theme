@@ -733,6 +733,13 @@
 .vt-story__star.is-off { fill: none; stroke: var(--vt-navy); }
 .vt-story__star--fill { position: absolute; inset: 0; stroke: none; }
 
+/* Text-only card (no photo): compact, cream, gold accent line, stars on top. */
+.vt-story--text { align-self: start; background: var(--vt-cream); border-color: transparent; border-inline-start: 4px solid var(--vt-gold); border-radius: var(--vt-radius); }
+.vt-story--text .vt-story__body { gap: var(--vt-s2); padding: var(--vt-s3); }
+.vt-story--text .vt-story__stars { order: -1; }
+.vt-story--text .vt-story__quote { font-size: 1.0625rem; line-height: 1.4; }
+.vt-story--text .vt-story__who { margin: 0; padding-top: var(--vt-s1); }
+
 /* Average card: big number, stars, count. Centered, no photo. */
 .vt-story--avg { justify-content: center; text-align: center; background: var(--vt-cream); align-self: start; }
 .vt-story--avg .vt-story__body { align-items: center; justify-content: center; gap: var(--vt-s1); padding: var(--vt-s3); }
@@ -788,6 +795,7 @@
   .vt-story { flex: 0 0 82%; max-width: 20rem; scroll-snap-align: start; scroll-snap-stop: always; }
   /* Shorter photo so quote, name and result show without a tall card. */
   .vt-story__media { aspect-ratio: 4 / 3; }
+  .vt-story--text { flex: 0 0 72%; align-self: center; }
   .vt-story--avg { flex: 0 0 auto; width: 9.5rem; max-width: none; align-self: center; }
   .vt-story--avg .vt-story__avg-num { font-size: 2.25rem; }
   .vt-story--avg .vt-story__star-wrap, .vt-story--avg .vt-story__star { width: 1.125rem; height: 1.125rem; }
