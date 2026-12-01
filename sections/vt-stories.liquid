@@ -1,0 +1,107 @@
+{%- comment -%}
+  VT Stories: real trip stories with a photo, a quote and one scannable result.
+  Fully block-driven, so the same section works for any product or app: add this
+  section to a template, then add, remove or reorder story blocks in the theme editor.
+  A story without a photo still renders (text only). Never add a story you cannot back up.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  {{ 'vt-pdp.css' | asset_url | stylesheet_tag }}
+  <section class="vt-sec color-{{ section.settings.color_scheme }}" aria-labelledby="vt-h-{{ section.id }}" {{ section.shopify_attributes }}>
+    <div class="vt-sec__inner">
+      {%- if section.settings.heading != blank -%}<h2 class="vt-sec__title" id="vt-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.subheading != blank -%}<p class="vt-stories__sub">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      <ul class="vt-stories" role="list">
+        {%- for block in section.blocks -%}
+          <li class="vt-story" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- assign vt_alt = block.settings.image.alt | default: block.settings.quote -%}
+              <div class="vt-story__media">
+                {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(min-width: 990px) 250px, (min-width: 750px) 45vw, 78vw', alt: vt_alt }}
+              </div>
+            {%- endif -%}
+            <div class="vt-story__body">
+              {%- if block.settings.result != blank -%}<p class="vt-story__result">{{ block.settings.result | escape }}</p>{%- endif -%}
+              {%- if block.settings.quote != blank -%}
+                <blockquote class="vt-story__quote">{{ block.settings.quote | escape }}</blockquote>
+              {%- endif -%}
+              <p class="vt-story__who">
+                <strong>{{ block.settings.name | escape }}</strong>
+                {%- if block.settings.context != blank -%}<span>{{ block.settings.context | escape }}</span>{%- endif -%}
+              </p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "VT Stories",
+  "tag": "section",
+  "class": "vt-section",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo of the product in use" },
+        { "type": "text", "id": "result", "label": "Result (short, scannable)", "info": "Example: 1 carry-on" },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+        { "type": "text", "id": "context", "label": "Who or where", "info": "Example: Sister, Spain trip" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "First trip with Voltairs" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "info": "Optional. Keep it factual." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [
+    {
+      "name": "VT Stories",
+      "settings": { "heading": "First trip with Voltairs" },
+      "blocks": [
+        {
+          "type": "story",
+          "settings": {
+            "result": "1 carry-on",
+            "quote": "I packed my whole Spain trip in a single carry-on.",
+            "name": "My sister",
+            "context": "Spain trip"
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "result": "2 bags, 10 days",
+            "quote": "Ten days in Dubai on a business trip, two bags. One held clean clothes, the other held worn ones.",
+            "name": "Hani",
+            "context": "Founder, Dubai business trip"
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "result": "No carry-on",
+            "quote": "I pack it in my backpack on short trips instead of taking a carry-on.",
+            "name": "Ubay",
+            "context": "Repeat short trips"
+          }
+        },
+        {
+          "type": "story",
+          "settings": {
+            "result": "4 checked bags to 2",
+            "quote": "We compressed all our clothes and cut our checked bags from 4 to 2.",
+            "name": "Hani's family",
+            "context": "Family kit"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
