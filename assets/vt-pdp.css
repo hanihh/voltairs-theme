@@ -724,7 +724,6 @@
 }
 .vt-stories__avg { margin: 0; font-family: var(--font-heading--family); font-size: 1.5rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
 .vt-stories__avg span { font-family: var(--font-body--family); font-size: var(--vt-fs-small); font-weight: 400; letter-spacing: 0; opacity: 0.75; }
-.vt-stories__count { margin: 0; padding-inline-start: var(--vt-s2); border-inline-start: 1px solid rgb(3 39 91 / 0.2); font-size: var(--vt-fs-small); line-height: 1.2; opacity: 0.8; }
 
 /* Stars: one style everywhere. Navy outline keeps them readable on white and cream. */
 .vt-story__stars { display: flex; flex: none; gap: 1px; margin: 0; line-height: 0; }
