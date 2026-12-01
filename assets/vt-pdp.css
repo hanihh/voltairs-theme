@@ -699,6 +699,10 @@
 
 .vt-story__body { display: flex; flex-direction: column; gap: var(--vt-s2); flex: 1; padding: var(--vt-s3); }
 
+.vt-story__stars { display: flex; gap: 2px; margin: 0; }
+.vt-story__star { width: 1.125rem; height: 1.125rem; fill: var(--vt-gold); stroke: var(--vt-navy); stroke-width: 1; stroke-linejoin: round; }
+.vt-story__star.is-off { fill: none; stroke: var(--vt-line); }
+
 .vt-story__result {
   align-self: flex-start;
   margin: 0;

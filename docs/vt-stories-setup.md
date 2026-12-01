@@ -10,6 +10,7 @@ Product metafield `vtx.stories`: list of `vt_story` metaobjects. Optional `vtx.s
 | --- | --- | --- |
 | image | file (image) | photo of the product in use (optional) |
 | result | single line text | short chip, e.g. "1 carry-on" |
+| rating | integer 1 to 5 | optional stars on the card. Empty = no stars |
 | quote | multi-line text | what they said |
 | name | single line text | who |
 | context | single line text | trip or relation, e.g. "Spain trip" |
@@ -31,3 +32,7 @@ Product metafield `vtx.stories`: list of `vt_story` metaobjects. Optional `vtx.s
 | 4 or more | four-column grid (swipe row on phones) |
 
 No fallback stories: a product without its own stories shows nothing.
+
+## Ratings rule
+
+Enter a rating only if that person gave it. No guessed or averaged stars, and no overall score on the page (brand rule and FTC 16 CFR Part 465).
