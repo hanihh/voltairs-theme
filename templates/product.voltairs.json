@@ -406,6 +406,10 @@
         "color_scheme": "scheme-fd09e12e-5c3d-405a-bf80-96e8eeed9c9c"
       }
     },
+    "vt_stories": {
+      "type": "vt-stories",
+      "settings": {"heading": "First trip with Voltairs", "color_scheme": "scheme-1"}
+    },
     "vt_steps": {
       "type": "vt-steps",
       "settings": {
@@ -475,6 +479,7 @@
   "order": [
     "main",
     "vt_proof_media",
+    "vt_stories",
     "vt_steps",
     "vt_specs",
     "vt_fit",
