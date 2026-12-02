@@ -17,7 +17,7 @@
         "announcement_mxxhta": {
           "type": "_announcement",
           "settings": {
-            "text": "<strong>BLACK FRIDAY · UP TO 40% OFF + GIFTS · ENDS DEC 1</strong>",
+            "text": "<strong>WINTER SALE · LIMITED TIME ONLY</strong>",
             "link": "",
             "font": "var(--font-primary--family)",
             "font_size": "0.75rem",

@@ -9,46 +9,6 @@
  */
 {
   "sections": {
-    "vbf_hero_bf2026": {
-      "type": "vbf-hero",
-      "settings": {
-        "eyebrow": "BLACK FRIDAY · ENDS DEC 1",
-        "heading_1": "Our Biggest Sale |of the Year.",
-        "heading_2": "Up to 40% Off.",
-        "subheading": "Buy 2+ bags: <strong>FREE</strong> air pump. Family Pack: <strong>FREE</strong> AI Travel Planner too.",
-        "product_image": "shopify://shop_images/vbf-bf2026-kit-cutout.webp",
-        "product_size_mobile": 120,
-        "product_x_mobile": 60,
-        "product_y_mobile": 50,
-        "product_rotation": -15,
-        "product_size_desktop": 640,
-        "show_sticker": true,
-        "sticker_line_1": "FREE",
-        "sticker_line_2": "PUMP",
-        "show_prices": false,
-        "solo_label": "Solo",
-        "solo_price": "$89.99",
-        "solo_compare": "$129.98",
-        "solo_note": "+ free pump",
-        "family_label": "Family",
-        "family_price": "$155.99",
-        "family_compare": "$259.96",
-        "family_note": "+ 2 pumps + Planner",
-        "family_badge": "BEST VALUE",
-        "cta_label": "Claim My Black Friday Kit →",
-        "cta_link": "shopify://products/voltairs-travel-vacuum-bag-kit-compression-bag-free-multi-function-air-pump",
-        "guarantee": "Free US shipping · 100-day money-back guarantee",
-        "end_date": "2026-12-02T04:59:00Z",
-        "hide_after_end": true,
-        "enable_motion": true,
-        "color_navy": "#03275b",
-        "color_top": "#011b40",
-        "color_glow": "#2358a6",
-        "color_glow_mid": "#1a4a8c",
-        "color_accent": "#fdc656",
-        "color_text": "#efeeeb"
-      }
-    },
     "section_hero": {
       "type": "section",
       "blocks": {
@@ -2010,10 +1970,24 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "winter_hero": {
+      "type": "winter-hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "eyebrow": "Winter Sale",
+        "heading": "Pack light. Save big this winter.",
+        "subheading": "One carry-on. Up to 60% less space. Extra savings on every kit.",
+        "image": "shopify://shop_images/vbf-bf2026-kit-cutout.webp",
+        "cta_label": "Shop the Winter Sale",
+        "cta_link": "shopify://products/voltairs-travel-vacuum-bag-kit-compression-bag-free-multi-function-air-pump",
+        "guarantee": "Free US shipping · 100-day money-back guarantee"
+      }
     }
   },
   "order": [
-    "vbf_hero_bf2026",
+    "winter_hero",
     "section_hero",
     "marquee_z9PeaH",
     "voltairs_social_proof",
