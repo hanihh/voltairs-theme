@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__haiku__superpowers__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 170.2,
+  "cost_usd": 0.049501199999999995,
+  "num_turns": 28,
+  "duration_ms": 169476,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 52,
+   "cache_creation_input_tokens": 75817,
+   "cache_read_input_tokens": 1568660,
+   "output_tokens": 37292,
+   "output_tokens_details": {
+    "thinking_tokens": 12769
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 75817,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 404,
+     "cache_read_input_tokens": 89215,
+     "cache_creation_input_tokens": 891,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 891
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 52,
+    "outputTokens": 37292,
+    "cacheReadInputTokens": 1568660,
+    "cacheCreationInputTokens": 75817,
+    "webSearchRequests": 0,
+    "costUSD": 0.049501199999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 12769,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 75817,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` at the work folder root; it opens from disk and is checked only by running its script, since headless Chrome crashes in this sandbox, so the layout is unverified visually.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 2,
+   "Bash": 17,
+   "bash": 1,
+   "Write": 1,
+   "Edit": 4
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "brainstorming"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 37592,
+  "page_height": 3215,
+  "text_chars": 6361,
+  "svg_shapes": 62,
+  "canvases": 0,
+  "axe_serious": 3,
+  "axe_rules": [
+   "color-contrast",
+   "landmark-one-main",
+   "region",
+   "svg-img-alt"
+  ],
+  "mobile_scroll_width": 528,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.75,
+  "wrong_numbers": [],
+  "score": 0.75,
+  "success": false
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 2.0,
+   "F4": 0.0,
+   "F5": 1.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.75,
+  "findings_clear": 4,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 1,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Globex late-order churn risk is missing. Asia Pacific growth (+102%) appears only in the region table, with no headline. The rest is clear and specific.",
+    "cost_usd": 0.0589729
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 1,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong page with a clear action list. Globex account risk is missing. Asia Pacific's +102% growth sits in the region table but is never called out.",
+    "cost_usd": 0.15460200000000002
+   }
+  },
+  "cost_usd": 0.2135749
+ }
+}

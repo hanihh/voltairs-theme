@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__haiku__impeccable__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 171.3,
+  "cost_usd": 0.04717272,
+  "num_turns": 28,
+  "duration_ms": 170431,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 44,
+   "cache_creation_input_tokens": 74368,
+   "cache_read_input_tokens": 1269172,
+   "output_tokens": 39206,
+   "output_tokens_details": {
+    "thinking_tokens": 15547
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 74368,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 450,
+     "cache_read_input_tokens": 87685,
+     "cache_creation_input_tokens": 972,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 972
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 44,
+    "outputTokens": 39206,
+    "cacheReadInputTokens": 1269172,
+    "cacheCreationInputTokens": 74368,
+    "webSearchRequests": 0,
+    "costUSD": 0.04717272,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 15547,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 74368,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` in the project folder: a self-contained page, with the orders data embedded, that shows revenue up 23% year to date but average order down 13%, SwiftHaul's European on-time problem, 15 overdue open orders, and three actions for this week. I could not check the layout visually because headless Chrome crashes in this sandbox, so I verified the figures and text by running the page's script in Node against an independent Python calculation (they matched); the layout is unchecked",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 17,
+   "Write": 1,
+   "Edit": 7
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 312373,
+  "page_height": 2876,
+  "text_chars": 4150,
+  "svg_shapes": 14,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.792,
+  "wrong_numbers": [],
+  "score": 0.792,
+  "success": true
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 1.5,
+   "F3": 2.0,
+   "F4": 0.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.792,
+  "findings_clear": 5,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 0.8333333333333334,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Globex is never flagged as an account risk. It appears only as two rows in the overdue table. Everything else is clear, and the numbers fit accepted alternatives.",
+    "cost_usd": 0.0504023
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 1,
+    "F3": 2,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong page. The on-time drop uses a 90-day year-over-year window, which hides the sharp Nov-Dec fall. Globex is never flagged as an account at risk.",
+    "cost_usd": 0.14233459999999998
+   }
+  },
+  "cost_usd": 0.1927369
+ }
+}

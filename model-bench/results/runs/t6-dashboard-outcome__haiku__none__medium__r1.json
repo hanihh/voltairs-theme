@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__haiku__none__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 185.0,
+  "cost_usd": 0.0448372,
+  "num_turns": 22,
+  "duration_ms": 184202,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 44,
+   "cache_creation_input_tokens": 63976,
+   "cache_read_input_tokens": 1137360,
+   "output_tokens": 41328,
+   "output_tokens_details": {
+    "thinking_tokens": 21014
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 63976,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 510,
+     "cache_read_input_tokens": 80221,
+     "cache_creation_input_tokens": 902,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 902
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 44,
+    "outputTokens": 41328,
+    "cacheReadInputTokens": 1137360,
+    "cacheCreationInputTokens": 63976,
+    "webSearchRequests": 0,
+    "costUSD": 0.0448372,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 21014,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 63976,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `index.html`, with the data embedded and no external references: revenue is up 23%, but on-time delivery has fallen to 87% over the last 8 weeks, mostly from SwiftHaul in Europe at 48%; I could not check the layout in a browser because headless Chrome crashes in this sandbox.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 21
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 226425,
+  "page_height": 2676,
+  "text_chars": 5179,
+  "svg_shapes": 19,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.875,
+  "wrong_numbers": [],
+  "score": 0.875,
+  "success": true
+ }
+}

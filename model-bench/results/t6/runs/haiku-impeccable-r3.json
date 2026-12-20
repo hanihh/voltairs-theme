@@ -1,0 +1,153 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t6-dashboard-outcome__haiku__impeccable__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 109.9,
+  "cost_usd": 0.034370649999999996,
+  "num_turns": 21,
+  "duration_ms": 109100,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 32,
+   "cache_creation_input_tokens": 64135,
+   "cache_read_input_tokens": 876295,
+   "output_tokens": 25555,
+   "output_tokens_details": {
+    "thinking_tokens": 8758
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 64135,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 495,
+     "cache_read_input_tokens": 76637,
+     "cache_creation_input_tokens": 1787,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1787
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 32,
+    "outputTokens": 25555,
+    "cacheReadInputTokens": 876295,
+    "cacheCreationInputTokens": 64135,
+    "webSearchRequests": 0,
+    "costUSD": 0.034370649999999996,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 8758,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 64135,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `index.html` in the project folder: a single static file with no network or external assets. I could not render-check it, because headless Chrome aborts in this sandbox and the impeccable engine would not install.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 16,
+   "Read": 2
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 2
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 15686,
+  "page_height": 3382,
+  "text_chars": 4438,
+  "svg_shapes": 31,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [
+   "empty-table-header"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.75,
+  "wrong_numbers": [],
+  "score": 0.75,
+  "success": true
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 2.0,
+   "F4": 1.0,
+   "F5": 0.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.75,
+  "findings_clear": 4,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 1,
+    "F5": 0,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Globex appears only as a 17% concentration note and two overdue open orders, with no churn-risk call-out. Asia Pacific growth is missing entirely.",
+    "cost_usd": 0.0511369
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 1,
+    "F5": 0,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong, clear page. Globex share appears only as a footnote and its late orders are never flagged. Asia Pacific's growth is never mentioned.",
+    "cost_usd": 0.1372814
+   }
+  },
+  "cost_usd": 0.18841829999999998
+ }
+}

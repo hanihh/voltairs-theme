@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__sonnet__none__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 119.2,
+  "cost_usd": 0.3924101,
+  "num_turns": 14,
+  "duration_ms": 118447,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 26,
+   "cache_creation_input_tokens": 40940,
+   "cache_read_input_tokens": 519381,
+   "output_tokens": 17666,
+   "output_tokens_details": {
+    "thinking_tokens": 4112
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 40940,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 186,
+     "cache_read_input_tokens": 54595,
+     "cache_creation_input_tokens": 634,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 634
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 17666,
+    "cacheReadInputTokens": 519381,
+    "cacheCreationInputTokens": 40940,
+    "webSearchRequests": 0,
+    "costUSD": 0.3924101,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4112,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 40940,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`, a self-contained page with the data embedded. It opens from disk with no network, but I couldn't render it in a browser here, so the layout is untested and I only checked the generated text and numbers.\n\nIt leads with the verdict: revenue is up 23% on last year, but late deliveries have jumped to 18% of orders in the last 8 weeks from about 5%. Below that are four actions for the week, including escalating with SwiftHaul and chasing the 17 overdue open orders. The charts co",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 13
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 17287,
+  "page_height": 2494,
+  "text_chars": 4107,
+  "svg_shapes": 59,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.75,
+  "wrong_numbers": [],
+  "score": 0.75,
+  "success": true
+ }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Logistics · Operations weekly</title>
+<style>
+:root{--ink:#0F172A;--ink2:#334155;--mut:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--card:#FFFFFF;--blue:#1E40AF;--gray:#94A3B8;--warn:#92400E;--warnbg:#FEF3C7;--alert:#991B1B;--alertbg:#FEE2E2;--ok:#065F46}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+header{padding:8px 0 4px}
+.eyebrow{font-size:13px;color:var(--mut);letter-spacing:.02em}
+h1{font-size:22px;line-height:1.25;margin:4px 0 6px}
+.answer{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--alert);border-radius:12px;padding:14px 16px;margin:12px 0 18px}
+.answer p{margin:0 0 6px}
+.answer ul{margin:0;padding-left:18px}
+section{margin:22px 0}
+h2{font-size:18px;margin:0 0 4px}
+.lede{color:var(--mut);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile.warn{border-top:4px solid #B45309}
+.tile.alert{border-top:4px solid var(--alert)}
+.tl{font-size:13px;color:var(--ink2);font-weight:600}
+.big{font-size:26px;font-weight:700;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--mut);line-height:1.4}
+.sub b{color:var(--ink2)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px;margin-top:10px}
+svg{width:100%;height:auto;display:block}
+.grid line.grid{stroke:var(--line)}
+.ax{font-size:12px;fill:var(--mut)}
+.line25{fill:none;stroke:var(--gray);stroke-width:2;stroke-dasharray:5 4}
+.line26{fill:none;stroke:var(--blue);stroke-width:2.5}
+.dot26{fill:var(--blue)}
+.dot25{fill:var(--gray)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin:4px 0 0;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend .l26::before{border-color:var(--blue)}
+.legend .l25::before{border-color:var(--gray);border-top-style:dashed}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th[scope=row]{text-align:left;font-weight:600}
+thead th{font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid #CBD5E1}
+td.bad{color:var(--alert);font-weight:700}
+td.bad::after{content:" ▼ below 90%";font-size:12px;font-weight:500}
+ol.actions{margin:0;padding-left:22px}
+ol.actions li{margin:0 0 10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+summary:focus-visible,a:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:13px;color:var(--mut);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+@media (min-width:760px){
+  .wrap{padding:24px}
+  h1{font-size:26px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .big{font-size:28px}
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Northwind Logistics · Operations · Monday 21 December 2026 · data to 20 December</div>
+  <h1>Revenue and volume are up on 2025, but deliveries have been late more often since October.</h1>
+</header>
+
+<div class="answer" role="note">
+  <p><b>Short answer.</b> Better on growth, worse on service right now. The problem is concentrated in one carrier on one route: SwiftHaul in Europe.</p>
+  <ul>
+    <li>Year to date, revenue is $1.56M (▲ 24%) and orders are 1,757 (▲ 42%), but average order value is $889, down 13%.</li>
+    <li>On-time delivery is 86.5% over the last eight weeks, against 94.0% in the same weeks of 2025.</li>
+    <li>This week: escalate SwiftHaul, reroute Europe volume, and clear 15 overdue orders.</li>
+  </ul>
+</div>
+
+<section aria-labelledby="s1">
+  <h2 id="s1">1 · Better or worse than last year?</h2>
+  <p class="lede">1 January to 20 December, 2026 against the same dates in 2025.</p>
+  <div class="grid"><div class="tile "><div class="tl">Revenue, 1 Jan–20 Dec</div><div class="big">$1.56M</div><div class="sub">vs $1.26M in 2025 · <b>▲ 24%</b></div></div><div class="tile "><div class="tl">Orders</div><div class="big">1,757</div><div class="sub">vs 1,233 in 2025 · <b>▲ 42%</b></div></div><div class="tile warn"><div class="tl">Average order value</div><div class="big">$889</div><div class="sub">vs $1,025 in 2025 · <b>▼ 13%</b></div></div><div class="tile "><div class="tl">On time (YTD)</div><div class="big">93.2%</div><div class="sub">vs 92.9% in 2025 · <b>▲ 0.3 pts</b></div></div></div>
+  <div class="panel">
+    <h3 style="font-size:15px;margin:6px 0 0">On-time delivery by order month</h3>
+    <p class="lede" style="margin:2px 0 6px">Share of delivered orders that arrived on or before the promised date. December 2026 covers 1–20 December only.</p>
+    <svg viewBox="0 0 640 260" role="img" aria-label="Monthly on-time delivery rate, 2025 versus 2026. 2026 has fallen from about 96 percent in early 2026 to 86 percent in November and 85 percent in December to date.">
+<line x1="44" x2="628" y1="224.0" y2="224.0" class="grid"/><text x="36" y="228.0" class="ax" text-anchor="end">80%</text><line x1="44" x2="628" y1="172.0" y2="172.0" class="grid"/><text x="36" y="176.0" class="ax" text-anchor="end">85%</text><line x1="44" x2="628" y1="120.0" y2="120.0" class="grid"/><text x="36" y="124.0" class="ax" text-anchor="end">90%</text><line x1="44" x2="628" y1="68.0" y2="68.0" class="grid"/><text x="36" y="72.0" class="ax" text-anchor="end">95%</text><line x1="44" x2="628" y1="16.0" y2="16.0" class="grid"/><text x="36" y="20.0" class="ax" text-anchor="end">100%</text><text x="44.0" y="248" class="ax" text-anchor="middle">J</text><text x="97.1" y="248" class="ax" text-anchor="middle">F</text><text x="150.2" y="248" class="ax" text-anchor="middle">M</text><text x="203.3" y="248" class="ax" text-anchor="middle">A</text><text x="256.4" y="248" class="ax" text-anchor="middle">M</text><text x="309.5" y="248" class="ax" text-anchor="middle">J</text><text x="362.5" y="248" class="ax" text-anchor="middle">J</text><text x="415.6" y="248" class="ax" text-anchor="middle">A</text><text x="468.7" y="248" class="ax" text-anchor="middle">S</text><text x="521.8" y="248" class="ax" text-anchor="middle">O</text><text x="574.9" y="248" class="ax" text-anchor="middle">N</text><text x="628.0" y="248" class="ax" text-anchor="middle">D</text>
+<path d="M44.0,87.7 L97.1,94.8 L150.2,122.1 L203.3,135.5 L256.4,62.0 L309.5,56.8 L362.5,58.9 L415.6,97.6 L468.7,148.4 L521.8,68.4 L574.9,82.4 L628.0,91.4" class="line25"/>
+<path d="M44.0,52.6 L97.1,62.4 L150.2,51.6 L203.3,111.3 L256.4,53.4 L309.5,90.8 L362.5,69.1 L415.6,68.0 L468.7,75.6 L521.8,107.6 L574.9,157.5 L628.0,168.5" class="line26"/>
+<circle cx="44.0" cy="87.7" r="2.5" class="dot25"><title>2025-01: 93.1% on time</title></circle><circle cx="97.1" cy="94.8" r="2.5" class="dot25"><title>2025-02: 92.4% on time</title></circle><circle cx="150.2" cy="122.1" r="2.5" class="dot25"><title>2025-03: 89.8% on time</title></circle><circle cx="203.3" cy="135.5" r="2.5" class="dot25"><title>2025-04: 88.5% on time</title></circle><circle cx="256.4" cy="62.0" r="2.5" class="dot25"><title>2025-05: 95.6% on time</title></circle><circle cx="309.5" cy="56.8" r="2.5" class="dot25"><title>2025-06: 96.1% on time</title></circle><circle cx="362.5" cy="58.9" r="2.5" class="dot25"><title>2025-07: 95.9% on time</title></circle><circle cx="415.6" cy="97.6" r="2.5" class="dot25"><title>2025-08: 92.2% on time</title></circle><circle cx="468.7" cy="148.4" r="2.5" class="dot25"><title>2025-09: 87.3% on time</title></circle><circle cx="521.8" cy="68.4" r="2.5" class="dot25"><title>2025-10: 95.0% on time</title></circle><circle cx="574.9" cy="82.4" r="2.5" class="dot25"><title>2025-11: 93.6% on time</title></circle><circle cx="628.0" cy="91.4" r="2.5" class="dot25"><title>2025-12: 92.8% on time</title></circle><circle cx="44.0" cy="52.6" r="3.5" class="dot26"><title>2026-01: 96.5% on time</title></circle><circle cx="97.1" cy="62.4" r="3.5" class="dot26"><title>2026-02: 95.5% on time</title></circle><circle cx="150.2" cy="51.6" r="3.5" class="dot26"><title>2026-03: 96.6% on time</title></circle><circle cx="203.3" cy="111.3" r="3.5" class="dot26"><title>2026-04: 90.8% on time</title></circle><circle cx="256.4" cy="53.4" r="3.5" class="dot26"><title>2026-05: 96.4% on time</title></circle><circle cx="309.5" cy="90.8" r="3.5" class="dot26"><title>2026-06: 92.8% on time</title></circle><circle cx="362.5" cy="69.1" r="3.5" class="dot26"><title>2026-07: 94.9% on time</title></circle><circle cx="415.6" cy="68.0" r="3.5" class="dot26"><title>2026-08: 95.0% on time</title></circle><circle cx="468.7" cy="75.6" r="3.5" class="dot26"><title>2026-09: 94.3% on time</title></circle><circle cx="521.8" cy="107.6" r="3.5" class="dot26"><title>2026-10: 91.2% on time</title></circle><circle cx="574.9" cy="157.5" r="3.5" class="dot26"><title>2026-11: 86.4% on time</title></circle><circle cx="628.0" cy="168.5" r="3.5" class="dot26"><title>2026-12: 85.3% on time</title></circle>
+</svg>
+    <div class="legend"><span class="l26">2026</span><span class="l25">2025</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="s2">
+  <h2 id="s2">2 · Where are the problems, and how big are they?</h2>
+  <p class="lede">Last eight weeks (26 Oct–20 Dec 2026) against the same weeks of 2025.</p>
+  <div class="grid"><div class="tile alert"><div class="tl">On time, last 8 weeks</div><div class="big">86.5%</div><div class="sub">vs 94.0% same weeks 2025 · <b>▼ 7.4 pts</b> · 37 of 275 deliveries late</div></div><div class="tile alert"><div class="tl">SwiftHaul, Europe</div><div class="big">80.2%</div><div class="sub">on time since August (81 orders) vs 93.5% for other carriers in Europe · November: 44%</div></div><div class="tile alert"><div class="tl">Open orders past promise date</div><div class="big">15</div><div class="sub">of 45 open orders · $12k waiting on delivery</div></div><div class="tile warn"><div class="tl">Cancellations, last 8 weeks</div><div class="big">2.4%</div><div class="sub">vs 2.0% same weeks 2025 · SwiftHaul 6.9%</div></div></div>
+
+  <div class="two" style="margin-top:12px">
+    <div class="panel">
+      <h3 style="font-size:15px;margin:6px 0 4px">By carrier</h3>
+      <div class="tablewrap"><table>
+        <caption style="text-align:left;font-size:13px;color:var(--mut);padding:0 0 6px">On time: year to date, and last 8 weeks. Orders counted for the last 8 weeks.</caption>
+        <thead><tr><th scope="col" style="text-align:left">Carrier</th><th scope="col">Orders YTD</th><th scope="col">On time YTD</th><th scope="col">On time 8 wks</th><th scope="col">Orders 8 wks</th></tr></thead>
+        <tbody><tr><th scope="row">Nordic Cargo</th><td>347</td><td>93.8%</td><td class="">92.9%</td><td>62</td></tr><tr><th scope="row">BlueLine</th><td>571</td><td>94.1%</td><td class="">90.6%</td><td>108</td></tr><tr><th scope="row">FastFreight</th><td>313</td><td>94.0%</td><td class="">90.0%</td><td>58</td></tr><tr><th scope="row">Pacific Express</th><td>324</td><td>93.9%</td><td class="bad">86.9%</td><td>71</td></tr><tr><th scope="row">SwiftHaul</th><td>202</td><td>87.0%</td><td class="bad">47.8%</td><td>29</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:15px;margin:6px 0 4px">By region</h3>
+      <div class="tablewrap"><table>
+        <caption style="text-align:left;font-size:13px;color:var(--mut);padding:0 0 6px">Same measures, by region.</caption>
+        <thead><tr><th scope="col" style="text-align:left">Region</th><th scope="col">Orders YTD</th><th scope="col">On time YTD</th><th scope="col">On time 8 wks</th><th scope="col">Orders 8 wks</th></tr></thead>
+        <tbody><tr><th scope="row">Asia Pacific</th><td>466</td><td>94.6%</td><td class="">92.3%</td><td>93</td></tr><tr><th scope="row">Europe</th><td>421</td><td>91.0%</td><td class="bad">73.2%</td><td>68</td></tr><tr><th scope="row">Latin America</th><td>203</td><td>92.2%</td><td class="bad">87.5%</td><td>41</td></tr><tr><th scope="row">North America</th><td>667</td><td>93.8%</td><td class="bad">89.0%</td><td>126</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s3">
+  <h2 id="s3">3 · What should the team act on this week?</h2>
+  <p class="lede">In priority order.</p>
+  <div class="panel">
+<ol class="actions">
+<li><b>Escalate SwiftHaul on Europe deliveries today.</b> On time was 92% January–July, 80% since August and 44% in November. Ask for root cause and a recovery plan by Wednesday.</li>
+<li><b>Move new Europe volume to BlueLine or Nordic Cargo</b> until SwiftHaul is back above 90% on time for two weeks. Those two run at about 93% in Europe.</li>
+<li><b>Clear the 15 open orders past their promise date ($12k).</b> Start with the oldest; the table below lists them. Tell the customer before they ask.</li>
+<li><b>Find out why SwiftHaul orders are being cancelled</b> (6.9% of its orders in the last 8 weeks, against 2.4% overall). Check whether late delivery is the cause.</li>
+<li><b>Watch, not this week:</b> average order value is down 13% and orders over $3,000 fell from 2.3% to 1.4% of orders. Ask Sales whether the smaller-order growth is intended.</li>
+</ol></div>
+  <details>
+    <summary>Open orders past their promise date (15, $12k)</summary>
+    <div class="tablewrap" style="margin-top:8px"><table>
+      <thead><tr><th scope="col" style="text-align:left">Order</th><th scope="col" style="text-align:left">Customer</th><th scope="col" style="text-align:left">Carrier</th><th scope="col" style="text-align:left">Region</th><th scope="col" style="text-align:left">Promised</th><th scope="col">Days late</th><th scope="col">Value</th></tr></thead>
+      <tbody><tr><td>NW-102955</td><td>Acme Corp</td><td>Nordic Cargo</td><td>North America</td><td>2026-12-13</td><td>7</td><td>$2k</td></tr><tr><td>NW-102959</td><td>Wonka Sweets</td><td>BlueLine</td><td>Asia Pacific</td><td>2026-12-13</td><td>7</td><td>$766</td></tr><tr><td>NW-102963</td><td>Oscorp</td><td>FastFreight</td><td>North America</td><td>2026-12-14</td><td>6</td><td>$833</td></tr><tr><td>NW-102967</td><td>Massive Dynamic</td><td>BlueLine</td><td>Europe</td><td>2026-12-14</td><td>6</td><td>$368</td></tr><tr><td>NW-102970</td><td>Hooli</td><td>Pacific Express</td><td>Asia Pacific</td><td>2026-12-14</td><td>6</td><td>$2k</td></tr><tr><td>NW-102958</td><td>Wayne Foods</td><td>Nordic Cargo</td><td>North America</td><td>2026-12-15</td><td>5</td><td>$683</td></tr><tr><td>NW-102972</td><td>Massive Dynamic</td><td>BlueLine</td><td>Asia Pacific</td><td>2026-12-16</td><td>4</td><td>$1k</td></tr><tr><td>NW-102978</td><td>Dunder Mifflin</td><td>BlueLine</td><td>North America</td><td>2026-12-16</td><td>4</td><td>$878</td></tr><tr><td>NW-102984</td><td>Initech</td><td>Pacific Express</td><td>Latin America</td><td>2026-12-16</td><td>4</td><td>$517</td></tr><tr><td>NW-102986</td><td>Vandelay Imports</td><td>BlueLine</td><td>Asia Pacific</td><td>2026-12-16</td><td>4</td><td>$384</td></tr><tr><td>NW-102980</td><td>Globex</td><td>BlueLine</td><td>North America</td><td>2026-12-17</td><td>3</td><td>$936</td></tr><tr><td>NW-102988</td><td>Wayne Foods</td><td>BlueLine</td><td>Asia Pacific</td><td>2026-12-17</td><td>3</td><td>$560</td></tr><tr><td>NW-102973</td><td>Globex</td><td>FastFreight</td><td>North America</td><td>2026-12-18</td><td>2</td><td>$588</td></tr><tr><td>NW-102990</td><td>Cyberdyne</td><td>FastFreight</td><td>Latin America</td><td>2026-12-18</td><td>2</td><td>$980</td></tr><tr><td>NW-102994</td><td>Hooli</td><td>BlueLine</td><td>Asia Pacific</td><td>2026-12-19</td><td>1</td><td>$383</td></tr></tbody>
+    </table></div>
+  </details>
+</section>
+
+<p class="note">
+  Definitions. On time means delivered on or before the promised date; open orders are excluded until delivered. Revenue and order value are order amounts in USD. Year-to-date compares 1 January–20 December in each year. Source: orders.csv (3,041 orders, 2025–2026). Data is self-contained in this page; nothing is loaded from the network.
+</p>
+</div>
+</body>
+</html>

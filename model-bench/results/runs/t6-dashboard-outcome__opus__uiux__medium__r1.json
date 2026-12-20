@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "opus",
+  "skill": "uiux",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__opus__uiux__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 214.8,
+  "cost_usd": 1.2491539999999999,
+  "num_turns": 19,
+  "duration_ms": 213988,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 36,
+   "cache_creation_input_tokens": 65874,
+   "cache_read_input_tokens": 1011890,
+   "output_tokens": 25982,
+   "output_tokens_details": {
+    "thinking_tokens": 4355
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 65874,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 318,
+     "cache_read_input_tokens": 77909,
+     "cache_creation_input_tokens": 2129,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2129
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 36,
+    "outputTokens": 25982,
+    "cacheReadInputTokens": 1011890,
+    "cacheCreationInputTokens": 65874,
+    "webSearchRequests": 0,
+    "costUSD": 1.2491539999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4355,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 65874,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I've built `index.html`, a self-contained weekly brief for Maria: revenue is up 24% year to date on 43% more orders. On-time delivery has fallen from 94% to 86% since 1 Nov, mostly because of SwiftHaul in Europe. Her team's first action this week is to clear 17 overdue orders, 13 of which haven't shipped yet.\n\nI couldn't open it in a browser, because the sandbox blocks headless Chrome. Instead I ran the page's script against a stand-in for the browser: it runs without errors and produces the exp",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 16
+  },
+  "skills_invoked": [
+   "ui-ux-pro-max"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 31824,
+  "page_height": 2833,
+  "text_chars": 4818,
+  "svg_shapes": 103,
+  "canvases": 0,
+  "axe_serious": 1,
+  "axe_rules": [
+   "aria-tooltip-name",
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.875,
+  "wrong_numbers": [],
+  "score": 0.875,
+  "success": true
+ }
+}

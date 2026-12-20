@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t6-dashboard-outcome__sonnet__none__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 120.9,
+  "cost_usd": 0.33871280000000004,
+  "num_turns": 10,
+  "duration_ms": 120073,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 37575,
+   "cache_read_input_tokens": 360228,
+   "output_tokens": 15235,
+   "output_tokens_details": {
+    "thinking_tokens": 3269
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37575,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 202,
+     "cache_read_input_tokens": 51325,
+     "cache_creation_input_tokens": 539,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 539
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 15235,
+    "cacheReadInputTokens": 360228,
+    "cacheCreationInputTokens": 37575,
+    "webSearchRequests": 0,
+    "costUSD": 0.33871280000000004,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3269,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 37575,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`, a self-contained dashboard with no JavaScript or network use, but I couldn't render it to check the layout because headless Chrome wouldn't run in this sandbox.\n\nIt shows revenue up 23% on the same days of 2025 ($1.54M vs $1.24M), with order value down 13% and Europe the one region shrinking. It also puts SwiftHaul's late rate at 54% since 26 Oct, and lists the 17 overdue open orders.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 9
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 17032,
+  "page_height": 2225,
+  "text_chars": 4330,
+  "svg_shapes": 28,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 709,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.833,
+  "wrong_numbers": [],
+  "score": 0.833,
+  "success": false
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 1.0,
+   "F3": 2.0,
+   "F4": 1.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.833,
+  "findings_clear": 4,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 1,
+    "F3": 2,
+    "F4": 1,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "The on-time KPI (92.2%, \u22120.7 pts) hides the Nov\u2013Dec drop. Late rates by carrier show it. Globex is shown as a big customer, but its late orders aren't framed as churn risk.",
+    "cost_usd": 0.0689206
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 1,
+    "F3": 2,
+    "F4": 1,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong page. On-time tile (\u22120.7 pts) hides the Nov\u2013Dec drop, noted only in carrier panel. Globex late orders not flagged as account risk.",
+    "cost_usd": 0.153598
+   }
+  },
+  "cost_usd": 0.2225186
+ }
+}

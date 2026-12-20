@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__haiku__none__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 187.2,
+  "cost_usd": 0.04648422000000001,
+  "num_turns": 19,
+  "duration_ms": 186348,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 34,
+   "cache_creation_input_tokens": 71638,
+   "cache_read_input_tokens": 960022,
+   "output_tokens": 45106,
+   "output_tokens_details": {
+    "thinking_tokens": 26568
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 71638,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 344,
+     "cache_read_input_tokens": 85114,
+     "cache_creation_input_tokens": 813,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 813
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 34,
+    "outputTokens": 45106,
+    "cacheReadInputTokens": 960022,
+    "cacheCreationInputTokens": 71638,
+    "webSearchRequests": 0,
+    "costUSD": 0.04648422000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 26568,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 71638,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `work/index.html`, a self-contained dashboard with the order data embedded; I checked its numbers by running its logic in Node, but I could not render it visually because headless Chrome crashes in this sandbox.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 14,
+   "Write": 1,
+   "Edit": 3
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 360217,
+  "page_height": 1774,
+  "text_chars": 3986,
+  "svg_shapes": 0,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.833,
+  "wrong_numbers": [],
+  "score": 0.833,
+  "success": true
+ }
+}

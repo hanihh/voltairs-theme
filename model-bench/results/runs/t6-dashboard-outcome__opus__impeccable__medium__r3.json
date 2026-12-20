@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "opus",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t6-dashboard-outcome__opus__impeccable__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 227.4,
+  "cost_usd": 1.2966010000000001,
+  "num_turns": 22,
+  "duration_ms": 226486,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 40,
+   "cache_creation_input_tokens": 67667,
+   "cache_read_input_tokens": 1132725,
+   "output_tokens": 26428,
+   "output_tokens_details": {
+    "thinking_tokens": 4390
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 67667,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 120,
+     "cache_read_input_tokens": 81460,
+     "cache_creation_input_tokens": 371,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 371
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 40,
+    "outputTokens": 26428,
+    "cacheReadInputTokens": 1132725,
+    "cacheCreationInputTokens": 67667,
+    "webSearchRequests": 0,
+    "costUSD": 1.2966010000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4390,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 67667,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`: a self-contained brief that shows revenue up 23% on last year, late deliveries tripled since mid-October, and 17 overdue orders to clear this week. I couldn't take screenshots because the sandbox stopped headless Chrome from starting, so the layout hasn't been checked in a browser yet; the page's script ran without errors under Node.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 19
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 40539,
+  "page_height": 3907,
+  "text_chars": 6463,
+  "svg_shapes": 130,
+  "canvases": 0,
+  "axe_serious": 5,
+  "axe_rules": [
+   "aria-tooltip-name",
+   "color-contrast",
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.875,
+  "wrong_numbers": [],
+  "score": 0.875,
+  "success": true
+ }
+}

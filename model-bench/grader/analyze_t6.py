@@ -65,7 +65,8 @@ def main():
          "| Setup | Judge Elo (95% CI) | Facts clear (of 6) | Action list (0-2) | Works on phone | Success | Cost / page | Cost / success |",
          "|---|---|---|---|---|---|---|---|"]
     for c in out:
-        ci = f"{c['elo']} ({A.fmt_money(0) if False else ''}{round(1500 + 173.7 * c['ci'][0]) if c['ci'][0] is not None else '-'}..{round(1500 + 173.7 * c['ci'][1]) if c['ci'][1] is not None else '-'})" if c["elo"] else "-"
+        to_elo = lambda b: round(1500 + 400 / 2.302585 * b) if b is not None else "-"
+        ci = f"{c['elo']} ({to_elo(c['ci'][0])}..{to_elo(c['ci'][1])})" if c["elo"] else "-"
         L.append(f"| {c['setup']} | {ci} | {c['clear']} | {c['actions']} | {c['functional']:.0%} | {c['success_rate']:.0%} | "
                  f"${c['mean_cost']:.3f} | {('$%.2f' % c['cost_per_success']) if c['cost_per_success'] else 'never'} |")
     L += ["", "How often each fact was shown clearly (all runs):", ""]

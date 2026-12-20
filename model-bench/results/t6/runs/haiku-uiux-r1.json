@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "uiux",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__haiku__uiux__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 208.4,
+  "cost_usd": 0.047729730000000005,
+  "num_turns": 33,
+  "duration_ms": 207614,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 40,
+   "cache_creation_input_tokens": 72302,
+   "cache_read_input_tokens": 1251583,
+   "output_tokens": 41499,
+   "output_tokens_details": {
+    "thinking_tokens": 12179
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 72302,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 735,
+     "cache_read_input_tokens": 88156,
+     "cache_creation_input_tokens": 1297,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1297
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 40,
+    "outputTokens": 41499,
+    "cacheReadInputTokens": 1251583,
+    "cacheCreationInputTokens": 72302,
+    "webSearchRequests": 0,
+    "costUSD": 0.047729730000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 12179,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 72302,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` as a one-page Monday brief: it answers her three questions, with the numbers as of 20 Dec 2026. I could not render it visually here because headless Chrome crashes in this sandbox, so I only checked that the script runs and the figures match my analysis.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 18,
+   "Write": 1,
+   "Edit": 11
+  },
+  "skills_invoked": [
+   "ui-ux-pro-max"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 42346,
+  "page_height": 3359,
+  "text_chars": 6110,
+  "svg_shapes": 76,
+  "canvases": 0,
+  "axe_serious": 6,
+  "axe_rules": [
+   "color-contrast"
+  ],
+  "mobile_scroll_width": 821,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.792,
+  "wrong_numbers": [],
+  "score": 0.792,
+  "success": false
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 1.5,
+   "F4": 0.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.792,
+  "findings_clear": 5,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 0.8333333333333334,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Globex is never named as the biggest customer or a churn risk; it only appears twice in the overdue table. The page also says other carriers slipped, which the key doesn't.",
+    "cost_usd": 0.0752886
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 1,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong brief, but it says other carriers also slipped rather than SwiftHaul alone, and never flags Globex's late-order risk.",
+    "cost_usd": 0.1568106
+   }
+  },
+  "cost_usd": 0.2320992
+ }
+}

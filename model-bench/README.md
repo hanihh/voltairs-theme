@@ -27,7 +27,8 @@ Setups:
 - Every run starts in a clean folder (task fixture + only the skill under test) with a clean `HOME`: no user skills, plugins, memory or MCP servers.
 - The built-in `dataviz` skill is blocked in all runs (it is a chart-design skill and would leak into the "none" baseline).
 - Same prompt for every setup. Skill setups add one line: "invoke skill X first and follow it". The pilot showed Haiku ignores an installed skill without this line.
-- Least privilege: file tools plus only the commands a task needs (`npm test`, `node`, `python3`, `pytest`, read-only git). Everything else is denied.
+- Least privilege, rounds A and B: file tools plus only the commands a task needs (`npm test`, `node`, `python3`, `pytest`, read-only git). Everything else is denied.
+- Round C (outcome-based dashboard, task `t6-dashboard-outcome`): Bash runs in the Claude Code OS sandbox (needs `bubblewrap` and `socat`: writes only in the run folder, no network) with auto permission mode, a clean environment and a private temp folder. The allow-list blocked normal commands and some models stopped at the first refusal.
 - One attempt, no human help. Cost = `total_cost_usd` reported by Claude Code (list price).
 
 ## Run it again
@@ -40,7 +41,14 @@ python3 runner/run.py --round B --concurrency 6   # effort sweep, 2 reps
 python3 grader/grade.py                           # automatic grading
 python3 grader/judge_t1.py --per-pair 2           # blind pairwise LLM judging of dashboards
 python3 grader/analyze.py                         # results/report.md + summary.json
-python3 arena/build.py                            # arena/dist for the voting site
+python3 runner/run.py --round C --concurrency 6   # outcome-based dashboard (t6), model x skill, 3 reps
+python3 grader/grade.py --only t6-                # page checks + screenshots
+python3 grader/insight_t6.py                      # 2 graders score the 6 planted facts
+python3 grader/grade.py --only t6- --redo         # combine page checks and insight scores
+python3 grader/judge_t1.py --task t6-dashboard-outcome --per-pair 2
+python3 grader/analyze_t6.py                      # results/t6/report.md + summary.json
+python3 grader/export.py                          # copy dashboards and records into results/
+python3 arena/build.py                            # arena/dist for the voting site (round C pages)
 ```
 
 Run folders go to `$BENCH_RUNS` (default: the session scratchpad). Runs that already have `meta.json` are skipped, so a stopped run can resume.

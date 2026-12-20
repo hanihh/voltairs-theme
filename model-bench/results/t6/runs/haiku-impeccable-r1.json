@@ -1,0 +1,153 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__haiku__impeccable__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 167.6,
+  "cost_usd": 0.045744,
+  "num_turns": 30,
+  "duration_ms": 166749,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 44,
+   "cache_creation_input_tokens": 71032,
+   "cache_read_input_tokens": 1269570,
+   "output_tokens": 37675,
+   "output_tokens_details": {
+    "thinking_tokens": 13597
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 71032,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 372,
+     "cache_read_input_tokens": 86548,
+     "cache_creation_input_tokens": 1637,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1637
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 44,
+    "outputTokens": 37675,
+    "cacheReadInputTokens": 1269570,
+    "cacheCreationInputTokens": 71032,
+    "webSearchRequests": 0,
+    "costUSD": 0.045744,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 13597,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 71032,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` in the work folder, but I could not check the layout visually because headless Chrome aborts in this sandbox, so it's verified only by running its script and checking the numbers.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 17,
+   "Read": 2,
+   "Write": 1,
+   "Edit": 7
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 2
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 23170,
+  "page_height": 3176,
+  "text_chars": 4424,
+  "svg_shapes": 64,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.583,
+  "wrong_numbers": [],
+  "score": 0.583,
+  "success": false
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 1.0,
+   "F4": 0.0,
+   "F5": 0.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.583,
+  "findings_clear": 3,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 1,
+    "F4": 0,
+    "F5": 0,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "SwiftHaul/Europe is clear, but BlueLine is also flagged as a problem. Globex's lateness and risk are missing. Asia Pacific growth is absent. The overdue and open backlog is well covered.",
+    "cost_usd": 0.051906600000000004
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 1,
+    "F4": 0,
+    "F5": 0,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Names SwiftHaul/Europe but wrongly flags BlueLine as second cause. Globex late-order risk and Asia Pacific growth missing. Strong overdue list and clear actions.",
+    "cost_usd": 0.141078
+   }
+  },
+  "cost_usd": 0.1929846
+ }
+}

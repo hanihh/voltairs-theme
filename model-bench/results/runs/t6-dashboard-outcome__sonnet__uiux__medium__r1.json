@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "sonnet",
+  "skill": "uiux",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__sonnet__uiux__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 126.7,
+  "cost_usd": 0.39629109999999995,
+  "num_turns": 14,
+  "duration_ms": 125843,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 24,
+   "cache_creation_input_tokens": 42327,
+   "cache_read_input_tokens": 524551,
+   "output_tokens": 17448,
+   "output_tokens_details": {
+    "thinking_tokens": 3604
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 42327,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 215,
+     "cache_read_input_tokens": 57353,
+     "cache_creation_input_tokens": 1324,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1324
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 24,
+    "outputTokens": 17448,
+    "cacheReadInputTokens": 524551,
+    "cacheCreationInputTokens": 42327,
+    "webSearchRequests": 0,
+    "costUSD": 0.39629109999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3604,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 42327,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I've built `index.html` in the work folder, but I couldn't open it in a browser here. Headless Chrome wouldn't start in this sandbox, so I only checked the page's script and numbers in Node.\n\nThe page answers Maria's three questions in order:\n- **Better or worse, and why:** revenue is up 23%, but the growth is all volume. Orders are up 42% and average order value is down 13%.\n- **Problems now:** SwiftHaul in Europe is about 52% late since 1 November, and 17 open orders ($13,656) are past their p",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 11
+  },
+  "skills_invoked": [
+   "ui-ux-pro-max"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 23208,
+  "page_height": 3224,
+  "text_chars": 4191,
+  "svg_shapes": 18,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.833,
+  "wrong_numbers": [],
+  "score": 0.833,
+  "success": true
+ }
+}

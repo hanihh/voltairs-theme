@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Logistics – Monday briefing</title>
+<style>
+:root{--ink:#16202b;--mut:#5b6773;--line:#e3e7ec;--bg:#f5f6f8;--card:#fff;--new:#1f5fbf;--old:#aab3bd;--bad:#c0322b;--badbg:#fdeceb;--good:#1d7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+.verdict{font-size:clamp(22px,4.5vw,30px);line-height:1.2;font-weight:700;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 4px}
+.lead{color:var(--mut);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .l{font-size:13px;color:var(--mut)}
+.kpi .v{font-size:clamp(20px,4.5vw,30px);font-weight:700;margin:2px 0}
+.kpi .d{font-size:14px;font-weight:600}
+.kpi .p{font-size:12px;color:var(--mut)}
+.up{color:var(--good)}.down{color:var(--bad)}
+.actions{border-color:#b9c9e6;background:#f3f7fd}
+.actions ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.actions li{counter-increment:a;display:flex;gap:12px;padding:12px 0;border-top:1px solid #d9e3f3}
+.actions li:first-child{border-top:0;padding-top:4px}
+.actions li:before{content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;background:var(--new);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.actions b{display:block}
+.actions span{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{position:relative;height:22px;background:#f0f2f5;border-radius:4px}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.callout{background:var(--badbg);border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;border-top:0}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+details summary{cursor:pointer;color:var(--new);font-size:14px;margin-top:10px}
+svg{width:100%;height:auto;display:block}
+svg text{font:11px system-ui,sans-serif;fill:#5b6773}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin:0 0 6px;flex-wrap:wrap}
+.leg s{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;text-decoration:none}
+@media(max-width:560px){.row{grid-template-columns:90px 1fr 80px}.kpis{gap:8px}.kpi{padding:10px}section{padding:14px}}
+</style></head><body><main>
+<h1>NORTHWIND LOGISTICS · MONDAY BRIEFING · 21 Dec 2026</h1>
+<p class="verdict" id="verdict"></p>
+<p class="sub">Jan 1 – Dec 20 2026 vs the same days of 2025. Cancelled orders excluded from revenue and order counts.</p>
+<div class="kpis" id="kpis"></div>
+
+<section class="actions"><h2>Act on this week</h2><p class="lead">In order of urgency.</p>
+<ol>
+<li><div><b>Escalate with SwiftHaul on Europe deliveries</b><span>37% of Q4 deliveries arrived late (14 of 38), vs 9% for other carriers. Agree a recovery plan or move Europe volume to Nordic Cargo / BlueLine.</span></div></li>
+<li><div><b>Chase 15 open orders already past their promised date</b><span>$12.4k at risk. 13 are still "Processing" – never shipped – all ordered Dec 8–14. Check for a warehouse backlog.</span></div></li>
+<li><div><b>Find out why order value is falling</b><span>Average order is down 13% ($1,028 → $890). Check discounting and customer mix before the growth hides a margin problem.</span></div></li>
+<li><div><b>Review Europe pricing and mix</b><span>The only region with lower revenue than last year (−8%) despite 8% more orders.</span></div></li>
+</ol></section>
+
+<section><h2>Why we're up: volume, led by Asia Pacific</h2>
+<p class="lead">Revenue change vs last year, by region (year to date).</p>
+<div id="regions"></div>
+<p class="note" id="regnote"></p></section>
+
+<section><h2>Where the problems are</h2>
+<div class="callout"><b>SwiftHaul is failing on Europe.</b> Late-delivery rate jumped from ~8% to 37% this quarter. SwiftHaul now only appears on Europe orders in Q4; 14 of its 38 deliveries were late, by 3.5 days on average. The rest of the carrier base is also slipping, to 9% from 5%.</div>
+<p class="lead">Share of delivered orders that arrived after the promised date, by order quarter.</p>
+<div class="leg"><span><s style="background:var(--bad)"></s>SwiftHaul</span><span><s style="background:var(--old)"></s>All other carriers</span></div>
+<div id="late"></div>
+<p class="note">Q4 2026 is to Dec 20; SwiftHaul had 38 deliveries in Q4, so treat the exact figure as ±8 points. Overall on-time is flat year to date (6.8% late vs 7.1%).</p>
+<h2 style="margin-top:22px">Open orders already overdue</h2>
+<p class="lead" id="odlead"></p>
+<details><summary>Show the 15 orders</summary><div class="scroll"><table id="odt"></table></div></details>
+</section>
+
+<section><h2>Monthly revenue, 2026 vs 2025</h2>
+<p class="lead">Every month is ahead of last year. December is compared on Dec 1–20 for both years.</p>
+<div class="leg"><span><s style="background:var(--new)"></s>2026</span><span><s style="background:var(--old)"></s>2025</span></div>
+<div id="mon"></div></section>
+</main>
+<script>
+const D={"mon": [[1, 96979.0, 140103.0], [2, 59351.0, 89068.0], [3, 100075.0, 131996.0], [4, 82146.0, 128806.0], [5, 111129.0, 115180.0], [6, 123369.0, 143456.0], [7, 93425.0, 116750.0], [8, 110241.0, 132047.0], [9, 124108.0, 139423.0], [10, 127036.0, 133569.0], [11, 131846.0, 157532.0], [12, 83678.0, 107567.0]], "q": [{"q": "2025 Q1", "sw": 3.3, "swn": 30, "ot": 9.0}, {"q": "2025 Q2", "sw": 9.1, "swn": 44, "ot": 5.8}, {"q": "2025 Q3", "sw": 11.4, "swn": 44, "ot": 7.9}, {"q": "2025 Q4", "sw": 5.9, "swn": 68, "ot": 5.7}, {"q": "2026 Q1", "sw": 4.9, "swn": 41, "ot": 3.6}, {"q": "2026 Q2", "sw": 7.4, "swn": 54, "ot": 6.5}, {"q": "2026 Q3", "sw": 8.3, "swn": 60, "ot": 4.8}, {"q": "2026 Q4", "sw": 36.8, "swn": 38, "ot": 9.3}], "R": [{"r": "Asia Pacific", "a": 224655.12, "b": 453775.08, "na": 193, "nb": 457, "aa": 1164.0161658031088, "ab": 992.9432822757112}, {"r": "Europe", "a": 373212.58, "b": 342330.12, "na": 381, "nb": 410, "aa": 979.5605774278216, "ab": 834.951512195122}, {"r": "Latin America", "a": 162813.89, "b": 170534.09, "na": 147, "nb": 202, "aa": 1107.5774829931975, "ab": 844.2281683168317}, {"r": "North America", "a": 482702.69, "b": 568857.13, "na": 488, "nb": 656, "aa": 989.144856557377, "ab": 867.1602591463414}], "T": {"2025": {"rev": 1243384.28, "n": 1209, "aov": 1028.440264681555}, "2026": {"rev": 1535496.42, "n": 1725, "aov": 890.142852173913}}, "late": {"y25": 7.113316790736146, "y26": 6.845238095238096}, "od": {"n": 15, "amt": 12393.320000000003, "proc": 13, "rows": [["NW-102955", "Acme Corp", "North America", "Nordic Cargo", "Processing", "2026-12-13", 1723], ["NW-102959", "Wonka Sweets", "Asia Pacific", "BlueLine", "Processing", "2026-12-13", 766], ["NW-102963", "Oscorp", "North America", "FastFreight", "Processing", "2026-12-14", 833], ["NW-102967", "Massive Dynamic", "Europe", "BlueLine", "Processing", "2026-12-14", 368], ["NW-102970", "Hooli", "Asia Pacific", "Pacific Express", "Processing", "2026-12-14", 1725], ["NW-102958", "Wayne Foods", "North America", "Nordic Cargo", "Processing", "2026-12-15", 683], ["NW-102972", "Massive Dynamic", "Asia Pacific", "BlueLine", "Processing", "2026-12-16", 1069], ["NW-102978", "Dunder Mifflin", "North America", "BlueLine", "Processing", "2026-12-16", 878], ["NW-102984", "Initech", "Latin America", "Pacific Express", "Processing", "2026-12-16", 517], ["NW-102986", "Vandelay Imports", "Asia Pacific", "BlueLine", "Processing", "2026-12-16", 384], ["NW-102980", "Globex", "North America", "BlueLine", "In transit", "2026-12-17", 936], ["NW-102988", "Wayne Foods", "Asia Pacific", "BlueLine", "Processing", "2026-12-17", 560], ["NW-102973", "Globex", "North America", "FastFreight", "In transit", "2026-12-18", 588], ["NW-102990", "Cyberdyne", "Latin America", "FastFreight", "Processing", "2026-12-18", 980], ["NW-102994", "Hooli", "Asia Pacific", "BlueLine", "Processing", "2026-12-19", 383]]}};
+const $=id=>document.getElementById(id);
+const k=n=>'$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k');
+const pct=(a,b)=>(b/a-1)*100;
+const sg=p=>(p>=0?'+':'−')+Math.abs(p).toFixed(0)+'%';
+const a=D.T[2025],b=D.T[2026];
+$('verdict').textContent=`Better than last year: revenue ${sg(pct(a.rev,b.rev))}, but the growth is volume, not value, and SwiftHaul is hurting Europe.`;
+const kp=[['Revenue',k(b.rev),pct(a.rev,b.rev),'last year '+k(a.rev),1],['Orders',b.n.toLocaleString(),pct(a.n,b.n),'last year '+a.n.toLocaleString(),1],['Avg. order value','$'+Math.round(b.aov),pct(a.aov,b.aov),'last year $'+Math.round(a.aov),1]];
+$('kpis').innerHTML=kp.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d ${x[2]>=0?'up':'down'}">${x[2]>=0?'▲':'▼'} ${sg(x[2])}</div><div class="p">${x[3]}</div></div>`).join('');
+// regions
+const R=[...D.R].sort((x,y)=>(y.b-y.a)-(x.b-x.a));const mx=Math.max(...R.map(r=>Math.abs(r.b-r.a)));
+$('regions').innerHTML=R.map(r=>{const d=r.b-r.a,w=Math.abs(d)/mx*48;const up=d>=0;
+return `<div class="row"><div>${r.r}</div><div class="bar"><span style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8a949f"></span><i style="${up?'left:50%':'right:50%'};width:${w}%;background:${up?'var(--new)':'var(--bad)'}"></i></div><div class="num ${up?'':'down'}">${d>=0?'+':'−'}${k(Math.abs(d))}</div></div>`}).join('');
+const eu=D.R.find(r=>r.r=='Europe'),ap=D.R.find(r=>r.r=='Asia Pacific');
+$('regnote').textContent=`Asia Pacific doubled (${ap.na}→${ap.nb} orders, ${sg(pct(ap.a,ap.b))}). Order value fell in every region (−15% in Europe and APAC, −24% in Latin America), so more orders are bringing in less each. Europe: ${eu.na}→${eu.nb} orders but ${k(eu.a)}→${k(eu.b)}.`;
+// late chart
+(function(){const q=D.q,W=640,H=230,L=34,B=28,T=10,mxv=40;const bw=(W-L)/q.length;
+const y=v=>T+(H-T-B)*(1-v/mxv);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Late delivery rate by quarter, SwiftHaul vs other carriers">`;
+[0,10,20,30,40].forEach(t=>s+=`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e7ec"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}%</text>`);
+q.forEach((d,i)=>{const x=L+i*bw+bw*.12,w=bw*.38;
+s+=`<rect x="${x}" y="${y(d.sw)}" width="${w}" height="${y(0)-y(d.sw)}" fill="var(--bad)"><title>SwiftHaul ${d.q}: ${d.sw}% late (${d.swn} deliveries)</title></rect>`;
+s+=`<rect x="${x+w+2}" y="${y(d.ot)}" width="${w}" height="${y(0)-y(d.ot)}" fill="var(--old)"><title>Other carriers ${d.q}: ${d.ot}% late</title></rect>`;
+if(i==q.length-1||d.sw>15)s+=`<text x="${x+w/2}" y="${y(d.sw)-4}" text-anchor="middle" style="font-weight:700;fill:#c0322b">${Math.round(d.sw)}%</text>`;
+s+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${d.q.replace(' ',' ')}</text>`});
+$('late').innerHTML=s+'</svg>'})();
+// overdue
+const od=D.od;$('odlead').innerHTML=`<b>${od.n} orders, $${(od.amt/1e3).toFixed(1)}k</b> are still open after their promised date; ${od.proc} haven't left the warehouse.`;
+$('odt').innerHTML='<tr><th>Order</th><th>Customer</th><th>Carrier</th><th>Status</th><th>Promised</th><th class="r">$</th></tr>'+od.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5].slice(5)}</td><td class="r">${r[6].toLocaleString()}</td></tr>`).join('');
+// monthly
+(function(){const m=D.mon,W=640,H=230,L=40,B=26,T=10,mxv=180000;const bw=(W-L)/12;const y=v=>T+(H-T-B)*(1-v/mxv);
+const mn=['J','F','M','A','M','J','J','A','S','O','N','D*'];
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue 2025 vs 2026">`;
+[0,60000,120000,180000].forEach(t=>s+=`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e7ec"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t/1000}k</text>`);
+m.forEach((d,i)=>{const x=L+i*bw+bw*.1,w=bw*.38;
+s+=`<rect x="${x}" y="${y(d[1])}" width="${w}" height="${y(0)-y(d[1])}" fill="var(--old)"><title>2025: ${k(d[1])}</title></rect><rect x="${x+w+2}" y="${y(d[2])}" width="${w}" height="${y(0)-y(d[2])}" fill="var(--new)"><title>2026: ${k(d[2])}</title></rect><text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${mn[i]}</text>`});
+$('mon').innerHTML=s+'</svg><p class="note">*December: Dec 1–20 only, both years.</p>'})();
+</script></body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Logistics: Monday ops brief</title>
+<style>
+:root{--ink:#1a1f2b;--mute:#5d6576;--faint:#8a91a0;--line:#e4e7ec;--bg:#f6f7f9;--card:#fff;
+--ty:#2f5fd0;--ly:#b9c0cc;--bad:#c8312b;--badbg:#fdeceb;--good:#1f7a4d;--goodbg:#e8f5ee;--warn:#a35d00;--warnbg:#fff4e0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+header h1{font-size:15px;font-weight:600;margin:0;color:var(--mute);letter-spacing:.01em}
+header .meta{font-size:13px;color:var(--faint)}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.verdict h2{font-size:24px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.verdict ul{margin:0;padding-left:18px;color:#333a48}
+.verdict li{margin:3px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:12.5px;color:var(--mute)}
+.kpi .v{font-size:26px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .d{font-size:12.5px;color:var(--mute)}
+.pill{display:inline-block;font-weight:600;border-radius:999px;padding:0 7px;font-size:12px;margin-right:4px}
+.pill.good{background:var(--goodbg);color:var(--good)} .pill.bad{background:var(--badbg);color:var(--bad)} .pill.warn{background:var(--warnbg);color:var(--warn)}
+.kpi.alert{border-color:#f0b9b6;box-shadow:inset 3px 0 0 var(--bad)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+section h3{font-size:17px;margin:0 0 2px}
+section .sub{font-size:13px;color:var(--mute);margin:0 0 12px}
+.actions ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.actions li{counter-increment:a;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line)}
+.actions li:first-child{border-top:0}
+.actions li::before{content:counter(a);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.actions b{display:block;font-size:15px}
+.actions span{font-size:13.5px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>section{margin-bottom:0}
+.row{margin-bottom:14px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--mute);font-size:11px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px 6px 0;white-space:nowrap}
+td{border-bottom:1px solid #f0f2f5;padding:7px 8px 7px 0;vertical-align:middle}
+td.n,th.n{text-align:right}
+tr.hl td{background:#fff8f7}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bar{position:relative;height:10px;background:#f0f2f5;border-radius:3px;min-width:80px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bar>u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.note{font-size:12.5px;color:var(--faint);margin-top:8px}
+footer{font-size:12px;color:var(--faint);margin-top:18px;line-height:1.6}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+@media (max-width:820px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.grid2>section{margin-bottom:0}}
+@media (max-width:480px){.wrap{padding:12px 10px 40px}.verdict{padding:14px}.verdict h2{font-size:20px}.kpi .v{font-size:22px}section.card{padding:14px 12px}.hide-s{display:none}}
+@media print{body{background:#fff}.card,.kpi,.verdict{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Northwind Logistics · Monday ops brief</h1><div class="meta">Mon 21 Dec 2026 · orders through Sun 20 Dec · compared with the same dates in 2025</div></header>
+
+<div class="verdict" id="verdict"></div>
+<div class="kpis" id="kpis"></div>
+
+<section class="card actions row"><h3>What to act on this week</h3><p class="sub">Ranked by impact. Each one links to the evidence below.</p><ol id="actions"></ol></section>
+
+<div class="grid2 row">
+<section class="card"><h3>Revenue by month</h3><p class="sub">Growth held all year; volume is up more than revenue because orders got smaller.</p>
+<div class="legend"><span><i style="background:var(--ty)"></i>2026</span><span><i style="background:var(--ly)"></i>2025</span></div>
+<div id="revchart"></div><p class="note">December 2026 covers 1–20 Dec; the dark tick marks 2025's revenue over the same days.</p></section>
+<section class="card"><h3>Revenue by region</h3><p class="sub">Asia Pacific doubled. Europe is the only region behind last year, and it has fallen sharply since October.</p>
+<div class="scroll"><table id="regtab"></table></div></section>
+</div>
+
+<section class="card row" id="otsec"><h3>On-time delivery, by week due</h3><p class="sub">Delivery service was steady at about 95% until mid-October. Since then it has fallen across the network.</p>
+<div id="otchart"></div><p class="note">Share of orders delivered by the promised date, grouped by the week they were due. Undelivered orders past their promised date count as late. Grey numbers show how many orders were due that week.</p></section>
+
+<div class="grid2 row">
+<section class="card" id="carsec"><h3>Late deliveries by carrier</h3><p class="sub">SwiftHaul, which carries most of our Europe volume, is the worst. Every other carrier's late rate has also more than doubled.</p>
+<div class="legend"><span><i style="background:var(--bad)"></i>Late since 15 Oct</span><span><i style="background:var(--ink);width:2px"></i>Jan–mid-Oct 2026</span></div>
+<div class="scroll"><table id="cartab"></table></div></section>
+<section class="card" id="eusec"><h3>Europe: who stopped ordering (Q4)</h3><p class="sub">Oct–20 Dec revenue compared with the same dates last year. The drop started when SwiftHaul's delays did.</p>
+<div class="scroll"><table id="eutab"></table></div><p class="note" id="eunote"></p></section>
+</div>
+
+<section class="card row" id="odsec"><h3>Open orders already past their promised date</h3><p class="sub" id="odsub"></p>
+<div class="scroll"><table id="odtab"></table></div></section>
+
+<footer>
+<b>Definitions.</b> Revenue is the order value (amount_usd) of all orders except cancelled ones, counted on the order date. "YTD" means 1 Jan–20 Dec in each year, so the two years are compared like for like. On-time means delivered on or before the promised date, for orders whose promised date is before 21 Dec 2026. Cancelled orders are excluded. Source: orders.csv (3,041 orders, 1 Jan 2025–20 Dec 2026).
+</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D={"rev":{"2025":1243384.28,"2026":1535496.42},"cnt":{"2025":1209,"2026":1725},"aov":{"2025":1028.440264681555,"2026":890.142852173913},"ot":{"2025":0.9274261603375528,"2026":0.9216832261835184},"canc":{"2025":0.019464720194647202,"2026":0.01821286283437678},"rec_ot":0.8288043478260869,"recLY_ot":0.9372822299651568,"pre_ot":0.9471332836932241,"rec_n":368,"rec_late":63,"mon":[{"m":1,"2025":96979,"2026":140103,"ly_mtd":null},{"m":2,"2025":59351,"2026":89068,"ly_mtd":null},{"m":3,"2025":100075,"2026":131996,"ly_mtd":null},{"m":4,"2025":82146,"2026":128806,"ly_mtd":null},{"m":5,"2025":111129,"2026":115180,"ly_mtd":null},{"m":6,"2025":123369,"2026":143456,"ly_mtd":null},{"m":7,"2025":93425,"2026":116750,"ly_mtd":null},{"m":8,"2025":110241,"2026":132047,"ly_mtd":null},{"m":9,"2025":124108,"2026":139423,"ly_mtd":null},{"m":10,"2025":127036,"2026":133569,"ly_mtd":null},{"m":11,"2025":131846,"2026":157532,"ly_mtd":null},{"m":12,"2025":135931,"2026":107567,"ly_mtd":83678}],"weeks":[{"w":"2026-06-22","ot":0.971,"n":34},{"w":"2026-06-29","ot":0.935,"n":31},{"w":"2026-07-06","ot":0.879,"n":33},{"w":"2026-07-13","ot":0.964,"n":28},{"w":"2026-07-20","ot":0.967,"n":30},{"w":"2026-07-27","ot":0.971,"n":35},{"w":"2026-08-03","ot":0.909,"n":33},{"w":"2026-08-10","ot":1.0,"n":37},{"w":"2026-08-17","ot":0.949,"n":39},{"w":"2026-08-24","ot":0.969,"n":32},{"w":"2026-08-31","ot":0.9,"n":40},{"w":"2026-09-07","ot":0.95,"n":40},{"w":"2026-09-14","ot":0.973,"n":37},{"w":"2026-09-21","ot":0.857,"n":28},{"w":"2026-09-28","ot":0.976,"n":41},{"w":"2026-10-05","ot":0.97,"n":33},{"w":"2026-10-12","ot":0.906,"n":32},{"w":"2026-10-19","ot":0.861,"n":36},{"w":"2026-10-26","ot":0.933,"n":45},{"w":"2026-11-02","ot":0.879,"n":33},{"w":"2026-11-09","ot":0.795,"n":44},{"w":"2026-11-16","ot":0.868,"n":38},{"w":"2026-11-23","ot":0.947,"n":38},{"w":"2026-11-30","ot":0.865,"n":37},{"w":"2026-12-07","ot":0.75,"n":36},{"w":"2026-12-14","ot":0.568,"n":44}],"cells":[{"c":"BlueLine","r":"Asia Pacific","before":0.049,"nb":184,"now":0.173,"nn":52},{"c":"BlueLine","r":"Europe","before":0.036,"nb":83,"now":0.136,"nn":22},{"c":"BlueLine","r":"North America","before":0.053,"nb":171,"now":0.186,"nn":43},{"c":"FastFreight","r":"Latin America","before":0.075,"nb":80,"now":0.095,"nn":21},{"c":"FastFreight","r":"North America","before":0.039,"nb":155,"now":0.14,"nn":50},{"c":"Nordic Cargo","r":"Europe","before":0.06,"nb":83,"now":0.043,"nn":23},{"c":"Nordic Cargo","r":"North America","before":0.054,"nb":186,"now":0.163,"nn":49},{"c":"Pacific Express","r":"Asia Pacific","before":0.036,"nb":165,"now":0.12,"nn":50},{"c":"Pacific Express","r":"Latin America","before":0.069,"nb":72,"now":0.16,"nn":25},{"c":"SwiftHaul","r":"Europe","before":0.073,"nb":164,"now":0.455,"nn":33}],"car":[{"c":"SwiftHaul","before":0.073,"now":0.455,"n":33,"late":15,"regions":["Europe"]},{"c":"Pacific Express","before":0.046,"now":0.133,"n":75,"late":10,"regions":["Asia Pacific","Latin America"]},{"c":"BlueLine","before":0.048,"now":0.171,"n":117,"late":20,"regions":["Asia Pacific","Europe","North America"]},{"c":"Nordic Cargo","before":0.056,"now":0.125,"n":72,"late":9,"regions":["Europe","North America"]},{"c":"FastFreight","before":0.051,"now":0.127,"n":71,"late":9,"regions":["Latin America","North America"]}],"regs":[{"r":"North America","ly":482703,"ty":568857,"q4ly":126823,"q4ty":151350,"ord_ly":488,"ord_ty":656},{"r":"Asia Pacific","ly":224655,"ty":453775,"q4ly":47152,"q4ty":112571,"ord_ly":193,"ord_ty":457},{"r":"Europe","ly":373213,"ty":342330,"q4ly":121778,"q4ty":77972,"ord_ly":381,"ord_ty":410},{"r":"Latin America","ly":162814,"ty":170534,"q4ly":46807,"q4ty":56775,"ord_ly":147,"ord_ty":202}],"eur":[{"cu":"Globex","ly":25037,"ty":6461},{"cu":"Prestige Worldwide","ly":6762,"ty":2161},{"cu":"Oscorp","ly":7328,"ty":2861},{"cu":"Pied Piper","ly":4697,"ty":439},{"cu":"Wonka Sweets","ly":4023,"ty":749},{"cu":"Wayne Foods","ly":9646,"ty":7178}],"eur_tot":{"ly":121778,"ty":77972},"sw":{"q4ly":68,"q4ty":42},"glob_share":0.17660978981637745,"over":[{"id":"NW-102955","cu":"Acme Corp","r":"North America","c":"Nordic Cargo","p":"Dec 13","dl":8,"s":"Processing","a":1722.97},{"id":"NW-102959","cu":"Wonka Sweets","r":"Asia Pacific","c":"BlueLine","p":"Dec 13","dl":8,"s":"Processing","a":766.38},{"id":"NW-102963","cu":"Oscorp","r":"North America","c":"FastFreight","p":"Dec 14","dl":7,"s":"Processing","a":833.4},{"id":"NW-102967","cu":"Massive Dynamic","r":"Europe","c":"BlueLine","p":"Dec 14","dl":7,"s":"Processing","a":367.88},{"id":"NW-102970","cu":"Hooli","r":"Asia Pacific","c":"Pacific Express","p":"Dec 14","dl":7,"s":"Processing","a":1725.12},{"id":"NW-102958","cu":"Wayne Foods","r":"North America","c":"Nordic Cargo","p":"Dec 15","dl":6,"s":"Processing","a":682.86},{"id":"NW-102986","cu":"Vandelay Imports","r":"Asia Pacific","c":"BlueLine","p":"Dec 16","dl":5,"s":"Processing","a":384.1},{"id":"NW-102984","cu":"Initech","r":"Latin America","c":"Pacific Express","p":"Dec 16","dl":5,"s":"Processing","a":516.83},{"id":"NW-102978","cu":"Dunder Mifflin","r":"North America","c":"BlueLine","p":"Dec 16","dl":5,"s":"Processing","a":877.86},{"id":"NW-102972","cu":"Massive Dynamic","r":"Asia Pacific","c":"BlueLine","p":"Dec 16","dl":5,"s":"Processing","a":1069.01},{"id":"NW-102980","cu":"Globex","r":"North America","c":"BlueLine","p":"Dec 17","dl":4,"s":"In transit","a":935.77},{"id":"NW-102988","cu":"Wayne Foods","r":"Asia Pacific","c":"BlueLine","p":"Dec 17","dl":4,"s":"Processing","a":560.2},{"id":"NW-102973","cu":"Globex","r":"North America","c":"FastFreight","p":"Dec 18","dl":3,"s":"In transit","a":588.3},{"id":"NW-102990","cu":"Cyberdyne","r":"Latin America","c":"FastFreight","p":"Dec 18","dl":3,"s":"Processing","a":979.94},{"id":"NW-102994","cu":"Hooli","r":"Asia Pacific","c":"BlueLine","p":"Dec 19","dl":2,"s":"Processing","a":382.7},{"id":"NW-102998","cu":"Hooli","r":"North America","c":"BlueLine","p":"Dec 20","dl":1,"s":"In transit","a":643.57},{"id":"NW-103000","cu":"Duff Beverages","r":"Europe","c":"SwiftHaul","p":"Dec 20","dl":1,"s":"In transit","a":619.55}],"over_amt":13656.439999999999,"open_n":45,"open_amt":42178.950000000004,"dueweek_n":28,"dueweek_sw":3};
+const $=id=>document.getElementById(id);
+const fm=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e4?'$'+Math.round(v/1e3)+'k':v>=1e3?'$'+(v/1e3).toFixed(1)+'k':'$'+Math.round(v);
+const f$=v=>'$'+Math.round(v).toLocaleString('en-US');
+const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
+const chg=(a,b)=>(a/b-1);
+const sg=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(0)+'%';
+const pc=v=>Math.abs(v*100).toFixed(0)+'%';
+const pill=(t,c)=>`<span class="pill ${c}">${t}</span>`;
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY-36)+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTips(root){root.querySelectorAll('[data-t]').forEach(el=>{el.addEventListener('mousemove',e=>showTip(e,el.dataset.t));el.addEventListener('mouseleave',hideTip);el.addEventListener('click',e=>{showTip(e,el.dataset.t);setTimeout(hideTip,1800)})})}
+
+const r25=D.rev['2025'],r26=D.rev['2026'],c25=D.cnt['2025'],c26=D.cnt['2026'],a25=D.aov['2025'],a26=D.aov['2026'];
+const eu=D.regs.find(r=>r.r==='Europe'),ap=D.regs.find(r=>r.r==='Asia Pacific');
+const sw=D.car.find(c=>c.c==='SwiftHaul');
+const others=D.car.filter(c=>c.c!=='SwiftHaul');
+const nOver=D.over.length;
+
+// Verdict
+$('verdict').innerHTML=`<h2>Revenue is up ${pc(chg(r26,r25))} on last year, but delivery service has fallen since mid-October, and Europe is losing business.</h2>
+<ul>
+<li><b>Better:</b> ${fm(r26)} revenue year to date, against ${fm(r25)} at this point in 2025. Growth comes from order volume (${sg(chg(c26,c25))}), led by Asia Pacific (${sg(chg(ap.ty,ap.ly))}).</li>
+<li><b>Worse:</b> on-time delivery has fallen from ${pct(D.pre_ot)} to <b>${pct(D.rec_ot)}</b> since 15 Oct (${pct(D.recLY_ot)} over the same weeks last year). The worst carrier is SwiftHaul, our main Europe carrier, at ${pct(sw.now)} late.</li>
+<li><b>Watch:</b> Europe revenue since October is down ${pc(chg(eu.q4ty,eu.q4ly))} on last year, and ${nOver} open orders (${fm(D.over_amt)}) are already past their promised date.</li>
+</ul>`;
+
+// KPIs
+$('kpis').innerHTML=[
+ ['Revenue YTD',fm(r26),pill(sg(chg(r26,r25)),'good')+'vs '+fm(r25)+' in 2025',''],
+ ['Orders YTD',c26.toLocaleString('en-US'),pill(sg(chg(c26,c25)),'good')+'vs '+c25.toLocaleString('en-US'),''],
+ ['Average order value',f$(a26),pill(sg(chg(a26,a25)),'warn')+'vs '+f$(a25)+'. Orders are smaller',''],
+ ['On-time since 15 Oct',pct(D.rec_ot),pill('−'+Math.round((D.recLY_ot-D.rec_ot)*100)+' pts','bad')+'vs '+pct(D.recLY_ot)+' same weeks 2025','alert']
+].map(k=>`<div class="kpi ${k[3]}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+
+// Actions
+const euSwShare=D.sw.q4ty;
+$('actions').innerHTML=[
+ [`Escalate SwiftHaul and move some Europe volume to Nordic Cargo or BlueLine`,`${sw.late} of ${sw.n} SwiftHaul deliveries due since 15 Oct were late (${pct(sw.now)}, up from ${pct(sw.before)}). In Europe, Nordic Cargo and BlueLine are running at about 5–10% late. ${D.dueweek_sw} SwiftHaul orders are due this week. <a href="#carsec">Evidence</a>`],
+ [`Clear the ${nOver} overdue open orders before Christmas`,`${fm(D.over_amt)} of orders are still "Processing" or "In transit" past their promised date, most of them on BlueLine. ${D.over.filter(o=>o.s==='Processing').length} have not shipped yet. Proactively contact each customer today. <a href="#odsec">List</a>`],
+ [`Call the Europe accounts that pulled back, starting with Globex`,`Europe Q4 revenue is ${fm(D.eur_tot.ty)} against ${fm(D.eur_tot.ly)} last year. Globex Europe fell from ${fm(D.eur[0].ly)} to ${fm(D.eur[0].ty)}. Globex is our largest customer (${pct(D.glob_share)} of revenue), so this is a retention risk. <a href="#eusec">Evidence</a>`],
+ [`Add peak-season capacity on the other carriers`,`Late rates for ${others.map(c=>c.c).join(', ')} have more than doubled since mid-October (now ${pct(Math.min(...others.map(c=>c.now)))}–${pct(Math.max(...others.map(c=>c.now)))}). ${D.dueweek_n} open orders are due in the next 7 days. Ask each carrier to confirm capacity through 31 Dec.`],
+ [`Brief leadership on falling order size (no action needed this week)`,`Average order value is down ${pc(chg(a26,a25))} on last year. More orders with smaller baskets raises the handling cost per dollar of revenue, so it is worth a pricing or minimum-order review in January.`]
+].map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join('');
+
+// Revenue chart
+(function(){const W=520,H=230,p={l:40,r:6,t:8,b:22},iw=W-p.l-p.r,ih=H-p.t-p.b;
+ const mx=Math.max(...D.mon.map(m=>Math.max(m['2025'],m['2026'])));const top=Math.ceil(mx/40000)*40000;
+ const y=v=>p.t+ih-v/top*ih,bw=iw/12;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue 2026 vs 2025">`;
+ for(let v=0;v<=top;v+=40000)s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end">${v?'$'+v/1000+'k':'0'}</text>`;
+ D.mon.forEach((m,i)=>{const x=p.l+i*bw,w=bw*.36;
+  const t=`${MO[i]}: 2026 ${f$(m['2026'])} · 2025 ${f$(m['2025'])}`+(m.ly_mtd?` (1–20 Dec 2025: ${f$(m.ly_mtd)})`:'');
+  s+=`<g data-t="${t}" style="cursor:default"><rect x="${x}" y="${p.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
+  s+=`<rect x="${x+bw*.12}" y="${y(m['2025'])}" width="${w}" height="${ih+p.t-y(m['2025'])}" style="fill:var(--ly)" rx="2"/>`;
+  s+=`<rect x="${x+bw*.12+w+1}" y="${y(m['2026'])}" width="${w}" height="${ih+p.t-y(m['2026'])}" style="fill:var(--ty)" rx="2"/>`;
+  if(m.ly_mtd)s+=`<line x1="${x+bw*.12-2}" x2="${x+bw*.12+w+2}" y1="${y(m.ly_mtd)}" y2="${y(m.ly_mtd)}" style="stroke:var(--ink)" stroke-width="2"/>`;
+  s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle">${MO[i]}</text></g>`});
+ $('revchart').innerHTML=s+'</svg>';bindTips($('revchart'))})();
+
+// Region table
+(function(){let h=`<tr><th>Region</th><th class="n">YTD 2026</th><th class="n">vs 2025</th><th class="n">Q4 vs 2025</th><th class="n hide-s">Orders</th></tr>`;
+ [...D.regs].sort((a,b)=>b.ty-a.ty).forEach(r=>{const y=chg(r.ty,r.ly),q=chg(r.q4ty,r.q4ly);
+  h+=`<tr class="${q<-.1?'hl':''}"><td>${r.r}</td><td class="n">${fm(r.ty)}</td><td class="n">${pill(sg(y),y<0?'bad':'good')}</td><td class="n">${pill(sg(q),q<-.1?'bad':q<0?'warn':'good')}</td><td class="n hide-s">${r.ord_ty} <span style="color:var(--faint)">(${sg(chg(r.ord_ty,r.ord_ly))})</span></td></tr>`});
+ $('regtab').innerHTML=h})();
+
+// On-time weekly
+(function(){const W=1060,H=220,p={l:40,r:10,t:14,b:36},iw=W-p.l-p.r,ih=H-p.t-p.b,w=D.weeks,n=w.length;
+ const lo=.5,y=v=>p.t+(1-v)/(1-lo)*ih,x=i=>p.l+(i+.5)*iw/n;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly on-time rate">`;
+ [.5,.6,.7,.8,.9,1].forEach(v=>s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`);
+ const ci=w.findIndex(k=>k.w>='2026-10-12');
+ s+=`<rect x="${x(ci)-iw/n/2}" y="${p.t}" width="${W-p.r-(x(ci)-iw/n/2)}" height="${ih}" fill="#fdf3f2"/>`;
+ s+=`<text x="${x(ci)-iw/n/2+6}" y="${p.t+12}" style="fill:var(--bad);font-weight:600">Since mid-Oct: ${pct(D.rec_ot)} on time</text>`;
+ s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(.95)}" y2="${y(.95)}" style="stroke:var(--good)" stroke-dasharray="4 3"/><text x="${W-p.r}" y="${y(.95)-4}" text-anchor="end" style="fill:var(--good)">95% (Jan–mid-Oct level)</text>`;
+ s+=`<polyline fill="none" style="stroke:var(--ty)" stroke-width="2.2" points="${w.map((k,i)=>x(i)+','+y(k.ot)).join(' ')}"/>`;
+ w.forEach((k,i)=>{const dt=new Date(k.w+'T00:00');const lab=dt.getDate()+' '+MO[dt.getMonth()];const bad=k.ot<.9;
+  s+=`<g data-t="Week of ${lab}: ${pct(k.ot)} on time (${k.n} orders due)"><rect x="${x(i)-iw/n/2}" y="${p.t}" width="${iw/n}" height="${ih}" fill="transparent"/><circle cx="${x(i)}" cy="${y(k.ot)}" r="3.5" style="fill:${bad?'var(--bad)':'var(--ty)'}"/>`;
+  if(i%2===0||i===n-1)s+=`<text x="${x(i)}" y="${H-20}" text-anchor="middle">${lab}</text>`;
+  s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" style="fill:#b5bbc6;font-size:9.5px">${k.n}</text></g>`});
+ $('otchart').innerHTML=s+'</svg>';bindTips($('otchart'))})();
+
+// Carrier table
+(function(){let h=`<tr><th>Carrier</th><th>Late since 15 Oct</th><th class="n">Late / due</th></tr>`;const mx=.5;
+ [...D.car].sort((a,b)=>b.now-a.now).forEach(c=>{h+=`<tr class="${c.now>.3?'hl':''}"><td><b>${c.c}</b><br><span style="font-size:11.5px;color:var(--faint)">${c.regions.join(', ')}</span></td>
+ <td style="width:45%"><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i style="width:${Math.min(c.now/mx,1)*100}%;background:${c.now>.3?'var(--bad)':'#e58a85'}"></i><u style="left:${c.before/mx*100}%" title="Jan–mid-Oct ${pct(c.before)}"></u></div><b style="width:36px;text-align:right">${pct(c.now)}</b></div>
+ <span style="font-size:11.5px;color:var(--faint)">was ${pct(c.before,0)}</span></td><td class="n">${c.late} / ${c.n}</td></tr>`});
+ $('cartab').innerHTML=h})();
+
+// Europe customers
+(function(){let h=`<tr><th>Customer (Europe)</th><th class="n">Q4 2025</th><th class="n">Q4 2026</th><th class="n">Change</th></tr>`;
+ D.eur.forEach(e=>{const c=e.ty-e.ly;h+=`<tr><td>${e.cu}</td><td class="n">${fm(e.ly)}</td><td class="n">${fm(e.ty)}</td><td class="n">${pill('−'+fm(-c),'bad')}</td></tr>`});
+ h+=`<tr><td><b>All Europe</b></td><td class="n"><b>${fm(D.eur_tot.ly)}</b></td><td class="n"><b>${fm(D.eur_tot.ty)}</b></td><td class="n">${pill(sg(chg(D.eur_tot.ty,D.eur_tot.ly)),'bad')}</td></tr>`;
+ $('eutab').innerHTML=h;
+ $('eunote').textContent=`Europe orders shipped with SwiftHaul in Q4: ${D.sw.q4ty}, down from ${D.sw.q4ly} last year. The six customers above account for most of the drop.`})();
+
+// Overdue
+(function(){$('odsub').textContent=`${nOver} orders worth ${f$(D.over_amt)} were promised on or before 20 Dec and are not delivered. They are sorted oldest first. Contact each customer before they chase us.`;
+ let h=`<tr><th>Order</th><th>Customer</th><th class="hide-s">Region</th><th>Carrier</th><th>Promised</th><th class="n">Days late</th><th class="hide-s">Status</th><th class="n">Value</th></tr>`;
+ D.over.forEach(o=>{h+=`<tr class="${o.dl>=5?'hl':''}"><td style="white-space:nowrap">${o.id}</td><td>${o.cu}</td><td class="hide-s">${o.r}</td><td>${o.c}</td><td style="white-space:nowrap">${o.p}</td><td class="n">${pill(o.dl+'d',o.dl>=5?'bad':'warn')}</td><td class="hide-s">${o.s}</td><td class="n">${f$(o.a)}</td></tr>`});
+ $('odtab').innerHTML=h})();
+</script>
+</body>
+</html>

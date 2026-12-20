@@ -28,4 +28,26 @@ for d in sorted(RUNS.iterdir()):
     if d.name.startswith("t4-review") and (d / "work/review.json").exists():
         (OUT / "reviews").mkdir(exist_ok=True)
         shutil.copy(d / "work/review.json", OUT / "reviews" / f"{d.name}.json")
+# Round C (outcome-based dashboard)
+c = OUT / "t6"; cd = c / "dashboards"; shutil.rmtree(cd, ignore_errors=True); cd.mkdir(parents=True)
+for d in sorted(RUNS.glob("t6-dashboard-outcome__*")):
+    if not (d / "meta.json").exists():
+        continue
+    short = "-".join(d.name.split("__")[1:3] + [d.name.split("__")[4]])
+    rec = {k: json.loads((d / f"{k}.json").read_text()) for k in ("meta", "grade", "insight") if (d / f"{k}.json").exists()}
+    (c / "runs").mkdir(exist_ok=True); (c / "runs" / f"{short}.json").write_text(json.dumps(rec, indent=1))
+    if (d / "work/index.html").exists():
+        shutil.copy(d / "work/index.html", cd / f"{short}.html")
+    for v in ("fold", "mobile"):
+        p = d / "shots" / f"{v}.png"
+        if p.exists():
+            im = Image.open(p).convert("RGB")
+            if im.width > 1000:
+                im = im.resize((im.width // 2, im.height // 2))
+            if im.height > 3000:
+                im = im.crop((0, 0, im.width, 3000))
+            im.save(cd / f"{short}-{v}.jpg", quality=72)
+j = RUNS.parent / "judge_t6" / "verdicts.jsonl"
+if j.exists():
+    shutil.copy(j, c / "judge_verdicts.jsonl")
 print("exported")

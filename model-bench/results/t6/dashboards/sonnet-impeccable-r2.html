@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Logistics — Monday briefing, 21 Dec 2026</title>
+<style>
+:root{--bg:#f6f4ee;--ink:#1c2420;--mut:#5b6660;--line:#dcd8cc;--card:#fffdf8;--g:#0b5d4b;--gl:#e1eee9;--r:#b4361f;--rl:#f8e5df;--amber:#8a5a00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;color:var(--mut);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.top b{color:var(--ink);font-size:15px}
+h1{font:600 clamp(26px,5.2vw,40px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:26px 0 12px;max-width:24ch;text-wrap:balance}
+.lede{font-size:18px;max-width:62ch;margin:0 0 6px;color:#2c3630}
+h2{font:600 22px/1.2 Georgia,serif;margin:52px 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;max-width:64ch}
+.good{color:var(--g)}.bad{color:var(--r)}
+.eq{display:grid;grid-template-columns:1.2fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:18px 0 10px}
+.eq .op{align-self:center;color:var(--mut);font-size:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box .l{font-size:13px;color:var(--mut)}
+.box .v{font:600 30px/1.15 Georgia,serif;margin:2px 0}
+.box .d{font-size:14px;color:var(--mut)}
+.box.main{border-color:var(--g);background:var(--gl)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.panel h3{margin:0 0 2px;font-size:16px}
+.panel .n{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.chart{width:100%;height:auto;display:block}
+.grid{stroke:#e6e2d6;stroke-width:1}.ax{font-size:11px;fill:#6a756f}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.key i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rrow{display:grid;grid-template-columns:110px 1fr 76px;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.rrow:first-of-type{border-top:0}
+.rname{font-weight:600;font-size:15px}
+.rbar{height:12px;background:#eeeadd;border-radius:3px;overflow:hidden}
+.rbar span{display:block;height:100%}
+.rbar .pos{background:var(--g)}.rbar .neg{background:var(--r)}
+.rval{text-align:right;font-weight:600}.rval.pos{color:var(--g)}.rval.neg{color:var(--r)}
+.rsub{grid-column:2/4;font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:12px;color:var(--mut);font-weight:500}
+th[scope=row],td:first-child,thead th:first-child{text-align:left}
+tbody th{font-weight:600}
+tr.hot{background:var(--rl)}tr.hot td,tr.hot th{color:var(--r);font-weight:700}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.alert{border:1px solid #e3b9ad;background:var(--rl);border-radius:10px;padding:14px 16px;margin-top:14px}
+.alert b{color:var(--r)}
+ol.act{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;gap:12px}
+ol.act li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 56px;position:relative;counter-increment:a}
+ol.act li::before{content:counter(a);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+ol.act strong{display:block;font-size:17px;margin-bottom:2px}
+ol.act span{color:#3a453f}
+.foot{margin-top:48px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:12px;max-width:80ch}
+@media(max-width:720px){
+ .eq{grid-template-columns:1fr}.eq .op{display:none}
+ .two,.stats{grid-template-columns:1fr}
+ .rrow{grid-template-columns:96px 1fr 70px}
+ h2{margin-top:40px}
+}
+</style></head><body><div class="wrap">
+<div class="top"><b>Northwind Logistics · Monday briefing</b><span>21 Dec 2026 · data to 20 Dec</span></div>
+
+<h1>Revenue is up +23.5%, but it’s all volume, and deliveries are slipping.</h1>
+<p class="lede">Year to date we’ve taken $1.54M against $1.24M for the same days last year. Orders grew +43% while each order is worth −13%. Since October, 12% of deliveries arrive late, up from 6% before. The worst is SwiftHaul in Europe.</p>
+
+<h2>Better or worse than last year?</h2>
+<p class="sub">Better on revenue, worse on quality of that revenue. 1 Jan–20 Dec 2026 compared with 1 Jan–20 Dec 2025, cancelled orders excluded.</p>
+<div class="eq" aria-label="Why revenue changed">
+ <div class="box main"><div class="l">Revenue change</div><div class="v good">+23.5%</div><div class="d">$1.24M → $1.54M</div></div>
+ <div class="op">=</div>
+ <div class="box"><div class="l">More orders</div><div class="v good">+$531K</div><div class="d">1,209 → 1,725 orders (+43%)</div></div>
+ <div class="op">+</div>
+ <div class="box"><div class="l">Smaller orders</div><div class="v bad">−$239K</div><div class="d">$1,028 → $890 each (−13%)</div></div>
+</div>
+
+<div class="panel"><h3>Revenue by month</h3><p class="n">December is excluded because the month isn’t finished.</p>
+<div class="key"><span><i style="background:#0b5d4b"></i>2026</span><span><i style="background:#9aa6a0"></i>2025</span></div><svg viewBox="0 0 640 220" role="img" aria-label="Monthly revenue 2025 vs 2026" class="chart"><line x1="36" x2="632" y1="198.0" y2="198.0" class="grid"/><text x="30" y="202.0" class="ax" text-anchor="end">$0K</text><line x1="36" x2="632" y1="151.0" y2="151.0" class="grid"/><text x="30" y="155.0" class="ax" text-anchor="end">$43K</text><line x1="36" x2="632" y1="104.0" y2="104.0" class="grid"/><text x="30" y="108.0" class="ax" text-anchor="end">$85K</text><line x1="36" x2="632" y1="57.0" y2="57.0" class="grid"/><text x="30" y="61.0" class="ax" text-anchor="end">$128K</text><line x1="36" x2="632" y1="10.0" y2="10.0" class="grid"/><text x="30" y="14.0" class="ax" text-anchor="end">$170K</text><text x="36.0" y="215" class="ax" text-anchor="middle">Jan</text><text x="90.2" y="215" class="ax" text-anchor="middle">Feb</text><text x="144.4" y="215" class="ax" text-anchor="middle">Mar</text><text x="198.5" y="215" class="ax" text-anchor="middle">Apr</text><text x="252.7" y="215" class="ax" text-anchor="middle">May</text><text x="306.9" y="215" class="ax" text-anchor="middle">Jun</text><text x="361.1" y="215" class="ax" text-anchor="middle">Jul</text><text x="415.3" y="215" class="ax" text-anchor="middle">Aug</text><text x="469.5" y="215" class="ax" text-anchor="middle">Sep</text><text x="523.6" y="215" class="ax" text-anchor="middle">Oct</text><text x="577.8" y="215" class="ax" text-anchor="middle">Nov</text><text x="632.0" y="215" class="ax" text-anchor="middle">Dec</text><polyline points="36.0,90.8 90.2,132.4 144.4,87.4 198.5,107.2 252.7,75.2 306.9,61.7 361.1,94.8 415.3,76.2 469.5,60.9 523.6,57.6 577.8,52.3 632.0,47.8" fill="none" stroke="#9aa6a0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="36.0,43.2 95.6,99.6 155.2,52.1 214.8,55.7 274.4,70.7 334.0,39.5 393.6,69.0 453.2,52.1 512.8,43.9 572.4,50.4 632.0,23.9" fill="none" stroke="#0b5d4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+
+<div class="panel"><h3>Where the change came from</h3><p class="n">Revenue change by region, year to date.</p>
+<div class="rrow"><div class="rname">Asia Pacific</div><div class="rbar"><span class="pos" style="width:100.0%"></span></div><div class="rval pos">+$229K</div><div class="rsub">+137% orders · −15% per order</div></div><div class="rrow"><div class="rname">North America</div><div class="rbar"><span class="pos" style="width:37.6%"></span></div><div class="rval pos">+$86K</div><div class="rsub">+34% orders · −12% per order</div></div><div class="rrow"><div class="rname">Latin America</div><div class="rbar"><span class="pos" style="width:3.4%"></span></div><div class="rval pos">+$8K</div><div class="rsub">+37% orders · −24% per order</div></div><div class="rrow"><div class="rname">Europe</div><div class="rbar"><span class="neg" style="width:13.5%"></span></div><div class="rval neg">−$31K</div><div class="rsub">+8% orders · −15% per order</div></div></div>
+<p class="sub" style="margin-top:14px">Asia Pacific more than doubled (+102%) and carries the year. Europe is the only region that shrank (−$31K): it has +8% more orders but −15% per order. Order value fell in every region.</p>
+
+<h2>Where are the problems right now?</h2>
+<p class="sub">Late deliveries and stuck orders, both worse than the year’s normal.</p>
+<div class="panel"><h3>Share of delivered orders that arrived late</h3><p class="n">By month the order was placed. It sat around 5% in the first half of 2026 and is now 12%.</p><svg viewBox="0 0 640 220" role="img" aria-label="Late deliveries share by order month" class="chart"><line x1="36" x2="632" y1="198.0" y2="198.0" class="grid"/><text x="30" y="202.0" class="ax" text-anchor="end">0%</text><line x1="36" x2="632" y1="151.0" y2="151.0" class="grid"/><text x="30" y="155.0" class="ax" text-anchor="end">4%</text><line x1="36" x2="632" y1="104.0" y2="104.0" class="grid"/><text x="30" y="108.0" class="ax" text-anchor="end">8%</text><line x1="36" x2="632" y1="57.0" y2="57.0" class="grid"/><text x="30" y="61.0" class="ax" text-anchor="end">12%</text><line x1="36" x2="632" y1="10.0" y2="10.0" class="grid"/><text x="30" y="14.0" class="ax" text-anchor="end">16%</text><text x="36.0" y="215" class="ax" text-anchor="middle">Jan'25</text><text x="113.7" y="215" class="ax" text-anchor="middle">Apr</text><text x="191.5" y="215" class="ax" text-anchor="middle">Jul</text><text x="269.2" y="215" class="ax" text-anchor="middle">Oct</text><text x="347.0" y="215" class="ax" text-anchor="middle">Jan'26</text><text x="424.7" y="215" class="ax" text-anchor="middle">Apr</text><text x="502.4" y="215" class="ax" text-anchor="middle">Jul</text><text x="580.2" y="215" class="ax" text-anchor="middle">Oct</text><text x="632.0" y="215" class="ax" text-anchor="middle">Dec</text><polyline points="36.0,117.0 61.9,109.0 87.8,78.1 113.7,62.9 139.7,146.0 165.6,151.9 191.5,149.5 217.4,105.8 243.3,48.5 269.2,138.8 295.1,123.0 321.0,112.9 347.0,156.6 372.9,145.5 398.8,157.8 424.7,90.4 450.6,155.7 476.5,113.5 502.4,138.0 528.3,139.2 554.3,130.6 580.2,94.5 606.1,38.1 632.0,25.7" fill="none" stroke="#b4361f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+
+<div class="alert"><b>SwiftHaul: 14 of 38 deliveries late since 1 Oct (37%).</b> They only serve Europe. Late orders were worth $11K, and 4 more SwiftHaul orders are still open.</div>
+
+<div class="two">
+<div class="panel"><h3>Late deliveries by carrier</h3><p class="n">Orders placed since 1 Oct vs. the earlier 2025–26 average.</p>
+<div class="scroll"><table><thead><tr><th>Carrier</th><th>Now</th><th>Before</th><th>Late</th></tr></thead><tbody><tr class="hot"><th scope="row">SwiftHaul</th><td>37%</td><td>8%</td><td>14 of 38</td></tr><tr><th scope="row">Pacific Express</th><td>10%</td><td>6%</td><td>8 of 78</td></tr><tr><th scope="row">BlueLine</th><td>10%</td><td>5%</td><td>13 of 127</td></tr><tr><th scope="row">Nordic Cargo</th><td>9%</td><td>7%</td><td>7 of 80</td></tr><tr><th scope="row">FastFreight</th><td>8%</td><td>7%</td><td>6 of 80</td></tr></tbody></table></div></div>
+<div class="panel"><h3>Open orders past their promised date</h3><p class="n">17 of 45 open orders, worth $14K. 13 haven’t even left “Processing”.</p>
+<div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Carrier</th><th>Status</th><th>Late</th><th>Value</th></tr></thead><tbody><tr><th scope="row">NW-102955</th><td>Acme Corp</td><td>Nordic Cargo</td><td>Processing</td><td>8d</td><td>$1,723</td></tr><tr><th scope="row">NW-102959</th><td>Wonka Sweets</td><td>BlueLine</td><td>Processing</td><td>8d</td><td>$766</td></tr><tr><th scope="row">NW-102963</th><td>Oscorp</td><td>FastFreight</td><td>Processing</td><td>7d</td><td>$833</td></tr><tr><th scope="row">NW-102967</th><td>Massive Dynamic</td><td>BlueLine</td><td>Processing</td><td>7d</td><td>$368</td></tr><tr><th scope="row">NW-102970</th><td>Hooli</td><td>Pacific Express</td><td>Processing</td><td>7d</td><td>$1,725</td></tr><tr><th scope="row">NW-102958</th><td>Wayne Foods</td><td>Nordic Cargo</td><td>Processing</td><td>6d</td><td>$683</td></tr><tr><th scope="row">NW-102972</th><td>Massive Dynamic</td><td>BlueLine</td><td>Processing</td><td>5d</td><td>$1,069</td></tr><tr><th scope="row">NW-102978</th><td>Dunder Mifflin</td><td>BlueLine</td><td>Processing</td><td>5d</td><td>$878</td></tr></tbody></table></div></div>
+</div>
+
+<h2>What should the team act on this week?</h2>
+<p class="sub">In order of urgency.</p>
+<ol class="act">
+<li><strong>Clear the 17 overdue open orders before Christmas.</strong><span>$14K is at stake; the oldest is 8 days past promise. 13 are still “Processing”, which points at the warehouse, not the carrier. Ask the shipping team for a status on each today.</span></li>
+<li><strong>Escalate with SwiftHaul and move Europe volume.</strong><span>37% of their Europe deliveries are late, and Nordic Cargo runs about 4% on the same lanes. Move new Europe orders off SwiftHaul until it recovers, and chase the 4 open ones.</span></li>
+<li><strong>Find out why orders are getting smaller.</strong><span>Average order value fell −13% and every region is down. Check for discounting or a shift to smaller customers, since growth now depends entirely on volume. Start with Europe, where revenue is already falling.</span></li>
+<li><strong>Look at the late rate beyond SwiftHaul.</strong><span>Every other carrier is also at 8–10% late since October, roughly double their summer level. Peak-season capacity is the likely cause; ask each carrier for its January plan.</span></li>
+</ol>
+<p class="foot">Definitions: revenue counts all non-cancelled orders by order date. “Late” means delivered after the promised date, among delivered orders. Open orders are those with status Processing or In transit as of 21 Dec 2026. Cancellations: 32 this year vs 24 last year, same period, a steady 1.9% of orders.</p>
+</div></body></html>

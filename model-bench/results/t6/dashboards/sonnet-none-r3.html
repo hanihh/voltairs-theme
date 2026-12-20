@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Logistics — Weekly Operations Brief</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#e3e6ec;--cur:#2563a8;--prev:#b9c3d3;--bad:#c2410c;--badbg:#fff3ec;--good:#1f7a4d;--mute-bar:#9aa5b8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#18202f;--ink:#e9edf5;--mute:#9aa6bb;--line:#2a3447;--cur:#5aa0e6;--prev:#4a566d;--bad:#ff9a62;--badbg:#2a1d17;--good:#58c98f;--mute-bar:#66728a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px;letter-spacing:.04em;text-transform:uppercase}
+.verdict{font-size:clamp(22px,4.5vw,32px);line-height:1.2;font-weight:700;margin:0 0 6px;max-width:30em}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .l{font-size:13px;color:var(--mute)}.kpi .v{font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.kpi .d{font-size:13px;font-weight:600}
+.up{color:var(--good)}.dn{color:var(--bad)}.fl{color:var(--mute)}
+h2{font-size:18px;margin:28px 0 4px}h2 .n{color:var(--mute);font-weight:500}
+.lead{color:var(--mute);font-size:14px;margin:0 0 12px}
+.grid{display:grid;gap:12px}@media(min-width:820px){.grid.two{grid-template-columns:1fr 1fr}}
+h3{font-size:14px;margin:0 0 10px}
+.actions{display:grid;gap:10px;counter-reset:a}
+.act{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px}
+.act::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:14px}
+.act b{display:block}.act span{color:var(--mute);font-size:14px}
+.rb{display:grid;grid-template-columns:104px 1fr 64px;gap:2px 10px;align-items:center;margin-bottom:12px}
+.rn{font-size:14px;font-weight:600}.rt{position:relative;height:14px;background:var(--bg);border-radius:7px}
+.rbar{height:100%;border-radius:7px}.pos{background:var(--cur)}.neg{background:var(--bad)}.mute{background:var(--mute-bar)}
+.mark{position:absolute;top:-3px;width:2px;height:20px;background:var(--ink);opacity:.7}
+.rv{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.negt{color:var(--bad)}
+.rs{grid-column:2/4;font-size:12.5px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}.ax{font-size:11px;fill:var(--mute)}.gl{stroke:var(--line)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.alert{background:var(--badbg);border-color:var(--bad)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:12px}.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}
+.note{font-size:12.5px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+.callout{font-size:14px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+</style></head><body><main>
+<h1>Northwind Logistics · Weekly operations brief</h1>
+<p class="verdict">Better than last year: revenue is up 23% — but growth is coming from smaller orders, Europe is shrinking, and SwiftHaul is failing customers.</p>
+<p class="sub">Year to date, 1 Jan – 20 Dec 2026 vs the same days of 2025 · cancelled orders excluded · as of Monday 21 Dec</p>
+
+<section class="kpis" aria-label="Key figures">
+<div class="card kpi"><div class="l">Revenue</div><div class="v">$1.54M</div><div class="d up">+23.5% vs $1.24M</div></div>
+<div class="card kpi"><div class="l">Orders</div><div class="v">1,725</div><div class="d up">+42.7% vs 1,209</div></div>
+<div class="card kpi"><div class="l">Average order value</div><div class="v">$890</div><div class="d dn">−13.4% vs $1,028</div></div>
+<div class="card kpi"><div class="l">On-time delivery</div><div class="v">92.2%</div><div class="d fl">-0.7 pts vs 92.9%</div></div>
+</section>
+
+<h2>What to act on this week</h2>
+<div class="actions">
+<div class="act"><div><b>Escalate with SwiftHaul — 54% of Europe orders are late since 26 Oct (was 8%)</b><span>13 of 24 orders. Every other carrier is at 10–18%. Ask for a recovery plan; move the most time-critical Europe orders to BlueLine or Nordic Cargo meanwhile.</span></div></div>
+<div class="act"><div><b>Chase 17 overdue open orders ($14k) before the holidays</b><span>13 are still “Processing”, up to 8 days past their promised date — likely stuck, not slow. List is below. A further 28 open orders ($29k) are not yet due.</span></div></div>
+<div class="act"><div><b>Call the Europe accounts that are buying less</b><span>Europe December orders are $15k vs $29k last year (−47.2%); Globex alone is $45k vs $65k in Europe YTD. Late deliveries may be a reason — worth asking directly.</span></div></div>
+<div class="act"><div><b>Look at pricing and mix: orders are 13% smaller</b><span>Average order value fell in every region. Volume growth is hiding it today; if volume slows, revenue will too.</span></div></div>
+</div>
+
+<h2>Why revenue is up <span class="n">— and where it isn’t</span></h2>
+<p class="lead">Order count rose 43% (adds about $531k); smaller orders took back about $239k. Net $292k.</p>
+<div class="grid two">
+<div class="card"><h3>Revenue change by region, YTD vs 2025</h3><div class="rb"><div class="rn">Asia Pacific</div><div class="rt"><div class="rbar pos" style="width:100.0%"></div></div>
+<div class="rv ">+$229k</div>
+<div class="rs">$225k → $454k · +264 orders · avg order $1,164 → $993</div></div><div class="rb"><div class="rn">North America</div><div class="rt"><div class="rbar pos" style="width:37.6%"></div></div>
+<div class="rv ">+$86k</div>
+<div class="rs">$483k → $569k · +168 orders · avg order $989 → $867</div></div><div class="rb"><div class="rn">Latin America</div><div class="rt"><div class="rbar pos" style="width:3.4%"></div></div>
+<div class="rv ">+$8k</div>
+<div class="rs">$163k → $171k · +55 orders · avg order $1,108 → $844</div></div><div class="rb"><div class="rn">Europe</div><div class="rt"><div class="rbar neg" style="width:13.5%"></div></div>
+<div class="rv negt">−$31k</div>
+<div class="rs">$373k → $342k · +29 orders · avg order $980 → $835</div></div>
+<p class="callout">Asia Pacific doubled and delivers 78% of all growth. Europe is the only region that shrank, even with more orders.</p></div>
+<div class="card"><h3>Revenue by month</h3><div class="legend"><span><i style="background:var(--prev)"></i>2025</span><span><i style="background:var(--cur)"></i>2026</span></div><svg viewBox="0 0 480 230" role="img" aria-label="Monthly revenue 2025 vs 2026"><line x1="38" x2="480" y1="206.0" y2="206.0" class="gl"/><text x="32" y="210.0" text-anchor="end" class="ax">$0k</text><line x1="38" x2="480" y1="149.5" y2="149.5" class="gl"/><text x="32" y="153.5" text-anchor="end" class="ax">$50k</text><line x1="38" x2="480" y1="93.1" y2="93.1" class="gl"/><text x="32" y="97.1" text-anchor="end" class="ax">$100k</text><line x1="38" x2="480" y1="36.6" y2="36.6" class="gl"/><text x="32" y="40.6" text-anchor="end" class="ax">$150k</text><rect x="42.4" y="96.5" width="13.6" height="109.5" fill="var(--prev)" rx="1.5"><title>Jan 2025: $96,979</title></rect><rect x="56.4" y="47.8" width="13.6" height="158.2" fill="var(--cur)" rx="1.5"><title>Jan 2026: $140,103</title></rect><text x="56.4" y="222" text-anchor="middle" class="ax">Jan</text><rect x="79.3" y="139.0" width="13.6" height="67.0" fill="var(--prev)" rx="1.5"><title>Feb 2025: $59,351</title></rect><rect x="93.3" y="105.4" width="13.6" height="100.6" fill="var(--cur)" rx="1.5"><title>Feb 2026: $89,068</title></rect><text x="93.3" y="222" text-anchor="middle" class="ax">Feb</text><rect x="116.1" y="93.0" width="13.6" height="113.0" fill="var(--prev)" rx="1.5"><title>Mar 2025: $100,075</title></rect><rect x="130.1" y="56.9" width="13.6" height="149.1" fill="var(--cur)" rx="1.5"><title>Mar 2026: $131,996</title></rect><text x="130.1" y="222" text-anchor="middle" class="ax">Mar</text><rect x="152.9" y="113.2" width="13.6" height="92.8" fill="var(--prev)" rx="1.5"><title>Apr 2025: $82,146</title></rect><rect x="166.9" y="60.5" width="13.6" height="145.5" fill="var(--cur)" rx="1.5"><title>Apr 2026: $128,806</title></rect><text x="166.9" y="222" text-anchor="middle" class="ax">Apr</text><rect x="189.8" y="80.5" width="13.6" height="125.5" fill="var(--prev)" rx="1.5"><title>May 2025: $111,129</title></rect><rect x="203.8" y="75.9" width="13.6" height="130.1" fill="var(--cur)" rx="1.5"><title>May 2026: $115,180</title></rect><text x="203.8" y="222" text-anchor="middle" class="ax">May</text><rect x="226.6" y="66.7" width="13.6" height="139.3" fill="var(--prev)" rx="1.5"><title>Jun 2025: $123,369</title></rect><rect x="240.6" y="44.0" width="13.6" height="162.0" fill="var(--cur)" rx="1.5"><title>Jun 2026: $143,456</title></rect><text x="240.6" y="222" text-anchor="middle" class="ax">Jun</text><rect x="263.4" y="100.5" width="13.6" height="105.5" fill="var(--prev)" rx="1.5"><title>Jul 2025: $93,425</title></rect><rect x="277.4" y="74.1" width="13.6" height="131.9" fill="var(--cur)" rx="1.5"><title>Jul 2026: $116,750</title></rect><text x="277.4" y="222" text-anchor="middle" class="ax">Jul</text><rect x="300.3" y="81.5" width="13.6" height="124.5" fill="var(--prev)" rx="1.5"><title>Aug 2025: $110,241</title></rect><rect x="314.3" y="56.9" width="13.6" height="149.1" fill="var(--cur)" rx="1.5"><title>Aug 2026: $132,047</title></rect><text x="314.3" y="222" text-anchor="middle" class="ax">Aug</text><rect x="337.1" y="65.8" width="13.6" height="140.2" fill="var(--prev)" rx="1.5"><title>Sep 2025: $124,108</title></rect><rect x="351.1" y="48.5" width="13.6" height="157.5" fill="var(--cur)" rx="1.5"><title>Sep 2026: $139,423</title></rect><text x="351.1" y="222" text-anchor="middle" class="ax">Sep</text><rect x="373.9" y="62.5" width="13.6" height="143.5" fill="var(--prev)" rx="1.5"><title>Oct 2025: $127,036</title></rect><rect x="387.9" y="55.1" width="13.6" height="150.9" fill="var(--cur)" rx="1.5"><title>Oct 2026: $133,569</title></rect><text x="387.9" y="222" text-anchor="middle" class="ax">Oct</text><rect x="410.8" y="57.1" width="13.6" height="148.9" fill="var(--prev)" rx="1.5"><title>Nov 2025: $131,846</title></rect><rect x="424.8" y="28.1" width="13.6" height="177.9" fill="var(--cur)" rx="1.5"><title>Nov 2026: $157,532</title></rect><text x="424.8" y="222" text-anchor="middle" class="ax">Nov</text><rect x="447.6" y="111.5" width="13.6" height="94.5" fill="var(--prev)" rx="1.5"><title>Dec 2025: $83,678</title></rect><rect x="461.6" y="84.5" width="13.6" height="121.5" fill="var(--cur)" rx="1.5"><title>Dec 2026: $107,567</title></rect><text x="461.6" y="222" text-anchor="middle" class="ax">Dec*</text></svg>
+<p class="callout">2026 beat 2025 in every month. *December is 1–20 only, in both years ($108k vs $84k). Concentration: Globex is 18% of revenue ($202k → $271k), about 3× the next customer.</p></div>
+</div>
+
+<h2>Where the problems are right now</h2>
+<p class="lead">Late = delivered after the promised date, or still undelivered past it. Orders placed since 26 Oct.</p>
+<div class="grid two">
+<div class="card alert"><h3>Late-order rate by carrier, last 8 weeks <span style="font-weight:400;color:var(--mute)">(| = Jan–Oct average)</span></h3><div class="rb"><div class="rn">SwiftHaul</div><div class="rt"><div class="rbar neg" style="width:90.3%"></div><div class="mark" style="left:12.7%" title="Jan–Oct avg"></div></div>
+<div class="rv negt">54%</div><div class="rs">13 of 24 orders late · Jan–Oct avg 8%</div></div><div class="rb"><div class="rn">BlueLine</div><div class="rt"><div class="rbar mute" style="width:30.1%"></div><div class="mark" style="left:8.8%" title="Jan–Oct avg"></div></div>
+<div class="rv ">18%</div><div class="rs">17 of 94 orders late · Jan–Oct avg 5%</div></div><div class="rb"><div class="rn">Pacific Express</div><div class="rt"><div class="rbar mute" style="width:26.5%"></div><div class="mark" style="left:7.4%" title="Jan–Oct avg"></div></div>
+<div class="rv ">16%</div><div class="rs">10 of 63 orders late · Jan–Oct avg 4%</div></div><div class="rb"><div class="rn">FastFreight</div><div class="rt"><div class="rbar mute" style="width:25.2%"></div><div class="mark" style="left:8.6%" title="Jan–Oct avg"></div></div>
+<div class="rv ">15%</div><div class="rs">8 of 53 orders late · Jan–Oct avg 5%</div></div><div class="rb"><div class="rn">Nordic Cargo</div><div class="rt"><div class="rbar mute" style="width:17.2%"></div><div class="mark" style="left:10.1%" title="Jan–Oct avg"></div></div>
+<div class="rv ">10%</div><div class="rs">6 of 58 orders late · Jan–Oct avg 6%</div></div>
+<p class="callout">SwiftHaul carries only Europe, so this is a Europe problem. Other carriers are also later than usual: all carriers combined are 18% late in this window vs 6% in Jan–Oct. Watch it through peak season.</p></div>
+<div class="card"><h3>Overdue open orders — 17 orders, $14k</h3><div class="tw"><table><thead><tr><th>Order</th><th>Customer</th><th>Region</th><th>Carrier</th><th>Status</th><th class="num">Overdue</th><th class="num">Value</th></tr></thead><tbody><tr><td>NW-102955</td><td>Acme Corp</td><td>North America</td><td>Nordic Cargo</td><td>Processing</td><td class="num">8d</td><td class="num">$1,723</td></tr><tr><td>NW-102959</td><td>Wonka Sweets</td><td>Asia Pacific</td><td>BlueLine</td><td>Processing</td><td class="num">8d</td><td class="num">$766</td></tr><tr><td>NW-102963</td><td>Oscorp</td><td>North America</td><td>FastFreight</td><td>Processing</td><td class="num">7d</td><td class="num">$833</td></tr><tr><td>NW-102967</td><td>Massive Dynamic</td><td>Europe</td><td>BlueLine</td><td>Processing</td><td class="num">7d</td><td class="num">$368</td></tr><tr><td>NW-102970</td><td>Hooli</td><td>Asia Pacific</td><td>Pacific Express</td><td>Processing</td><td class="num">7d</td><td class="num">$1,725</td></tr><tr><td>NW-102958</td><td>Wayne Foods</td><td>North America</td><td>Nordic Cargo</td><td>Processing</td><td class="num">6d</td><td class="num">$683</td></tr><tr><td>NW-102986</td><td>Vandelay Imports</td><td>Asia Pacific</td><td>BlueLine</td><td>Processing</td><td class="num">5d</td><td class="num">$384</td></tr><tr><td>NW-102984</td><td>Initech</td><td>Latin America</td><td>Pacific Express</td><td>Processing</td><td class="num">5d</td><td class="num">$517</td></tr><tr><td>NW-102978</td><td>Dunder Mifflin</td><td>North America</td><td>BlueLine</td><td>Processing</td><td class="num">5d</td><td class="num">$878</td></tr><tr><td>NW-102972</td><td>Massive Dynamic</td><td>Asia Pacific</td><td>BlueLine</td><td>Processing</td><td class="num">5d</td><td class="num">$1,069</td></tr><tr><td>NW-102980</td><td>Globex</td><td>North America</td><td>BlueLine</td><td>In transit</td><td class="num">4d</td><td class="num">$936</td></tr><tr><td>NW-102988</td><td>Wayne Foods</td><td>Asia Pacific</td><td>BlueLine</td><td>Processing</td><td class="num">4d</td><td class="num">$560</td></tr><tr><td>NW-102973</td><td>Globex</td><td>North America</td><td>FastFreight</td><td>In transit</td><td class="num">3d</td><td class="num">$588</td></tr><tr><td>NW-102990</td><td>Cyberdyne</td><td>Latin America</td><td>FastFreight</td><td>Processing</td><td class="num">3d</td><td class="num">$980</td></tr><tr><td>NW-102994</td><td>Hooli</td><td>Asia Pacific</td><td>BlueLine</td><td>Processing</td><td class="num">2d</td><td class="num">$383</td></tr><tr><td>NW-102998</td><td>Hooli</td><td>North America</td><td>BlueLine</td><td>In transit</td><td class="num">1d</td><td class="num">$644</td></tr><tr><td>NW-103000</td><td>Duff Beverages</td><td>Europe</td><td>SwiftHaul</td><td>In transit</td><td class="num">1d</td><td class="num">$620</td></tr></tbody></table></div></div>
+</div>
+
+<p class="note"><b>Definitions.</b> Revenue = order value of all non-cancelled orders, by order date, including open ones. YTD compares 1 Jan–20 Dec in both years. 32 orders ($26k) were cancelled in 2026 (1.8% of orders, similar to 2025) — not a concern. Late-rate samples are small per carrier (see counts). Why Europe is shrinking is not in the data; the link to SwiftHaul is a hypothesis.</p>
+</main></body></html>

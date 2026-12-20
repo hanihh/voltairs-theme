@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Logistics · Operations, week of 21 December 2026</title>
+<style>
+  :root {
+    --ink: #1c232c;
+    --muted: #4f5a66;
+    --paper: #fbfaf7;
+    --rule: #dcd9d1;
+    --accent: #1d5c86;
+    --bad: #a3271b;
+    --line25: #8b939c;
+    --grid: #e6e3dc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 56px; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 4px; font-weight: 650; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); margin: 0 0 24px; font-size: 0.92rem; }
+  h2 { font-size: 1.15rem; margin: 36px 0 10px; font-weight: 650; }
+  p { margin: 0 0 12px; max-width: 70ch; }
+  .answers { display: grid; gap: 14px; margin-top: 8px; }
+  .answer { border-top: 1px solid var(--rule); padding-top: 12px; }
+  .answer h3 { font-size: 0.98rem; margin: 0 0 6px; font-weight: 650; color: var(--muted); }
+  .answer p { margin: 0; font-size: 1.03rem; }
+  ol.actions { margin: 0; padding-left: 1.25em; }
+  ol.actions li { margin: 0 0 12px; max-width: 70ch; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.data th, table.data td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  table.data th:first-child, table.data td:first-child { text-align: left; }
+  table.data thead th { font-weight: 600; color: var(--muted); font-size: 0.86rem; }
+  table.data tbody th { font-weight: 500; }
+  .bad { color: var(--bad); font-weight: 650; }
+  .overflow { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart .grid { stroke: var(--grid); stroke-width: 1; }
+  .chart .tick { fill: var(--muted); font-size: 12px; }
+  .chart .line25 { fill: none; stroke: var(--line25); stroke-width: 2; }
+  .chart .line26 { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .chart .dot25 { fill: var(--line25); }
+  .chart .dot26 { fill: var(--accent); }
+  .chart .label26 { fill: var(--bad); font-size: 13px; font-weight: 650; }
+  .legend { display: flex; gap: 16px; font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; background: var(--line25); }
+  .legend .l26::before { background: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  .notes { color: var(--muted); font-size: 0.9rem; }
+  .notes p { margin-bottom: 8px; }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.35rem; }
+    table.data th, table.data td { padding: 7px 6px; font-size: 0.92rem; }
+    .hide-s { display: none; }
+    .chart .tick { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Operations, week of 21 December</h1>
+  <p class="meta">Northwind Logistics · orders from 1 Jan 2025 to 20 Dec 2026</p>
+
+  <section aria-labelledby="answers-h">
+    <h2 id="answers-h">The short version</h2>
+    <div class="answers">
+      <div class="answer">
+        <h3>Better or worse than last year?</h3>
+        <p>Better on volume, worse on value and delivery. Orders are up 42% and revenue up 24%. Value per order fell 13% because orders under $300 more than doubled. Late deliveries were flat for the year, but in the last 90 days they rose to <span class="bad">11.4%</span> from 7.3% a year earlier.</p>
+      </div>
+      <div class="answer">
+        <h3>Where are the problems, and how big?</h3>
+        <p>Most of the rise is <strong>SwiftHaul on Europe lanes</strong>: 15 of 45 deliveries late in the last 90 days (33%, up from 8%). Elsewhere the rise is smaller. 45 orders are open worth $42,179, and <strong>15 of them ($12,393) are already past their promised date</strong>, 8 of those with BlueLine.</p>
+      </div>
+      <div class="answer">
+        <h3>What should the team act on this week?</h3>
+        <ol class="actions">
+          <li><strong>Take SwiftHaul's Europe performance to a recovery call this week.</strong> Ask for the cause of the 15 late deliveries and a plan with a weekly target. Their Europe late rate in 2026 is 13%, against 5% for BlueLine and 6% for Nordic Cargo on the same lanes.</li>
+          <li><strong>Clear the 15 overdue open orders, oldest first</strong> (list below). 8 sit with BlueLine, so start there.</li>
+          <li><strong>Test moving part of Europe volume from SwiftHaul to Nordic Cargo or BlueLine</strong> while SwiftHaul's rate stays this high. Start small and measure the late rate weekly; capacity is not in this data.</li>
+          <li><strong>Decide with Sales what to do about small orders.</strong> Orders under $300 rose from 50 to 121. Consider a minimum order or consolidation. Cost-to-serve is not in this data, so this is a judgment call.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ytd-h">
+    <h2 id="ytd-h">Year to date against last year</h2>
+    <div class="overflow"><table class="data"><thead><tr><th></th><th>2025, to 20 Dec</th><th>2026, to 20 Dec</th><th>Change</th></tr></thead><tbody><tr><td><th scope="row">Orders</th></td><td>1,233</td><td>1,757</td><td><span class="">+42%</span></td></tr><tr><td><th scope="row">Revenue</th></td><td>$1,264,150</td><td>$1,561,817</td><td><span class="">+24%</span></td></tr><tr><td><th scope="row">Value per order</th></td><td>$1,025</td><td>$889</td><td><span class="bad">−13%</span></td></tr><tr><td><th scope="row">Orders under $300</th></td><td>50</td><td>121</td><td><span class="bad">+142%</span></td></tr><tr><td><th scope="row">Late, year to date</th></td><td>7.1%</td><td>6.8%</td><td><span class="">−0.3 pts</span></td></tr><tr><td><th scope="row">Cancelled</th></td><td>1.9%</td><td>1.8%</td><td><span class="">−0.1 pts</span></td></tr></tbody></table></div>
+    <p class="notes" style="margin-top:8px">Same calendar window each year, 1 Jan to 20 Dec. Late means delivered after the promised date. Red marks a change that is worse for the business.</p>
+  </section>
+
+  <section aria-labelledby="trend-h">
+    <h2 id="trend-h">Late deliveries by month</h2>
+    <div class="legend"><span>2025</span><span class="l26">2026</span></div>
+    <figure>
+      <svg viewBox="0 0 720 300" role="img" aria-labelledby="chart-t chart-d" class="chart">
+<title id="chart-t">Late deliveries by month, 2025 and 2026</title>
+<desc id="chart-d">Share of delivered orders that arrived after the promised date, by delivery month. 2026 runs at 2 to 8 percent until October, then rises to 12 percent in November and 18 percent in December to date.</desc>
+<line x1="44" x2="708" y1="270.0" y2="270.0" class="grid"/>
+<text x="36" y="274.0" class="tick" text-anchor="end">0%</text>
+<line x1="44" x2="708" y1="206.0" y2="206.0" class="grid"/>
+<text x="36" y="210.0" class="tick" text-anchor="end">5%</text>
+<line x1="44" x2="708" y1="142.0" y2="142.0" class="grid"/>
+<text x="36" y="146.0" class="tick" text-anchor="end">10%</text>
+<line x1="44" x2="708" y1="78.0" y2="78.0" class="grid"/>
+<text x="36" y="82.0" class="tick" text-anchor="end">15%</text>
+<line x1="44" x2="708" y1="14.0" y2="14.0" class="grid"/>
+<text x="36" y="18.0" class="tick" text-anchor="end">20%</text>
+<text x="44.0" y="292" class="tick" text-anchor="middle">Jan</text>
+<text x="104.4" y="292" class="tick" text-anchor="middle">Feb</text>
+<text x="164.7" y="292" class="tick" text-anchor="middle">Mar</text>
+<text x="225.1" y="292" class="tick" text-anchor="middle">Apr</text>
+<text x="285.5" y="292" class="tick" text-anchor="middle">May</text>
+<text x="345.8" y="292" class="tick" text-anchor="middle">Jun</text>
+<text x="406.2" y="292" class="tick" text-anchor="middle">Jul</text>
+<text x="466.5" y="292" class="tick" text-anchor="middle">Aug</text>
+<text x="526.9" y="292" class="tick" text-anchor="middle">Sep</text>
+<text x="587.3" y="292" class="tick" text-anchor="middle">Oct</text>
+<text x="647.6" y="292" class="tick" text-anchor="middle">Nov</text>
+<text x="708.0" y="292" class="tick" text-anchor="middle">Dec</text>
+<polyline points="44.0,189.0 104.4,191.2 164.7,138.0 225.1,132.9 285.5,190.0 345.8,209.6 406.2,228.7 466.5,193.2 526.9,117.3 587.3,174.0 647.6,193.0 708.0,197.9" class="line25"/>
+<polyline points="44.0,199.9 104.4,210.2 164.7,244.6 225.1,170.0 285.5,188.3 345.8,191.6 406.2,197.9 466.5,211.8 526.9,183.1 587.3,182.0 647.6,113.9 708.0,34.9" class="line26"/>
+<circle cx="44.0" cy="189.0" r="3" class="dot25"/>
+<circle cx="104.4" cy="191.2" r="3" class="dot25"/>
+<circle cx="164.7" cy="138.0" r="3" class="dot25"/>
+<circle cx="225.1" cy="132.9" r="3" class="dot25"/>
+<circle cx="285.5" cy="190.0" r="3" class="dot25"/>
+<circle cx="345.8" cy="209.6" r="3" class="dot25"/>
+<circle cx="406.2" cy="228.7" r="3" class="dot25"/>
+<circle cx="466.5" cy="193.2" r="3" class="dot25"/>
+<circle cx="526.9" cy="117.3" r="3" class="dot25"/>
+<circle cx="587.3" cy="174.0" r="3" class="dot25"/>
+<circle cx="647.6" cy="193.0" r="3" class="dot25"/>
+<circle cx="708.0" cy="197.9" r="3" class="dot25"/>
+<circle cx="44.0" cy="199.9" r="3.5" class="dot26"/>
+<circle cx="104.4" cy="210.2" r="3.5" class="dot26"/>
+<circle cx="164.7" cy="244.6" r="3.5" class="dot26"/>
+<circle cx="225.1" cy="170.0" r="3.5" class="dot26"/>
+<circle cx="285.5" cy="188.3" r="3.5" class="dot26"/>
+<circle cx="345.8" cy="191.6" r="3.5" class="dot26"/>
+<circle cx="406.2" cy="197.9" r="3.5" class="dot26"/>
+<circle cx="466.5" cy="211.8" r="3.5" class="dot26"/>
+<circle cx="526.9" cy="183.1" r="3.5" class="dot26"/>
+<circle cx="587.3" cy="182.0" r="3.5" class="dot26"/>
+<circle cx="647.6" cy="113.9" r="3.5" class="dot26"/>
+<circle cx="708.0" cy="34.9" r="3.5" class="dot26"/>
+<text x="641.6" y="104.9" class="label26" text-anchor="end">12.2%</text>
+<text x="702.0" y="25.9" class="label26" text-anchor="end">18.4%</text>
+</svg>
+      <figcaption>Share of deliveries that arrived after the promised date, by delivery month. December 2026 covers 1 to 20 December only.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="where-h">
+    <h2 id="where-h">Where the lateness is, last 90 days</h2>
+    <p class="notes">Deliveries from 21 September to 20 December, compared with the same window in 2025.</p>
+    <h3 style="font-size:1rem;margin:14px 0 6px">By carrier</h3>
+    <div class="overflow"><table class="data"><thead><tr><th>Carrier</th><th>Deliveries</th><th>2025 late</th><th>2026 late</th><th>Late deliveries</th></tr></thead><tbody><tr><td>SwiftHaul</td><td>45</td><td>8%</td><td><span class="bad">33%</span></td><td>15</td></tr><tr><td>Nordic Cargo</td><td>95</td><td>9%</td><td><span class="">11%</span></td><td>10</td></tr><tr><td>Pacific Express</td><td>89</td><td>6%</td><td><span class="">10%</span></td><td>9</td></tr><tr><td>BlueLine</td><td>147</td><td>7%</td><td><span class="">10%</span></td><td>14</td></tr><tr><td>FastFreight</td><td>99</td><td>5%</td><td><span class="">6%</span></td><td>6</td></tr></tbody></table></div>
+    <h3 style="font-size:1rem;margin:20px 0 6px">By region</h3>
+    <div class="overflow"><table class="data"><thead><tr><th>Region</th><th>Deliveries</th><th>2025 late</th><th>2026 late</th><th>Late deliveries</th></tr></thead><tbody><tr><td>Europe</td><td>105</td><td>8%</td><td><span class="bad">19%</span></td><td>20</td></tr><tr><td>North America</td><td>186</td><td>6%</td><td><span class="">10%</span></td><td>18</td></tr><tr><td>Asia Pacific</td><td>123</td><td>11%</td><td><span class="">9%</span></td><td>11</td></tr><tr><td>Latin America</td><td>61</td><td>4%</td><td><span class="">8%</span></td><td>5</td></tr></tbody></table></div>
+    <p class="notes" style="margin-top:10px">SwiftHaul Europe alone: 15 of 45 late in 2026 window, against 6 of 73 last year. Excluding SwiftHaul, Europe is at 8%, close to last year's 8%.</p>
+  </section>
+
+  <section aria-labelledby="open-h">
+    <h2 id="open-h">Open orders past their promised date</h2>
+    <p class="notes">15 orders, $12,393. The full open backlog is 45 orders, $42,179. Oldest promise date first.</p>
+    <div class="overflow"><table class="data">
+      <thead><tr><th>Order</th><th>Customer</th><th>Carrier</th><th>Region</th><th>Status</th><th>Promised</th><th>Days late</th><th>Amount</th></tr></thead>
+      <tbody><tr><td><code>NW-102955</code></td><td>Acme Corp</td><td>Nordic Cargo</td><td>North America</td><td>Processing</td><td>12 13</td><td>7</td><td>$1,723</td></tr><tr><td><code>NW-102959</code></td><td>Wonka Sweets</td><td>BlueLine</td><td>Asia Pacific</td><td>Processing</td><td>12 13</td><td>7</td><td>$766</td></tr><tr><td><code>NW-102963</code></td><td>Oscorp</td><td>FastFreight</td><td>North America</td><td>Processing</td><td>12 14</td><td>6</td><td>$833</td></tr><tr><td><code>NW-102967</code></td><td>Massive Dynamic</td><td>BlueLine</td><td>Europe</td><td>Processing</td><td>12 14</td><td>6</td><td>$368</td></tr><tr><td><code>NW-102970</code></td><td>Hooli</td><td>Pacific Express</td><td>Asia Pacific</td><td>Processing</td><td>12 14</td><td>6</td><td>$1,725</td></tr><tr><td><code>NW-102958</code></td><td>Wayne Foods</td><td>Nordic Cargo</td><td>North America</td><td>Processing</td><td>12 15</td><td>5</td><td>$683</td></tr><tr><td><code>NW-102972</code></td><td>Massive Dynamic</td><td>BlueLine</td><td>Asia Pacific</td><td>Processing</td><td>12 16</td><td>4</td><td>$1,069</td></tr><tr><td><code>NW-102978</code></td><td>Dunder Mifflin</td><td>BlueLine</td><td>North America</td><td>Processing</td><td>12 16</td><td>4</td><td>$878</td></tr><tr><td><code>NW-102984</code></td><td>Initech</td><td>Pacific Express</td><td>Latin America</td><td>Processing</td><td>12 16</td><td>4</td><td>$517</td></tr><tr><td><code>NW-102986</code></td><td>Vandelay Imports</td><td>BlueLine</td><td>Asia Pacific</td><td>Processing</td><td>12 16</td><td>4</td><td>$384</td></tr><tr><td><code>NW-102980</code></td><td>Globex</td><td>BlueLine</td><td>North America</td><td>In transit</td><td>12 17</td><td>3</td><td>$936</td></tr><tr><td><code>NW-102988</code></td><td>Wayne Foods</td><td>BlueLine</td><td>Asia Pacific</td><td>Processing</td><td>12 17</td><td>3</td><td>$560</td></tr><tr><td><code>NW-102973</code></td><td>Globex</td><td>FastFreight</td><td>North America</td><td>In transit</td><td>12 18</td><td>2</td><td>$588</td></tr><tr><td><code>NW-102990</code></td><td>Cyberdyne</td><td>FastFreight</td><td>Latin America</td><td>Processing</td><td>12 18</td><td>2</td><td>$980</td></tr><tr><td><code>NW-102994</code></td><td>Hooli</td><td>BlueLine</td><td>Asia Pacific</td><td>Processing</td><td>12 19</td><td>1</td><td>$383</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="notes-h">
+    <h2 id="notes-h">Notes on the data</h2>
+    <div class="notes">
+      <p>Source: orders.csv, 3,041 orders. Cancelled orders are counted in orders and revenue but not in lateness. Open means Processing or In transit with no delivery date.</p>
+      <p>There is no cost or margin data, so this page cannot show profit. It cannot show why SwiftHaul is late either, only where and when.</p>
+      <p>Concentration: Globex accounts for 17% of all order value since January 2025. A problem on their lanes moves the whole picture.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

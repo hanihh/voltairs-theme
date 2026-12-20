@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "uiux",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__haiku__uiux__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 149.1,
+  "cost_usd": 0.04343145000000001,
+  "num_turns": 24,
+  "duration_ms": 148260,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 42,
+   "cache_creation_input_tokens": 70182,
+   "cache_read_input_tokens": 1256985,
+   "output_tokens": 33642,
+   "output_tokens_details": {
+    "thinking_tokens": 10770
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 70182,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 367,
+     "cache_read_input_tokens": 83849,
+     "cache_creation_input_tokens": 622,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 622
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 42,
+    "outputTokens": 33642,
+    "cacheReadInputTokens": 1256985,
+    "cacheCreationInputTokens": 70182,
+    "webSearchRequests": 0,
+    "costUSD": 0.04343145000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 10770,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 70182,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `index.html` in the work folder: revenue is up 23% on 2025, but on-time delivery has fallen to 88% since October, led by SwiftHaul in Europe. I could not check the layout visually because headless Chrome aborts in this sandbox, so I verified the rendering logic only.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 16,
+   "Write": 1,
+   "Edit": 4
+  },
+  "skills_invoked": [
+   "ui-ux-pro-max"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 25731,
+  "page_height": 2529,
+  "text_chars": 3670,
+  "svg_shapes": 31,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 462,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.958,
+  "wrong_numbers": [],
+  "score": 0.958,
+  "success": false
+ }
+}

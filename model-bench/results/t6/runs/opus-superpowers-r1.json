@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "opus",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__opus__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 185.1,
+  "cost_usd": 1.0430386,
+  "num_turns": 18,
+  "duration_ms": 184292,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 32,
+   "cache_creation_input_tokens": 56139,
+   "cache_read_input_tokens": 768693,
+   "output_tokens": 22003,
+   "output_tokens_details": {
+    "thinking_tokens": 3264
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 56139,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 204,
+     "cache_read_input_tokens": 68970,
+     "cache_creation_input_tokens": 1333,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1333
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 32,
+    "outputTokens": 22003,
+    "cacheReadInputTokens": 768693,
+    "cacheCreationInputTokens": 56139,
+    "webSearchRequests": 0,
+    "costUSD": 1.0430386,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3264,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 56139,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I've built `index.html`, a single self-contained page that leads with the answer (revenue up 23% year to date, late deliveries doubled since 1 Nov, SwiftHaul late on 11 of 21 Europe orders, 17 orders past due) and four actions for this week; the numbers and HTML are checked, but I couldn't see it rendered because the sandbox blocked the browser.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 2,
+   "Bash": 13
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "brainstorming"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 30815,
+  "page_height": 3661,
+  "text_chars": 6179,
+  "svg_shapes": 76,
+  "canvases": 0,
+  "axe_serious": 72,
+  "axe_rules": [
+   "color-contrast",
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 1.0,
+  "wrong_numbers": [],
+  "score": 1.0,
+  "success": true
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 2.0,
+   "F4": 2.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 1.0,
+  "findings_clear": 6,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 2,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "All six findings are stated clearly with numbers that match the key under accepted definitions. Actions are specific, with owners. I found no wrong numbers.",
+    "cost_usd": 0.0542663
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 2,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "All six findings stated in the headline and action cards. Region growth uses same-period 2025, which explains the gap to the key. Four specific, owned actions.",
+    "cost_usd": 0.11472940000000001
+   }
+  },
+  "cost_usd": 0.16899570000000003
+ }
+}

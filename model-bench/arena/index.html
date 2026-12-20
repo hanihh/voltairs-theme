@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model arena</title>
-<meta name="claude:search" content="A blind voting arena that shows two AI-built operations dashboards side by side and asks which one is better. Voters pick A, B, tie or both bad; a results tab ranks each model and skill setup with an Elo-style score next to its cost per run. Similar to a chatbot arena or an A/B preference test.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A blind voting arena that shows two AI-built operations dashboards side by side and asks which one helps the Head of Operations more. Voters pick A, B, tie or both bad; a results tab ranks each model and skill setup with an Elo-style score next to its cost per run. Similar to a chatbot arena or an A/B preference test.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#271d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5c4f4a,#bba9a1);--teal:light-dark(#0d7680,#35b3bd);--claret:light-dark(#990f3d,#e0567f);--line:light-dark(#e9c3b8,#3d2e28)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 header,main{max-width:1400px;margin:0 auto;padding:0 16px}
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-top:20px}
 h1{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0}
@@ -47,6 +45,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .full{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}
 .full .frame{height:auto;flex:1}
 .hide{display:none}
+.brief{margin-top:8px;max-width:80ch}.brief summary{cursor:pointer;font-weight:600;min-height:32px}
+.brief pre{white-space:pre-wrap;font:14px/1.5 inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:6px 0}
 @media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}.frame{height:60vh}.barrow{grid-template-columns:8em minmax(0,1fr) 4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -54,8 +54,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <header>
   <div>
-    <h1>Which dashboard is better?</h1>
-    <p class="sub">Same brief, built by different AI model and skill setups. Labels are hidden and sides are random.</p>
+    <h1>Which page helps Maria more?</h1>
+    <p class="sub">Same brief, built by different AI model and skill setups. The brief names no charts or widgets: each model decided what to show. Labels are hidden and sides are random.</p>
+    <details class="brief"><summary>Read the brief the models got</summary><pre id="brief"></pre></details>
   </div>
   <nav aria-label="Views">
     <button id="tabVote" class="on">Vote</button>
@@ -187,7 +188,7 @@ function bradleyTerry(items, comps, iters = 200) {
   }
   return Object.fromEntries(items.map(i => [i, 1500 + 400 / Math.LN10 * Math.log(p[i])]));
 }
-function cellCost(cell) { const c = DATA.summary.cells.find(c => c.task === 't1-dashboard' && c.effort === 'medium' && `${c.model}+${c.skill}` === cell); return c?.mean_cost; }
+function cellCost(cell) { return DATA.summary.c.cells.find(c => c.setup === cell)?.mean_cost; }
 function bars(el, rows) {
   const lo = Math.min(...rows.map(r => r.lo ?? r.v)) - 20, hi = Math.max(...rows.map(r => r.hi ?? r.v)) + 20;
   const pct = x => ((x - lo) / (hi - lo) * 100).toFixed(1) + '%';
@@ -205,32 +206,30 @@ function renderResults() {
     $('humanNote').textContent = `${n} votes from ${voters} people. ${bad} pairs marked "both bad". Score is Elo-style (1500 = average); cost is the mean agent cost to build one dashboard.`;
     bars($('humanBars'), Object.entries(elo).sort((x, y) => y[1] - x[1]).map(([c, v]) => ({ label: `${c} (${money(cellCost(c))})`, v })));
   } else { $('humanNote').textContent = 'No votes yet. Use the Vote tab: about 10 votes per person already helps.'; $('humanBars').innerHTML = ''; }
-  const S = DATA.summary;
-  $('benchNote').textContent = S.note;
-  $('rec').innerHTML = `<div class="scroll"><table><thead><tr><th>Task type</th><th>Cheapest setup that meets the bar</th><th>Cost per success</th><th>Success</th></tr></thead><tbody>` +
-    Object.entries(S.recommendation).map(([t, r]) => `<tr><td>${esc(S.task_names[t])}</td><td class="pick">${r.pick ? esc(r.pick.model + ' + ' + r.pick.skill) : 'none met the bar'}</td><td class="n">${r.pick ? money(r.pick.cost_per_success) : ''}</td><td class="n">${r.pick ? Math.round(r.pick.success_rate * 100) + '%' : ''}</td></tr>`).join('') + '</tbody></table></div>';
-  let html = '';
-  if (S.judge) {
-    html += `<h2>Dashboard quality, blind LLM judges</h2><p class="sub">${S.judge.n_verdicts} pairwise verdicts by a Sonnet and an Opus judge (opposite order). Bar = Elo-style score, line = 95% bootstrap interval.</p><div id="judgeBars"></div>`;
-  }
-  for (const t of Object.keys(S.task_names)) {
-    const cs = S.cells.filter(c => c.task === t); if (!cs.length) continue;
-    html += `<h2>${esc(S.task_names[t])}</h2><div class="scroll"><table><thead><tr><th>Model</th><th>Skill</th><th>Effort</th><th>Runs</th><th>Success</th><th>Score</th><th>Cost/run</th><th>Cost/success</th><th>Time</th></tr></thead><tbody>` +
-      cs.map(c => `<tr><td>${esc(c.model)}</td><td>${esc(c.skill)}</td><td>${esc(c.effort)}</td><td class="n">${c.n}</td><td class="n">${Math.round(c.success_rate * 100)}%</td><td class="n">${c.mean_score.toFixed(2)}</td><td class="n">${money(c.mean_cost)}</td><td class="n">${money(c.cost_per_success)}</td><td class="n">${Math.round(c.mean_wall_s)}s</td></tr>`).join('') + '</tbody></table></div>';
-  }
+  const C = DATA.summary.c, K = DATA.summary.code;
+  $('benchNote').textContent = C.note;
+  const pc = x => x == null ? '' : Math.round(x * 100) + '%';
+  const fnames = { F1: 'Revenue up, but order value down', F2: 'On-time delivery dropped in Nov-Dec', F3: 'Cause: one carrier (SwiftHaul) in Europe', F4: 'Biggest customer (Globex) has many late orders', F5: 'Asia Pacific grows fastest', F6: 'Overdue open orders to clear this week' };
+  let html = `<h2>Outcome dashboard (round C)</h2><p class="sub">Judge score: ${esc(C.judge_verdicts)} blind A/B verdicts by a Sonnet and an Opus judge, question "which page helps Maria more?". Bar = Elo-style score, line = 95% interval.</p><div id="judgeBars"></div>
+  <div class="scroll"><table><thead><tr><th>Setup</th><th>Judge score</th><th>Facts clear (of 6)</th><th>Works on phone</th><th>Success</th><th>Cost/page</th><th>Cost/success</th></tr></thead><tbody>` +
+    C.cells.map(c => `<tr><td>${esc(c.setup)}</td><td class="n">${c.elo ?? ''}</td><td class="n">${c.clear}</td><td class="n">${pc(c.functional)}</td><td class="n">${pc(c.success_rate)}</td><td class="n">${money(c.mean_cost)}</td><td class="n">${c.cost_per_success ? money(c.cost_per_success) : 'never'}</td></tr>`).join('') + '</tbody></table></div>' +
+    `<h2>Which hidden facts did the pages show?</h2><p class="sub">Share of all ${DATA.dashboards.length} pages that showed each planted fact clearly.</p><div class="scroll"><table><tbody>` +
+    Object.entries(C.finding_rate).map(([f, r]) => `<tr><td>${esc(fnames[f] || f)}</td><td class="n">${pc(r)}</td></tr>`).join('') + '</tbody></table></div>' +
+    `<h2>Code tasks (round 1)</h2><p class="sub">Hidden tests or answer keys. Cheapest setup that passes in at least 2 of 3 runs.</p><div class="scroll"><table><thead><tr><th>Task type</th><th>Cheapest setup that meets the bar</th><th>Cost per success</th><th>Success</th></tr></thead><tbody>` +
+    Object.entries(K.rec).map(([t, r]) => `<tr><td>${esc(K.task_names[t])}</td><td class="pick">${r.pick ? esc(r.pick.model + ' + ' + r.pick.skill) : 'none met the bar'}</td><td class="n">${r.pick ? money(r.pick.cost_per_success) : ''}</td><td class="n">${r.pick ? pc(r.pick.success_rate) : ''}</td></tr>`).join('') + '</tbody></table></div>';
+  $('rec').innerHTML = '';
   $('tables').innerHTML = html;
-  if (S.judge) {
-    const elo = b => 1500 + 400 / Math.LN10 * b;
-    bars($('judgeBars'), Object.entries(S.judge.cells).sort((x, y) => y[1].bt - x[1].bt).map(([c, j]) => ({ label: `${c} (${money(cellCost(c))})`, v: elo(j.bt), lo: elo(j.ci_low), hi: elo(j.ci_high) })));
-  }
+  const k = 400 / Math.LN10;
+  bars($('judgeBars'), C.cells.filter(c => c.elo != null).sort((x, y) => y.elo - x.elo).map(c => ({ label: `${c.setup} (${money(c.mean_cost)})`, v: c.elo, lo: 1500 + k * c.ci[0], hi: 1500 + k * c.ci[1] })));
 }
 
 async function start(saved) {
   const res = await fetch('data.json'); DATA = await res.json();
   DATA.dash = Object.fromEntries(DATA.dashboards.map(d => [d.id, d]));
   DATA.byCell = {}; for (const d of DATA.dashboards) (DATA.byCell[d.cell] ||= []).push(d.id);
+  $('brief').textContent = DATA.brief;
   if (saved?.pair && DATA.dash[saved.pair.a] && DATA.dash[saved.pair.b]) { pair = saved.pair; view = saved.view || 'desktop'; show(); } else nextPair();
-  $('status').textContent = 'Pick the better dashboard. Scroll inside each frame to see all of it.';
+  $('status').textContent = 'Pick the page that helps Maria more. Scroll inside each frame to see all of it.';
   if (location.hash === '#results') tab('results');
   const timer = setTimeout(() => { if (!db) $('status').textContent = 'Voting storage is not available in this view. You can still look; votes will not be saved.'; }, 10000);
   try {

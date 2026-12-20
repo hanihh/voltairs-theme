@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t6-dashboard-outcome__sonnet__none__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 143.6,
+  "cost_usd": 0.4108571,
+  "num_turns": 13,
+  "duration_ms": 142810,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 26,
+   "cache_creation_input_tokens": 41375,
+   "cache_read_input_tokens": 536851,
+   "output_tokens": 19162,
+   "output_tokens_details": {
+    "thinking_tokens": 4107
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 41375,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 215,
+     "cache_read_input_tokens": 57110,
+     "cache_creation_input_tokens": 611,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 611
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 19162,
+    "cacheReadInputTokens": 536851,
+    "cacheCreationInputTokens": 41375,
+    "webSearchRequests": 0,
+    "costUSD": 0.4108571,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4107,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 41375,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`: revenue is up 23% year to date on 43% more orders, but average order value is down 13% and on-time delivery fell from 95% to 85% since October. I couldn't open it in a browser here, so I only ran its script in node and the layout, charts and phone view are unchecked.\n\nThe page opens with that verdict and four headline numbers. Below that, one section per question: the growth drivers by region, the problem areas, and five actions for this week. The biggest problems are Swift",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 12
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 17902,
+  "page_height": 2266,
+  "text_chars": 4781,
+  "svg_shapes": 17,
+  "canvases": 0,
+  "axe_serious": 1,
+  "axe_rules": [
+   "landmark-one-main",
+   "region",
+   "scrollable-region-focusable"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.75,
+  "wrong_numbers": [],
+  "score": 0.75,
+  "success": true
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 1.0,
+   "F4": 0.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.75,
+  "findings_clear": 4,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 1,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Globex's biggest-customer share and late orders aren't called out; it only appears in the overdue table. The page says every carrier slipped, so Europe on-time is not shown.",
+    "cost_usd": 0.0524263
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 1,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong page. It says every carrier slipped, which goes against the key's point that SwiftHaul alone caused the drop. Globex's account risk is never flagged.",
+    "cost_usd": 0.1401906
+   }
+  },
+  "cost_usd": 0.1926169
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "opus",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t6-dashboard-outcome__opus__superpowers__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 274.1,
+  "cost_usd": 1.429131,
+  "num_turns": 23,
+  "duration_ms": 273271,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 42,
+   "cache_creation_input_tokens": 68498,
+   "cache_read_input_tokens": 1149295,
+   "output_tokens": 32556,
+   "output_tokens_details": {
+    "thinking_tokens": 2737
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 68498,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 233,
+     "cache_read_input_tokens": 81711,
+     "cache_creation_input_tokens": 951,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 951
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 42,
+    "outputTokens": 32556,
+    "cacheReadInputTokens": 1149295,
+    "cacheCreationInputTokens": 68498,
+    "webSearchRequests": 0,
+    "costUSD": 1.429131,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2737,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 68498,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`, a single self-contained page with no network use. It shows revenue up 24% on 42% more orders but 13% smaller orders, late deliveries up from about 5% to 14% (SwiftHaul in Europe is at 50%), 17 overdue orders to clear today, and four ranked actions for the week; I checked the numbers and the page script but couldn't get headless Chrome to run here, so I haven't seen the desktop or phone layout.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 2,
+   "Bash": 15,
+   "Write": 2,
+   "Read": 1
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "brainstorming"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 29926,
+  "page_height": 2977,
+  "text_chars": 6003,
+  "svg_shapes": 91,
+  "canvases": 0,
+  "axe_serious": 10,
+  "axe_rules": [
+   "color-contrast",
+   "empty-table-header"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 5,
+  "checks_total": 5,
+  "functional_ok": true,
+  "insight_score": 0.833,
+  "wrong_numbers": [],
+  "score": 0.833,
+  "success": true
+ }
+}

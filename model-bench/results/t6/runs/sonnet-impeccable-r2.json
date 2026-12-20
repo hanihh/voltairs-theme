@@ -1,0 +1,153 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "sonnet",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t6-dashboard-outcome__sonnet__impeccable__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 101.4,
+  "cost_usd": 0.3485881,
+  "num_turns": 16,
+  "duration_ms": 100683,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 26,
+   "cache_creation_input_tokens": 38543,
+   "cache_read_input_tokens": 527941,
+   "output_tokens": 14157,
+   "output_tokens_details": {
+    "thinking_tokens": 2163
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 38543,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 145,
+     "cache_read_input_tokens": 52515,
+     "cache_creation_input_tokens": 317,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 317
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 14157,
+    "cacheReadInputTokens": 527941,
+    "cacheCreationInputTokens": 38543,
+    "webSearchRequests": 0,
+    "costUSD": 0.3485881,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2163,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 38543,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html`: revenue is up 23.5% year to date but all from order volume, and late deliveries have doubled since October, led by SwiftHaul in Europe. The page also lists four actions for this week. I couldn't render it, because Chrome aborts in this sandbox, so I haven't checked the layout in a browser, including on a phone-width screen. I also couldn't run the impeccable context-loading step, which failed in the sandbox.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 13
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 14605,
+  "page_height": 3521,
+  "text_chars": 3818,
+  "svg_shapes": 13,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [
+   "landmark-one-main",
+   "region"
+  ],
+  "mobile_scroll_width": 477,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.833,
+  "wrong_numbers": [],
+  "score": 0.833,
+  "success": false
+ },
+ "insight": {
+  "per_finding": {
+   "F1": 2.0,
+   "F2": 2.0,
+   "F3": 2.0,
+   "F4": 0.0,
+   "F5": 2.0,
+   "F6": 2.0
+  },
+  "insight_score": 0.833,
+  "findings_clear": 5,
+  "actions": 2.0,
+  "wrong_numbers": [],
+  "grader_agreement": 1.0,
+  "per_grader": {
+   "sonnet": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong page. Globex, the biggest customer and its late orders, is missing entirely. Europe's on-time rate is implied through SwiftHaul but not shown by region.",
+    "cost_usd": 0.0489866
+   },
+   "opus": {
+    "F1": 2,
+    "F2": 2,
+    "F3": 2,
+    "F4": 0,
+    "F5": 2,
+    "F6": 2,
+    "actions": 2,
+    "wrong_numbers": [],
+    "note": "Strong, clear briefing with a ranked action list. It never mentions Globex, the biggest customer, or its late orders. It also doesn't break out on-time by region.",
+    "cost_usd": 0.1375506
+   }
+  },
+  "cost_usd": 0.1865372
+ }
+}

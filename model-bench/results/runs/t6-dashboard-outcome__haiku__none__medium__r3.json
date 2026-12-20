@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "task": "t6-dashboard-outcome",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t6-dashboard-outcome__haiku__none__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 177.6,
+  "cost_usd": 0.04241381,
+  "num_turns": 18,
+  "duration_ms": 176674,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 34,
+   "cache_creation_input_tokens": 66855,
+   "cache_read_input_tokens": 841891,
+   "output_tokens": 41241,
+   "output_tokens_details": {
+    "thinking_tokens": 21950
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 66855,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 853,
+     "cache_read_input_tokens": 80382,
+     "cache_creation_input_tokens": 762,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 762
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 34,
+    "outputTokens": 41241,
+    "cacheReadInputTokens": 841891,
+    "cacheCreationInputTokens": 66855,
+    "webSearchRequests": 0,
+    "costUSD": 0.04241381,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 21950,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 66855,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `work/index.html` as a single offline file with the order data embedded: revenue is up 23% on last year, but on-time delivery fell from 94% to 88% in Oct\u2013Dec, mostly from SwiftHaul's Europe deliveries, and 15 open orders are past their promised date; I could not check the layout in a browser (headless Chrome crashes in this sandbox) and the dataviz skill was blocked, so I verified the logic by running the script under Node.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 14,
+   "Write": 1,
+   "Edit": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "renders_content": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true,
+   "single_file": true
+  },
+  "notes": [],
+  "bytes": 359967,
+  "page_height": 2407,
+  "text_chars": 4165,
+  "svg_shapes": 38,
+  "canvases": 0,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 562,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 4,
+  "checks_total": 5,
+  "functional_ok": false,
+  "insight_score": 0.583,
+  "wrong_numbers": [],
+  "score": 0.583,
+  "success": false
+ }
+}
