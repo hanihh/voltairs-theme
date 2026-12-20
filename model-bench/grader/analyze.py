@@ -20,6 +20,8 @@ def load_runs():
         if not (m.exists() and g.exists()):
             continue
         meta, grade = json.loads(m.read_text()), json.loads(g.read_text())
+        if meta["task"].startswith("t6"):  # round C has its own report (analyze_t6.py)
+            continue
         rows.append(dict(id=meta["id"], task=meta["task"], model=meta["model"], skill=meta["skill"],
                          effort=meta["effort"], rep=meta["rep"], cost=meta.get("cost_usd") or 0.0,
                          turns=meta.get("num_turns"), wall_s=meta.get("wall_s"), timed_out=meta.get("timed_out"),

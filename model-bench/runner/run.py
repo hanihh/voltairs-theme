@@ -42,6 +42,11 @@ def matrix(round_name):
                 for model in MODELS:
                     for effort in ("low", "high"):
                         runs.append(dict(task=task, model=model, skill="none", effort=effort, rep=rep))
+    elif round_name == "C":  # outcome-based dashboard (no widgets named), model x skill, 3 reps
+        for rep in (1, 2, 3):
+            for model in MODELS:
+                for skill in SKILLS:
+                    runs.append(dict(task="t6-dashboard-outcome", model=model, skill=skill, effort="medium", rep=rep))
     for r in runs:
         r["id"] = f"{r['task']}__{r['model']}__{r['skill']}__{r['effort']}__r{r['rep']}"
     return runs
@@ -56,6 +61,13 @@ def prepare(run):
     home.mkdir(parents=True)
     if SKILLS[run["skill"]]:
         shutil.copytree(VENDOR / SKILLS[run["skill"]], work / ".claude" / "skills")
+    if run["task"].startswith("t6"):
+        # Round C: Bash runs inside the Claude Code OS sandbox (bubblewrap): writes only in the run folder, no network.
+        # So every Bash command is allowed. The allow-list approach blocked normal commands (multi-line python with a
+        # comment, `which`, `echo`) and some runs stopped at the first denial; that measured my harness, not the model.
+        (work / ".claude").mkdir(exist_ok=True)
+        (work / ".claude" / "settings.json").write_text(json.dumps(
+            {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False}}))
     subprocess.run(["git", "init", "-q"], cwd=work, check=True)
     subprocess.run(["git", "-c", "user.email=b@b", "-c", "user.name=bench", "add", "-A"], cwd=work, check=True)
     subprocess.run(["git", "-c", "user.email=b@b", "-c", "user.name=bench", "commit", "-qm", "fixture"], cwd=work, check=True)
@@ -87,6 +99,7 @@ COMMON_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "Skill", "TodoWrite", "
                 "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)"]
 TASK_TOOLS = {
     "t1-dashboard": ["Bash(python3:*)", "Bash(node:*)"],
+    "t6-dashboard-outcome": ["Bash(python3:*)", "Bash(node:*)"],  # Bash is sandboxed and auto-allowed in round C
     "t2-feature": ["Bash(npm test:*)", "Bash(npm run test:*)", "Bash(node:*)"],
     "t3-bugfix": ["Bash(python3:*)", "Bash(pytest:*)", "Bash(python:*)"],
     "t4-review": ["Bash(node:*)", "Bash(python3:*)"],
@@ -112,10 +125,25 @@ def execute(run):
            "--output-format", "stream-json", "--verbose"]
     env = dict(os.environ, HOME=str(d / "home"))
     env.pop("CLAUDE_EFFORT", None)
+    if run["task"].startswith("t6"):
+        # Clean environment: no inherited session variables (they told runs about a shared temp folder),
+        # and a private temp folder per run that the run may write to.
+        # Short path: the sandbox makes Unix sockets in TMPDIR, and socket paths must be < 108 characters.
+        import hashlib
+        tmp = Path("/tmp/bx") / hashlib.sha1(run["id"].encode()).hexdigest()[:8]
+        shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
+        keep = ["PATH", "LANG", "TERM", "HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "SSL_CERT_FILE",
+                "NODE_EXTRA_CA_CERTS", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "ANTHROPIC_BASE_URL"]
+        env = {k: os.environ[k] for k in keep if k in os.environ}
+        env.update(HOME=str(d / "home"), TMPDIR=str(tmp))
+        # dontAsk still refused normal commands inside the sandbox (writes to $TMPDIR, some heredocs, awk), and some
+        # models stop at the first refusal. Auto mode (a safety classifier approves calls) inside the sandbox gave 0
+        # false refusals in tests, while the sandbox still blocked writes outside the folder and all network access.
+        cmd[cmd.index("dontAsk")] = "auto"
     t0 = time.time()
     with open(d / "stream.jsonl", "w") as out, open(d / "stderr.txt", "w") as err:
         try:
-            p = subprocess.run(cmd, cwd=d / "work", env=env, stdout=out, stderr=err, timeout=TIMEOUT_S)
+            p = subprocess.run(cmd, cwd=d / "work", env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=TIMEOUT_S)
             exit_code, timed_out = p.returncode, False
         except subprocess.TimeoutExpired:
             exit_code, timed_out = None, True

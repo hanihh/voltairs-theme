@@ -23,6 +23,29 @@ def grade_t1(run_dir):
     return r
 
 
+def grade_t6(run_dir):
+    """Functional part only. Insight scores come from grader/insight_t6.py (insight.json)."""
+    out = run_dir / "shots"; out.mkdir(exist_ok=True)
+    p = subprocess.run(["node", str(BENCH / "grader/grade_t6.js"), str(run_dir / "work"), str(out)],
+                       capture_output=True, text=True, timeout=180)
+    try:
+        r = json.loads(p.stdout.strip().splitlines()[-1])
+    except Exception:
+        return {"score": 0, "success": False, "functional_ok": False, "error": (p.stderr or p.stdout)[-500:]}
+    r["functional_ok"] = r.get("checks_passed", 0) == r.get("checks_total", 5)
+    ins = run_dir / "insight.json"
+    if ins.exists():
+        i = json.loads(ins.read_text())
+        r["insight_score"] = i["insight_score"]
+        r["wrong_numbers"] = i["wrong_numbers"]
+        r["score"] = i["insight_score"]
+        # Success: page works on laptop and phone AND it clearly tells Maria at least 4 of the 6 planted facts.
+        r["success"] = r["functional_ok"] and i["findings_clear"] >= 4
+    else:
+        r["score"], r["success"] = None, None
+    return r
+
+
 def grade_t2(run_dir):
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp) / "w"; shutil.copytree(run_dir / "work", w, ignore=shutil.ignore_patterns(".git", "node_modules"))
@@ -81,7 +104,8 @@ def grade_t4(run_dir):
 
 
 GRADERS = {"t1-dashboard": grade_t1, "t2-feature": grade_t2, "t3-bugfix": lambda d: grade_pytest(d, "t3-bugfix"),
-           "t4-review": grade_t4, "t5-hard-parser": lambda d: grade_pytest(d, "t5-hard-parser")}
+           "t4-review": grade_t4, "t5-hard-parser": lambda d: grade_pytest(d, "t5-hard-parser"),
+           "t6-dashboard-outcome": grade_t6}
 
 
 def main():

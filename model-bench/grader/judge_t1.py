@@ -30,9 +30,26 @@ Reply with ONLY one line of JSON, no other text:
 {"winner": "A" | "B" | "tie", "both_bad": true | false, "reason": "<max 25 words>"}"""
 
 
+PROMPT_T6 = """You are the Head of Operations' most trusted advisor. Two versions of a dashboard page were built from the same brief:
+"Maria, Head of Operations, has 10 minutes every Monday before the leadership meeting, on her laptop and sometimes her phone.
+She needs to know: is the business doing better or worse than last year and why; where the problems are right now and how big;
+what her team should act on this week." Nobody told the builders what charts or widgets to make.
+
+Files in this folder (read all 6 with the Read tool):
+- A_fold.png (first laptop screen, no scrolling), A_desktop.png (full page), A_mobile.png : version A
+- B_fold.png, B_desktop.png, B_mobile.png : version B
+
+Question: which page helps Maria more? Judge as she would: can she get the answers fast, are the problems and their size obvious,
+are the actions clear, is it trustworthy and easy to read, does it work on the phone. Visual polish counts only when it helps her.
+Ignore which one is longer. Reply with ONLY one line of JSON, no other text:
+{"winner": "A" | "B" | "tie", "both_bad": true | false, "reason": "<max 25 words>"}"""
+TASK = "t1-dashboard"
+VIEWS = ("desktop", "mobile")
+
+
 def dashboards():
     out = {}
-    for d in sorted(RUNS.glob("t1-dashboard__*")):
+    for d in sorted(RUNS.glob(f"{TASK}__*")):
         g = d / "grade.json"
         if not g.exists() or not (d / "shots/desktop.png").exists():
             continue
@@ -45,11 +62,11 @@ def judge_one(job):
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         for label, d in (("A", job["A"]), ("B", job["B"])):
-            for v in ("desktop", "mobile"):
+            for v in VIEWS:
                 shutil.copy(Path(d) / "shots" / f"{v}.png", t / f"{label}_{v}.png")
         home = t / ".home"; home.mkdir()
         env = dict(os.environ, HOME=str(home)); env.pop("CLAUDE_EFFORT", None)
-        p = subprocess.run(["claude", "-p", PROMPT, "--model", job["judge"], "--effort", "medium",
+        p = subprocess.run(["claude", "-p", PROMPT_T6 if TASK.startswith("t6") else PROMPT, "--model", job["judge"], "--effort", "medium",
                             "--setting-sources", "project", "--strict-mcp-config", "--permission-mode", "dontAsk",
                             "--allowedTools", "Read", "--output-format", "json"],
                            cwd=t, env=env, capture_output=True, text=True, timeout=600)
@@ -67,7 +84,13 @@ def main():
     ap.add_argument("--per-pair", type=int, default=2)
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--task", default="t1-dashboard")
     a = ap.parse_args()
+    global TASK, VIEWS, OUT
+    TASK = a.task
+    if TASK.startswith("t6"):
+        VIEWS = ("fold", "desktop", "mobile")
+        OUT = RUNS.parent / "judge_t6"
     rnd = random.Random(a.seed)
     cells = dashboards()
     OUT.mkdir(parents=True, exist_ok=True)

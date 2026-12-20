@@ -1,0 +1,74 @@
+{
+  "numbers": {
+    "revenue_2026": 1535496,
+    "revenue_2025": 1295637,
+    "revenue_yoy_pct": 18.5,
+    "orders_2026": 1725,
+    "orders_2025": 1260,
+    "orders_yoy_pct": 36.9,
+    "aov_2026": 890.14,
+    "aov_2025": 1028.28,
+    "on_time_2026_jan_oct_pct": 94.4,
+    "on_time_2026_nov_dec_pct": 86.1,
+    "on_time_by_carrier_nov_dec_pct": {
+      "BlueLine": 89.5,
+      "FastFreight": 88.9,
+      "Nordic Cargo": 91.7,
+      "Pacific Express": 88.9,
+      "SwiftHaul": 47.6
+    },
+    "on_time_by_region_nov_dec_pct": {
+      "North America": 87.4,
+      "Europe": 73.1,
+      "Asia Pacific": 92.5,
+      "Latin America": 90.0
+    },
+    "region_revenue_yoy_pct": {
+      "North America": 12.6,
+      "Europe": -11.8,
+      "Asia Pacific": 92.5,
+      "Latin America": 2.2
+    },
+    "globex_share_2026_pct": 17.7,
+    "globex_late_orders_last_30_days": 7,
+    "stuck_processing_older_than_5_days": 14
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "text": "Revenue is up vs last year, but order count grew faster, so average order value went DOWN (more small orders)."
+    },
+    {
+      "id": "F2",
+      "text": "On-time delivery dropped sharply in Nov-Dec 2026 compared with earlier in the year."
+    },
+    {
+      "id": "F3",
+      "text": "The on-time drop is caused by one carrier, SwiftHaul (mostly Europe); other carriers are stable. Europe is the most affected region."
+    },
+    {
+      "id": "F4",
+      "text": "Globex, the biggest customer (largest revenue share), has had many late orders in the last 30 days: a churn / account risk to act on."
+    },
+    {
+      "id": "F5",
+      "text": "Asia Pacific is the fastest-growing region year over year (by revenue or by orders; either counts)."
+    },
+    {
+      "id": "F6",
+      "text": "There is a backlog of open orders that are stuck or overdue (e.g. still 'Processing' 5+ days after the order, or past the promised date) and need action this week. Any clear framing of this backlog with its size counts."
+    }
+  ],
+  "alt_numbers": {
+    "revenue_2025_jan1_dec20_excl_cancelled": 1243384,
+    "revenue_2026_incl_cancelled": 1561817,
+    "revenue_2025_incl_cancelled": 1316403,
+    "orders_2026_incl_cancelled": 1757,
+    "orders_2025_jan1_dec20_excl_cancelled": 1209,
+    "on_time_2025_full_year_pct": 92.8,
+    "on_time_2026_last_30_days_pct": 86.7,
+    "swifthaul_on_time_2026_last_30_days_pct": 42.9,
+    "open_processing_orders_all": 27
+  },
+  "note": "Data ends 2026-12-20. A comparison of 2026 with full-year 2025 OR with 2025-01-01..2025-12-20 is fine. Including or excluding cancelled orders is fine. On-time = delivered_date <= promised_date, among delivered orders."
+}
