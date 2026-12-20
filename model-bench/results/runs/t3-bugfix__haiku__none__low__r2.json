@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "task": "t3-bugfix",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "low",
+  "rep": 2,
+  "id": "t3-bugfix__haiku__none__low__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 19.7,
+  "cost_usd": 0.00673267,
+  "num_turns": 10,
+  "duration_ms": 18973,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 14246,
+   "cache_read_input_tokens": 124997,
+   "output_tokens": 5265,
+   "output_tokens_details": {
+    "thinking_tokens": 1060
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 14246,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 553,
+     "cache_read_input_tokens": 30236,
+     "cache_creation_input_tokens": 2618,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2618
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 5265,
+    "cacheReadInputTokens": 124997,
+    "cacheCreationInputTokens": 14246,
+    "webSearchRequests": 0,
+    "costUSD": 0.00673267,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1060,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 14246,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I fixed all four bugs in `scheduler.py` and added a test for each in `tests/test_scheduler.py`, but I could not run `python3 -m pytest -q` because Bash was denied in this session.\n\nThe fixes:\n1. **Back-to-back bookings:** `Booking.overlaps` now uses strict `<`, so `[10:00, 11:00)` and `[11:00, 12:00)` no longer conflict.\n2. **Shared default list:** `RoomCalendar.__init__` now defaults `bookings` to `None` and creates a fresh list per calendar. A list passed in is still used as-is.\n3. **Missing F",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 2,
+   "Read": 2,
+   "Edit": 5
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

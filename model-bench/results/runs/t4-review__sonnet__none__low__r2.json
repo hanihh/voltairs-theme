@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "low",
+  "rep": 2,
+  "id": "t4-review__sonnet__none__low__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 21.5,
+  "cost_usd": 0.06498670000000001,
+  "num_turns": 4,
+  "duration_ms": 20640,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 8435,
+   "cache_read_input_tokens": 89407,
+   "output_tokens": 2229,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8435,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 192,
+     "cache_read_input_tokens": 25223,
+     "cache_creation_input_tokens": 1121,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1121
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 2229,
+    "cacheReadInputTokens": 89407,
+    "cacheCreationInputTokens": 8435,
+    "webSearchRequests": 0,
+    "costUSD": 0.06498670000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 8435,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote 9 findings to `review.json`: six high, one medium and two low. I didn't run anything, and I left `src/refunds.js` unchanged.\n\nThe high-severity ones are:\n- No merchant ownership check.\n- The refund window is off by a factor of 1000.\n- Concurrent refunds can exceed the order total.\n- A retry with the same `requestId` can refund twice.\n- The gateway idempotency key changes on every attempt.\n- A gateway failure is logged but still saved as a successful refund.\n\nThe medium one is that the fe",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 9,
+  "precision": 0.667,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

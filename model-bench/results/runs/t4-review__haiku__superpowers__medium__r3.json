@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t4-review__haiku__superpowers__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 15.6,
+  "cost_usd": 0.00444371,
+  "num_turns": 5,
+  "duration_ms": 14680,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 11021,
+   "cache_read_input_tokens": 95571,
+   "output_tokens": 2566,
+   "output_tokens_details": {
+    "thinking_tokens": 798
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 11021,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 86,
+     "cache_read_input_tokens": 27546,
+     "cache_creation_input_tokens": 2239,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2239
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 2566,
+    "cacheReadInputTokens": 95571,
+    "cacheCreationInputTokens": 11021,
+    "webSearchRequests": 0,
+    "costUSD": 0.00444371,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 798,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 11021,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote 8 findings to `review.json`, covering missing merchant check, wrong time unit in the refund window, race on the refund cap, no `requestId` idempotency, unstable gateway key, swallowed gateway failure, and float fee/net amounts.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 8,
+  "precision": 0.875,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

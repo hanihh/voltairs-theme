@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "sonnet",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t1-dashboard__sonnet__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 87.8,
+  "cost_usd": 0.31747450000000005,
+  "num_turns": 11,
+  "duration_ms": 86976,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 35085,
+   "cache_read_input_tokens": 181005,
+   "output_tokens": 15901,
+   "output_tokens_details": {
+    "thinking_tokens": 418
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 35085,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 117,
+     "cache_read_input_tokens": 43398,
+     "cache_creation_input_tokens": 8833,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 8833
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 15901,
+    "cacheReadInputTokens": 181005,
+    "cacheCreationInputTokens": 35085,
+    "webSearchRequests": 0,
+    "costUSD": 0.31747450000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 418,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 35085,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote `index.html` with all four widgets and the data embedded, but I couldn't run it in a browser. Bash was denied, so I haven't tested the layout at 1440px or 390px, the sorting and filter, or the console for errors.\n\nI used no external resources. The `dataviz` skill was blocked by permissions, so the charts and layout are my own design.",
+  "permission_denials": 2,
+  "tools": {
+   "Skill": 3,
+   "Bash": 3,
+   "Read": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "brainstorming",
+   "dataviz"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 16431,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 17,
+  "axe_rules": [
+   "color-contrast"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 16,
+  "checks_total": 16,
+  "score": 1.0,
+  "success": true
+ }
+}

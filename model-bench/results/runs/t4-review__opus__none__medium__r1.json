@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "opus",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t4-review__opus__none__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 24.3,
+  "cost_usd": 0.1590842,
+  "num_turns": 4,
+  "duration_ms": 23511,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 10065,
+   "cache_read_input_tokens": 89661,
+   "output_tokens": 3030,
+   "output_tokens_details": {
+    "thinking_tokens": 281
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 10065,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 130,
+     "cache_read_input_tokens": 25952,
+     "cache_creation_input_tokens": 1335,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1335
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 3030,
+    "cacheReadInputTokens": 89661,
+    "cacheCreationInputTokens": 10065,
+    "webSearchRequests": 0,
+    "costUSD": 0.1590842,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 281,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 10065,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote seven findings to `review.json`: five high severity (no check that the order belongs to the merchant, a days calculation that closes the 30-day window after about 43 minutes, a race that lets refunds exceed the order total, retries that refund twice, and failed gateway refunds saved as successful), one medium (fee and net amounts that aren't whole cents) and one low (`requestId` not validated).",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 2,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 7,
+  "precision": 0.857,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

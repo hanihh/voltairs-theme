@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "opus",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t1-dashboard__opus__none__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 189.7,
+  "cost_usd": 0.773603,
+  "num_turns": 6,
+  "duration_ms": 188919,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 33201,
+   "cache_read_input_tokens": 120175,
+   "output_tokens": 24196,
+   "output_tokens_details": {
+    "thinking_tokens": 6441
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 33201,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 722,
+     "cache_read_input_tokens": 28668,
+     "cache_creation_input_tokens": 22800,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 22800
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 24196,
+    "cacheReadInputTokens": 120175,
+    "cacheCreationInputTokens": 33201,
+    "webSearchRequests": 0,
+    "costUSD": 0.773603,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 6441,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 33201,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` with all four widgets and the data embedded in the page, but I haven't opened it in a browser, so the phone width and the console-error check are both unconfirmed.",
+  "permission_denials": 2,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "Read": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "dataviz"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 35450,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 3,
+  "axe_rules": [
+   "color-contrast"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 16,
+  "checks_total": 16,
+  "score": 1.0,
+  "success": true
+ }
+}

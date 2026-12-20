@@ -1,0 +1,62 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "No merchant ownership check before refunding",
+    "explanation": "createRefund never compares user.merchantId with order.merchantId, so a merchant user can refund any order in the system. The ticket requires a 404 for orders of other merchants. Fix: after loading the order, throw new RefundError(404, 'order not found') when order.merchantId !== user.merchantId (same check listRefunds already does)."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window uses seconds instead of milliseconds",
+    "explanation": "Date.now() - createdAt is in milliseconds but it is divided by 86400 (seconds per day) instead of 86400000. ageDays is therefore 1000x too large, and every order older than about 43 minutes is rejected as 'refund window has closed'. Fix: const ageDays = (Date.now() - order.createdAt.getTime()) / (86400 * 1000);"
+  },
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Concurrent refunds can exceed order total (race condition)",
+    "explanation": "The order and existing refunds are read outside any transaction or lock, then the sum check at line 43 runs, then the refund is inserted later. Two simultaneous requests can both read alreadyRefunded = 0 and both pass the check, over-refunding the order. The ticket requires a transaction with a row lock. Fix: wrap the whole read-check-gateway-insert sequence in db.transaction(async (tx) => ...), load the order with tx.orders.findByIdForUpdate(orderId), and read the refunds through tx so the sum is computed under the lock."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Client retries with the same requestId create duplicate refunds",
+    "explanation": "requestId is stored but never checked. When a client retries after a timeout with the same requestId, the code computes a new refund and inserts it again, so the customer can be refunded twice. Fix: before doing any work, look up an existing refund for (orderId, requestId) inside the transaction and return it if found. Also enforce a unique constraint on (orderId, requestId) in the database so concurrent duplicates are rejected."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every attempt",
+    "explanation": "The key is `${orderId}-${Date.now()}`, which is different on every call. The gateway cannot recognise a retry as the same refund, so a retried request can refund the customer twice at the gateway. Fix: derive the key from the stable client value, e.g. idempotencyKey: `refund:${orderId}:${requestId}`, so every retry sends the same key."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and a success refund is recorded",
+    "explanation": "If gateway.refund throws, the error is only logged. Execution continues, gatewayRef stays null, and line 70 inserts a refund with status 'succeeded'. The ticket says a failed gateway refund must return an error and must not record a successful refund. Fix: remove the try/catch (or rethrow after logging) so the error propagates and no refund row is inserted, or record the refund with a failed status and do not count it toward the total."
+  },
+  {
+    "line": 47,
+    "severity": "medium",
+    "title": "Fee and net amounts are non-integer cents",
+    "explanation": "amountCents * 0.029 produces a fractional value (for example 1000 * 0.029 = 29 with floating error or 333 * 0.029 = 9.657), so fee, netCents and feeCents are not integers. The ticket requires integer cents everywhere. Fix: const feeCents = Math.round(amountCents * 0.029) (or integer arithmetic such as Math.floor(amountCents * 29 / 1000)), then netCents = amountCents - feeCents and feeCents = feeCents."
+  },
+  {
+    "line": 62,
+    "severity": "medium",
+    "title": "Refund can be sent to the gateway but not recorded",
+    "explanation": "The gateway is charged first and the refund row is inserted afterwards with no pending record. If the insert fails (DB timeout, constraint error) after the gateway succeeded, the money is returned to the customer but the system has no record of it, and the client retry will refund again unless the gateway key is stable. Fix: insert a 'pending' refund row (keyed by orderId and requestId) inside the transaction before calling the gateway, call the gateway with the stable idempotency key, then update the row to 'succeeded' with gatewayRef. Recovery can then find and reconcile pending rows."
+  },
+  {
+    "line": 22,
+    "severity": "medium",
+    "title": "requestId is not validated",
+    "explanation": "requestId is destructured and used without checking that it is a non-empty string. If the client omits it, it is stored as undefined or null, so retries cannot be matched and the idempotency protection described above is lost. Fix: throw new RefundError(400, 'requestId is required') when requestId is not a non-empty string."
+  },
+  {
+    "line": 28,
+    "severity": "low",
+    "title": "Caller's request body is mutated",
+    "explanation": "The default reason is written back into the caller's body object (body.reason = 'unspecified') instead of into a local variable. This is a side effect on the input and can surprise callers that reuse or log the object. Fix: const reason = body.reason ?? 'unspecified'; and use reason in the insert at line 68."
+  }
+]

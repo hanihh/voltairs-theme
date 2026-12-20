@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t4-review__haiku__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 15.6,
+  "cost_usd": 0.005001799999999999,
+  "num_turns": 5,
+  "duration_ms": 14937,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 12441,
+   "cache_read_input_tokens": 94780,
+   "output_tokens": 3130,
+   "output_tokens_details": {
+    "thinking_tokens": 1456
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 12441,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 56,
+     "cache_read_input_tokens": 27570,
+     "cache_creation_input_tokens": 2820,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2820
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 3130,
+    "cacheReadInputTokens": 94780,
+    "cacheCreationInputTokens": 12441,
+    "webSearchRequests": 0,
+    "costUSD": 0.005001799999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1456,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 12441,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Wrote seven findings to `review.json` (four high-severity ownership, window, race and retry bugs, plus the swallowed gateway failure and non-integer fee).",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 7,
+  "precision": 0.857,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

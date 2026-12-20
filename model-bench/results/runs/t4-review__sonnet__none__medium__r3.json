@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t4-review__sonnet__none__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 17.1,
+  "cost_usd": 0.0553241,
+  "num_turns": 4,
+  "duration_ms": 16359,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 7665,
+   "cache_read_input_tokens": 64321,
+   "output_tokens": 1822,
+   "output_tokens_details": {
+    "thinking_tokens": 145
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 7665,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 292,
+     "cache_read_input_tokens": 24136,
+     "cache_creation_input_tokens": 1438,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1438
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 1822,
+    "cacheReadInputTokens": 64321,
+    "cacheCreationInputTokens": 7665,
+    "webSearchRequests": 0,
+    "costUSD": 0.0553241,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 145,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 7665,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I reviewed `src/refunds.js` and wrote 11 findings to `review.json`, most of them high severity. They cover the missing merchant ownership check, the missing transaction and row lock, and the lack of `requestId` idempotency. They also cover the gateway key built from `Date.now()`, gateway failures recorded as succeeded refunds, the refund window divided by 86400 instead of 86,400,000, and fractional fee and net cents.",
+  "permission_denials": 0,
+  "tools": {
+   "Read": 2,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 11,
+  "precision": 0.636,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

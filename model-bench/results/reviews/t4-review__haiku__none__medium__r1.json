@@ -1,0 +1,56 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "No merchant ownership check in createRefund",
+    "explanation": "The order is loaded by id only and never compared to user.merchantId. A merchant user can refund orders belonging to other merchants, violating the requirement that other merchants must get 404. Fix: after loading the order, throw RefundError(404, 'order not found') when order.merchantId !== user.merchantId, as listRefunds already does."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed in wrong units",
+    "explanation": "Date.now() - createdAt is in milliseconds but is divided by 86400 instead of 86400000, so ageDays is 1000x too large. Any order older than about 43 minutes is rejected as outside the 30-day window, and the window is effectively broken. Fix: divide by 86_400_000 (or compare against REFUND_WINDOW_DAYS * 86_400_000 ms)."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Refund total check is not atomic (race condition)",
+    "explanation": "The sum of previous refunds is read and compared to totalCents without a lock, and the insert happens later outside any transaction. Two concurrent requests can both read the same alreadyRefunded value, both pass the check, and both refund, exceeding order.totalCents. Fix: wrap the read, check, gateway call and insert in db.transaction(async (tx) => ...) and load the order with tx.orders.findByIdForUpdate(orderId) before summing refunds."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "requestId is never used for idempotency",
+    "explanation": "requestId is stored but never looked up. When a client retries after a timeout with the same requestId, the code creates a second refund and a second gateway charge-back, so the customer can be refunded twice. Fix: inside the locked transaction, look up an existing refund by (orderId, requestId) and return it if found, before any gateway call. Also validate that requestId is present."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Fee and net amounts are non-integer floats",
+    "explanation": "amountCents * 0.029 produces a fractional value, so netCents and feeCents (line 67) are non-integers, violating the integer-cents requirement. Example: 1001 * 0.029 = 29.029 gives a fractional fee. Fix: compute fee with an explicit rounding rule, e.g. feeCents = Math.round(amountCents * 2.9 / 100) or Math.floor, then netCents = amountCents - feeCents, and assert both are integers."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every retry",
+    "explanation": "idempotencyKey uses Date.now(), so a client retry with the same requestId sends a different key. The gateway cannot deduplicate, and the customer can be refunded twice. Fix: derive the key from the stable client value, e.g. `refund:${requestId}`, or from orderId plus requestId."
+  },
+  {
+    "line": 59,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and a success is recorded",
+    "explanation": "The catch block only logs the error and execution continues. The code then inserts a refund with status 'succeeded' even though the gateway refund failed. The requirement says the API must return an error and must not record a successful refund. Fix: rethrow as a RefundError (e.g. 502) in the catch block, or return before the insert, so nothing is recorded on failure."
+  },
+  {
+    "line": 70,
+    "severity": "medium",
+    "title": "Status hard-coded to 'succeeded'",
+    "explanation": "The status is always 'succeeded' regardless of the gateway outcome, and gatewayRef may be null. Records are created as successful even when no gateway refund exists. Fix: only insert with status 'succeeded' after a confirmed gateway response that returned an id, and otherwise do not insert."
+  },
+  {
+    "line": 80,
+    "severity": "low",
+    "title": "Ownership check passes when merchantId is missing on both sides",
+    "explanation": "If user.merchantId and order.merchantId are both undefined or null, the comparison passes and the order is returned. A user without a merchant could read orders with no merchant. Fix: require user.merchantId to be a non-null value and compare it strictly, rejecting when it is missing."
+  }
+]

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Logistics — Operations Dashboard</title>
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#0f172a;--ink2:#475569;--ink3:#64748b;--line:#e2e8f0;
+  --brand:#0b3b8c;--cur:#2563eb;--prev:#94a3b8;--good:#047857;--goodbg:#d1fae5;--bad:#b91c1c;--badbg:#fee2e2;
+  --radius:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased}
+.topbar{background:var(--brand);color:#fff}
+.topbar .in{max-width:1320px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.logo svg{flex:none}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.75;letter-spacing:0}
+.pill{font-size:13px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+main{max-width:1320px;margin:0 auto;padding:24px;display:grid;gap:20px;grid-template-columns:repeat(12,minmax(0,1fr))}
+main>section{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+[data-widget=kpis]{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:none;border:0;box-shadow:none;padding:0}
+[data-widget=trend]{grid-column:span 7}
+[data-widget=regions]{grid-column:span 5}
+[data-widget=orders]{grid-column:1/-1}
+.kpi{display:flex;flex-direction:column;gap:6px}
+.kpi .lbl{font-size:13px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .sub{font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.delta{display:inline-flex;align-items:center;gap:3px;font-weight:600;font-size:13px;padding:2px 8px;border-radius:999px}
+.delta.up{color:var(--good);background:var(--goodbg)}.delta.down{color:var(--bad);background:var(--badbg)}
+h2{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.head p{font-size:13px;color:var(--ink3)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--cur);border-radius:2px}
+.legend i.p{border-top:2px dashed var(--prev)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:inherit;fill:var(--ink3);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;line-height:1.5}
+.tip b{font-variant-numeric:tabular-nums}
+.bar{transition:opacity .15s}
+.filter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+select{font:inherit;font-size:14px;color:var(--ink);padding:9px 34px 9px 12px;min-height:44px;border:1px solid #cbd5e1;border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;cursor:pointer}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{padding:12px 14px;text-align:left;white-space:nowrap}
+th{background:#f8fafc;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);border-bottom:1px solid var(--line);padding:0}
+th button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:12px 14px;min-height:44px;cursor:pointer;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--ink3)}
+th button:hover{color:var(--ink)}
+th button:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
+th.num button{justify-content:flex-end}
+th[aria-sort] button{color:var(--cur)}
+.arrow{font-size:10px;opacity:.35}th[aria-sort] .arrow{opacity:1}
+td{border-bottom:1px solid #eef2f7}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.id{font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-Delivered{color:#047857;background:#d1fae5}.b-In-transit{color:#1d4ed8;background:#dbeafe}
+.b-Processing{color:#a16207;background:#fef3c7}.b-Delayed{color:#b91c1c;background:#fee2e2}
+.count{font-size:13px;color:var(--ink3);margin-top:10px}
+footer{max-width:1320px;margin:0 auto;padding:0 24px 28px;font-size:12px;color:var(--ink3)}
+@media(max-width:1100px){[data-widget=trend],[data-widget=regions]{grid-column:1/-1}[data-widget=kpis]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  main{padding:14px;gap:14px}.topbar .in{padding:14px}footer{padding:0 14px 20px}
+  .card{padding:16px}[data-widget=kpis]{gap:10px}.kpi .val{font-size:22px}.kpi .lbl{font-size:11px}
+  .kpi.card{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#fff" fill-opacity=".16"/><path d="M6 20V8l8 8V8M17 8h5M17 14h4M17 20h5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Northwind Logistics<small>Operations dashboard</small></div></div>
+  <div class="pill" id="period"></div>
+</div></header>
+<main>
+  <section data-widget="kpis" aria-label="Key performance indicators" id="kpis"></section>
+
+  <section data-widget="trend" class="card" aria-labelledby="t-h">
+    <div class="head"><div><h2 id="t-h">Monthly revenue</h2><p>Current year vs previous year</p></div>
+      <div class="legend" id="legend"></div></div>
+    <div class="chart" id="trendChart"></div>
+  </section>
+
+  <section data-widget="regions" class="card" aria-labelledby="r-h">
+    <div class="head"><div><h2 id="r-h">Orders by region</h2><p id="regSub"></p></div></div>
+    <div class="chart" id="regChart"></div>
+  </section>
+
+  <section data-widget="orders" class="card" aria-labelledby="o-h">
+    <div class="head"><div><h2 id="o-h">Recent orders</h2><p>Click a column header to sort</p></div>
+      <label class="filter">Status
+        <select id="statusFilter" aria-label="Filter by status"><option value="All">All</option></select></label></div>
+    <div class="tablewrap"><table>
+      <thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </section>
+</main>
+<footer>Figures in USD. Delivery performance = on-time deliveries ÷ total deliveries.</footer>
+
+<script>
+const DATA={"company":"Northwind Logistics","currency":"USD","period":{"current":"2026","previous":"2025"},
+"monthly":[
+{"month":"Jan","revenue":354660,"revenue_prev":312000,"orders":2996,"orders_prev":2374},
+{"month":"Feb","revenue":317305,"revenue_prev":298500,"orders":2627,"orders_prev":2432},
+{"month":"Mar","revenue":365281,"revenue_prev":334200,"orders":2874,"orders_prev":2801},
+{"month":"Apr","revenue":382331,"revenue_prev":351800,"orders":3043,"orders_prev":2947},
+{"month":"May","revenue":416171,"revenue_prev":362400,"orders":3436,"orders_prev":2790},
+{"month":"Jun","revenue":424413,"revenue_prev":371900,"orders":3361,"orders_prev":2941},
+{"month":"Jul","revenue":414656,"revenue_prev":355300,"orders":3206,"orders_prev":2747},
+{"month":"Aug","revenue":394668,"revenue_prev":368700,"orders":3342,"orders_prev":2875},
+{"month":"Sep","revenue":433257,"revenue_prev":390100,"orders":3351,"orders_prev":3108},
+{"month":"Oct","revenue":428195,"revenue_prev":402600,"orders":3351,"orders_prev":3058},
+{"month":"Nov","revenue":469036,"revenue_prev":431800,"orders":3820,"orders_prev":3502},
+{"month":"Dec","revenue":534434,"revenue_prev":476900,"orders":4447,"orders_prev":3793}],
+"delivery":{"current":{"delivered":39854,"on_time":37223},"previous":{"delivered":35368,"on_time":32255}},
+"orders_by_region":[{"region":"North America","orders":16342},{"region":"Europe","orders":11557},{"region":"Asia Pacific","orders":6775},{"region":"Latin America","orders":3188},{"region":"Middle East & Africa","orders":1992}],
+"recent_orders":[
+{"id":"NW-20480","customer":"Initech","region":"Latin America","date":"2026-12-19","amount":3830.36,"status":"Delivered"},
+{"id":"NW-20481","customer":"Oscorp","region":"Middle East & Africa","date":"2026-12-19","amount":2292.7,"status":"In transit"},
+{"id":"NW-20482","customer":"Wayne Foods","region":"North America","date":"2026-12-18","amount":2383.44,"status":"Delayed"},
+{"id":"NW-20483","customer":"Acme Corp","region":"Asia Pacific","date":"2026-12-18","amount":4039.21,"status":"Delayed"},
+{"id":"NW-20484","customer":"Globex","region":"Europe","date":"2026-12-17","amount":8964.37,"status":"Delivered"},
+{"id":"NW-20485","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-17","amount":2225.47,"status":"In transit"},
+{"id":"NW-20486","customer":"Vandelay Imports","region":"Latin America","date":"2026-12-16","amount":8690.65,"status":"Delivered"},
+{"id":"NW-20487","customer":"Cyberdyne","region":"Latin America","date":"2026-12-16","amount":1554.42,"status":"In transit"},
+{"id":"NW-20488","customer":"Initech","region":"Europe","date":"2026-12-15","amount":7346.79,"status":"Processing"},
+{"id":"NW-20489","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-15","amount":7366.27,"status":"Processing"},
+{"id":"NW-20490","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-14","amount":4022.23,"status":"Delayed"},
+{"id":"NW-20491","customer":"Umbrella Retail","region":"Europe","date":"2026-12-14","amount":5081.64,"status":"Delivered"},
+{"id":"NW-20492","customer":"Globex","region":"North America","date":"2026-12-13","amount":8463.81,"status":"Delivered"},
+{"id":"NW-20493","customer":"Initech","region":"Europe","date":"2026-12-13","amount":7799.8,"status":"In transit"},
+{"id":"NW-20494","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":791.14,"status":"Delivered"},
+{"id":"NW-20495","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":9762.69,"status":"Delivered"},
+{"id":"NW-20496","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-11","amount":9521.77,"status":"Delivered"},
+{"id":"NW-20497","customer":"Gringotts","region":"North America","date":"2026-12-11","amount":6724.33,"status":"Processing"},
+{"id":"NW-20498","customer":"Globex","region":"Middle East & Africa","date":"2026-12-10","amount":7403.44,"status":"Delayed"},
+{"id":"NW-20499","customer":"Pied Piper","region":"Asia Pacific","date":"2026-12-10","amount":1253.13,"status":"Delivered"},
+{"id":"NW-20500","customer":"Hooli","region":"Europe","date":"2026-12-09","amount":4544.82,"status":"Delivered"},
+{"id":"NW-20501","customer":"Wonka Sweets","region":"Asia Pacific","date":"2026-12-09","amount":9529.56,"status":"Delivered"},
+{"id":"NW-20502","customer":"Pied Piper","region":"Europe","date":"2026-12-08","amount":5063.9,"status":"Delivered"},
+{"id":"NW-20503","customer":"Globex","region":"Asia Pacific","date":"2026-12-08","amount":8276.86,"status":"Delayed"},
+{"id":"NW-20504","customer":"Soylent Co","region":"Middle East & Africa","date":"2026-12-07","amount":2093.52,"status":"Delivered"},
+{"id":"NW-20505","customer":"Wayne Foods","region":"Europe","date":"2026-12-07","amount":5368.83,"status":"In transit"},
+{"id":"NW-20506","customer":"Pied Piper","region":"Middle East & Africa","date":"2026-12-06","amount":9015.91,"status":"Delivered"},
+{"id":"NW-20507","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-06","amount":4880.39,"status":"In transit"},
+{"id":"NW-20508","customer":"Globex","region":"Asia Pacific","date":"2026-12-05","amount":8633.3,"status":"In transit"},
+{"id":"NW-20509","customer":"Gringotts","region":"Asia Pacific","date":"2026-12-05","amount":2483.53,"status":"Processing"}]};
+
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const usd0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const usd2=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const compact=n=>n>=1e6?'$'+(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':'$'+Math.round(n/1e3)+'k';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cur=DATA.period.current, prv=DATA.period.previous;
+$('#period').textContent='FY '+cur+' vs '+prv;
+
+/* KPIs */
+(function(){
+  const m=DATA.monthly,d=DATA.delivery;
+  const rev=sum(m,'revenue'),revP=sum(m,'revenue_prev'),ord=sum(m,'orders'),ordP=sum(m,'orders_prev');
+  const ot=d.current.on_time/d.current.delivered*100, otP=d.previous.on_time/d.previous.delivered*100;
+  const aov=rev/ord,aovP=revP/ordP;
+  const pct=(a,b)=>(a-b)/b*100;
+  const cards=[
+    {l:'Total revenue',v:usd0(rev),c:pct(rev,revP),p:usd0(revP)},
+    {l:'Total orders',v:ord.toLocaleString('en-US'),c:pct(ord,ordP),p:ordP.toLocaleString('en-US')},
+    {l:'On-time delivery',v:ot.toFixed(1)+'%',c:ot-otP,pp:true,p:otP.toFixed(1)+'%'},
+    {l:'Avg. order value',v:usd2(aov),c:pct(aov,aovP),p:usd2(aovP)}];
+  $('#kpis').innerHTML=cards.map(k=>{
+    const up=k.c>=0;
+    const txt=(up?'▲ ':'▼ ')+Math.abs(k.c).toFixed(1)+(k.pp?' pts':'%');
+    return `<article class="card kpi"><div class="lbl">${k.l}</div><div class="val">${k.v}</div>
+    <div class="sub"><span class="delta ${up?'up':'down'}" aria-label="${up?'Up':'Down'} ${Math.abs(k.c).toFixed(1)}${k.pp?' points':' percent'} versus ${prv}">${txt}</span><span>vs ${k.p} in ${prv}</span></div></article>`;}).join('');
+})();
+
+/* helpers */
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function tipFor(host){const t=document.createElement('div');t.className='tip';host.appendChild(t);
+  return {show(html,x,y){t.innerHTML=html;t.style.opacity=1;const w=t.offsetWidth,W=host.clientWidth;
+    t.style.left=Math.max(0,Math.min(W-w,x-w/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px';},hide(){t.style.opacity=0;}};}
+
+/* Trend */
+$('#legend').innerHTML=`<span><i></i>${cur}</span><span><i class="p"></i>${prv}</span>`;
+function drawTrend(){
+  const host=$('#trendChart');host.innerHTML='';
+  const W=Math.max(280,host.clientWidth),H=W<500?250:320,m={l:W<500?44:54,r:12,t:12,b:28};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Monthly revenue, ${cur} versus ${prv}`},host);
+  const M=DATA.monthly,max=Math.ceil(Math.max(...M.map(x=>x.revenue))/100000)*100000,min=0;
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=i=>m.l+iw*i/11,Y=v=>m.t+ih*(1-(v-min)/(max-min));
+  for(let v=0;v<=max;v+=100000){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#e2e8f0','stroke-width':1},svg);
+    el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},svg).textContent=v?compact(v):'$0';}
+  M.forEach((d,i)=>{if(W>=500||i%2===0)el('text',{x:X(i),y:H-8,'text-anchor':'middle'},svg).textContent=d.month;});
+  const pts=k=>M.map((d,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(d[k]).toFixed(1)}`).join('');
+  el('path',{d:pts('revenue_prev'),fill:'none',stroke:'#94a3b8','stroke-width':2,'stroke-dasharray':'5 4','stroke-linejoin':'round'},svg);
+  el('path',{d:pts('revenue')+`L${X(11)},${Y(0)}L${X(0)},${Y(0)}Z`,fill:'#2563eb','fill-opacity':.07},svg);
+  el('path',{d:pts('revenue'),fill:'none',stroke:'#2563eb','stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  M.forEach((d,i)=>{el('circle',{cx:X(i),cy:Y(d.revenue),r:3.5,fill:'#fff',stroke:'#2563eb','stroke-width':2},svg);});
+  const tip=tipFor(host),guide=el('line',{y1:m.t,y2:m.t+ih,stroke:'#cbd5e1','stroke-width':1,opacity:0},svg);
+  const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'},svg);
+  const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(11,Math.round((px-m.l)/iw*11))),d=M[i];
+    guide.setAttribute('x1',X(i));guide.setAttribute('x2',X(i));guide.setAttribute('opacity',1);
+    tip.show(`<b>${d.month}</b><br>${cur}: <b>${usd0(d.revenue)}</b><br>${prv}: <b>${usd0(d.revenue_prev)}</b>`,X(i)*r.width/W,Y(d.revenue)*r.height/H);};
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{tip.hide();guide.setAttribute('opacity',0);});
+}
+
+/* Regions */
+function drawRegions(){
+  const host=$('#regChart');host.innerHTML='';
+  const R=DATA.orders_by_region.slice().sort((a,b)=>b.orders-a.orders),tot=sum(R,'orders');
+  $('#regSub').textContent=tot.toLocaleString('en-US')+' orders across '+R.length+' regions';
+  const W=Math.max(260,host.clientWidth),narrow=W<420,rowH=narrow?58:52,lblW=narrow?0:130,vw=64;
+  const H=R.length*rowH+4;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Orders by region'},host);
+  const bw=W-lblW-vw,max=R[0].orders,tip=tipFor(host);
+  R.forEach((r,i)=>{
+    const y=i*rowH+(narrow?20:6),bh=narrow?18:28,w=Math.max(3,bw*r.orders/max);
+    if(narrow)el('text',{x:0,y:y-6,style:'fill:#334155;font-weight:600'},svg).textContent=r.region;
+    else el('text',{x:0,y:y+bh/2+4,style:'fill:#334155;font-weight:600'},svg).textContent=r.region.length>17?r.region.replace('Middle East & Africa','MEA'):r.region;
+    el('rect',{x:lblW,y,width:bw,height:bh,rx:6,fill:'#eef2f7'},svg);
+    const b=el('rect',{x:lblW,y,width:w,height:bh,rx:6,fill:i===0?'#1d4ed8':'#60a5fa',class:'bar',tabindex:0,'aria-label':`${r.region}: ${r.orders.toLocaleString('en-US')} orders`},svg);
+    el('text',{x:W,y:y+bh/2+4,'text-anchor':'end',style:'fill:#0f172a;font-weight:600'},svg).textContent=r.orders.toLocaleString('en-US');
+    const show=()=>{const rr=svg.getBoundingClientRect();tip.show(`<b>${esc(r.region)}</b><br>${r.orders.toLocaleString('en-US')} orders · ${(r.orders/tot*100).toFixed(1)}%`,(lblW+w/2)*rr.width/W,y*rr.height/H);};
+    b.addEventListener('pointerenter',show);b.addEventListener('focus',show);
+    b.addEventListener('pointerleave',tip.hide);b.addEventListener('blur',tip.hide);
+  });
+}
+
+/* Orders table */
+const cols=[{k:'id',l:'Order'},{k:'customer',l:'Customer'},{k:'region',l:'Region'},{k:'date',l:'Date'},{k:'amount',l:'Amount',num:1},{k:'status',l:'Status'}];
+let sortK='date',sortD=-1;
+const statuses=[...new Set(DATA.recent_orders.map(o=>o.status))];
+statuses.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;$('#statusFilter').appendChild(o);});
+$('#statusFilter').addEventListener('change',renderTable);
+function renderHead(){
+  $('#thead').innerHTML=cols.map(c=>{
+    const a=sortK===c.k?(sortD>0?'ascending':'descending'):null;
+    return `<th scope="col" class="${c.num?'num':''}" ${a?`aria-sort="${a}"`:''}><button type="button" data-k="${c.k}">${c.l}<span class="arrow" aria-hidden="true">${a?(sortD>0?'▲':'▼'):'↕'}</span></button></th>`;}).join('');
+  document.querySelectorAll('#thead button').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=1;}renderHead();renderTable();
+    const nb=document.querySelector(`#thead button[data-k="${k}"]`);if(nb)nb.focus();}));
+}
+function renderTable(){
+  const f=$('#statusFilter').value;
+  const rows=DATA.recent_orders.filter(o=>f==='All'||o.status===f).sort((a,b)=>{
+    const x=a[sortK],y=b[sortK];return (typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*sortD;});
+  $('#tbody').innerHTML=rows.map(o=>`<tr><td class="id">${esc(o.id)}</td><td>${esc(o.customer)}</td><td>${esc(o.region)}</td><td>${esc(o.date)}</td><td class="num">${usd2(o.amount)}</td><td><span class="badge b-${o.status.replace(/ /g,'-')}">${esc(o.status)}</span></td></tr>`).join('');
+  $('#count').textContent=`Showing ${rows.length} of ${DATA.recent_orders.length} orders`;
+}
+renderHead();renderTable();
+
+drawTrend();drawRegions();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawTrend();drawRegions();},80);});
+</script>
+</body>
+</html>

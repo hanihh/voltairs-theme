@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "opus",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t1-dashboard__opus__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 112.0,
+  "cost_usd": 0.5591516,
+  "num_turns": 12,
+  "duration_ms": 111302,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 18,
+   "cache_creation_input_tokens": 27022,
+   "cache_read_input_tokens": 308818,
+   "output_tokens": 14057,
+   "output_tokens_details": {
+    "thinking_tokens": 1234
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 27022,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 126,
+     "cache_read_input_tokens": 43685,
+     "cache_creation_input_tokens": 559,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 559
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 18,
+    "outputTokens": 14057,
+    "cacheReadInputTokens": 308818,
+    "cacheCreationInputTokens": 27022,
+    "webSearchRequests": 0,
+    "costUSD": 0.5591516,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1234,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 27022,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` with the data embedded and all four widgets, and its script passes a Node syntax check, but I couldn't open it in a browser to check console errors or the 1440px and 390px layouts because headless Chrome was blocked, and a leftover `template.html` (the deletion was blocked too) can be removed.",
+  "permission_denials": 4,
+  "tools": {
+   "Skill": 2,
+   "Read": 1,
+   "Write": 1,
+   "Bash": 6
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "dataviz"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 27670,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 7,
+  "axe_rules": [
+   "color-contrast"
+  ],
+  "mobile_scroll_width": 402,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 15,
+  "checks_total": 16,
+  "score": 0.938,
+  "success": false
+ }
+}

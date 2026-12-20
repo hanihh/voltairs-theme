@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "task": "t3-bugfix",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "high",
+  "rep": 1,
+  "id": "t3-bugfix__haiku__none__high__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 34.9,
+  "cost_usd": 0.00992873,
+  "num_turns": 12,
+  "duration_ms": 34157,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 17499,
+   "cache_read_input_tokens": 223333,
+   "output_tokens": 8388,
+   "output_tokens_details": {
+    "thinking_tokens": 2756
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 17499,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 413,
+     "cache_read_input_tokens": 34586,
+     "cache_creation_input_tokens": 1521,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1521
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 8388,
+    "cacheReadInputTokens": 223333,
+    "cacheCreationInputTokens": 17499,
+    "webSearchRequests": 0,
+    "costUSD": 0.00992873,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2756,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 17499,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I fixed all four bugs in `scheduler.py` and added regression tests, but I could not run `python3 -m pytest -q` because Bash was denied in this session.\n\n- **Back-to-back bookings:** `overlaps` used `<=`, so touching intervals counted as conflicts. It now uses `<`.\n- **Shared bookings list:** the default `bookings=[]` was one list shared by every calendar. The default is now `None`, and each calendar gets its own list. Passing a list still uses that list.\n- **Missing `until` occurrence:** `add_we",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 3,
+   "Edit": 7,
+   "Read": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

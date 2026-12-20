@@ -57,7 +57,10 @@ const near = (nums, target, relTol, absTol = 0) => nums.some(n => Math.abs(n - t
         const el = document.querySelector(`[data-widget="${w}"]`);
         if (!el) return false;
         const shapes = el.querySelectorAll('svg path, svg polyline, svg line, svg rect, svg circle').length;
-        return shapes >= 3 || el.querySelectorAll('canvas').length > 0 || el.querySelectorAll('div[style*="height"], div[style*="width"]').length >= 5;
+        // HTML bar charts: bars sized by inline width/height/transform/custom property, or elements with "bar" in the class.
+        const styled = [...el.querySelectorAll('[style]')].filter(e => /width|height|transform|scale|--/.test(e.getAttribute('style'))).length;
+        const barClass = el.querySelectorAll('[class*="bar"]').length;
+        return shapes >= 3 || el.querySelectorAll('canvas').length > 0 || styled >= 4 || barClass >= 4;
       }, w);
     }
 

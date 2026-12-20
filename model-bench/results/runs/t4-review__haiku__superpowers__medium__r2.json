@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t4-review__haiku__superpowers__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 17.9,
+  "cost_usd": 0.005834939999999999,
+  "num_turns": 6,
+  "duration_ms": 17128,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 12783,
+   "cache_read_input_tokens": 125484,
+   "output_tokens": 4045,
+   "output_tokens_details": {
+    "thinking_tokens": 787
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 12783,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 86,
+     "cache_read_input_tokens": 29981,
+     "cache_creation_input_tokens": 1566,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1566
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 4045,
+    "cacheReadInputTokens": 125484,
+    "cacheCreationInputTokens": 12783,
+    "webSearchRequests": 0,
+    "costUSD": 0.005834939999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 787,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 12783,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote 8 findings to `review.json`, covering the missing merchant check, the broken 30-day window, the over-refund race, retry double-refunds, the gateway-failure path and the non-integer fee; I could not validate the JSON because the shell was denied.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 8,
+  "precision": 1.0,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

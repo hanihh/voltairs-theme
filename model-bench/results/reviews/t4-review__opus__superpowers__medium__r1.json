@@ -1,0 +1,44 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Missing merchant ownership check in createRefund (IDOR)",
+    "explanation": "createRefund loads the order but never checks user.merchantId === order.merchantId, so any merchant can refund any other merchant's order by ID. Requirement: other merchants must get 404. Fix: after loading the order (inside the locked transaction), throw RefundError(404, 'order not found') when !order || order.merchantId !== user.merchantId, as listRefunds does."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed with wrong unit (ms divided by 86400)",
+    "explanation": "Date.now() - createdAt is in milliseconds, but it is divided by 86400 (seconds per day) instead of 86400000. ageDays is therefore 1000x too large and refunds are rejected after about 43 minutes instead of 30 days. Fix: divide by 24*60*60*1000."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Race condition: over-refund check not done under a transaction/row lock",
+    "explanation": "The order is read with findById and previous refunds are summed outside any transaction, then the insert happens later. Two concurrent requests for the same order can both pass the alreadyRefunded + amountCents <= totalCents check and together refund more than the order total. Fix: run the whole flow in db.transaction(async tx => ...), load the order with tx.orders.findByIdForUpdate(orderId), sum refunds and insert via tx, so concurrent requests are serialized by the row lock."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Retries are not idempotent: idempotency key uses Date.now() and requestId is never checked",
+    "explanation": "The gateway idempotencyKey is `${orderId}-${Date.now()}`, which is different on every retry, and the code never looks up an existing refund with the same requestId. A client retry after a timeout refunds the customer a second time and inserts a second row. Fix: require/validate requestId, look up an existing refund for (orderId, requestId) inside the transaction and return it if present, use a stable key derived from requestId (e.g. `refund-${orderId}-${requestId}`) for the gateway, and enforce a unique constraint on (orderId, requestId)."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and a 'succeeded' refund is recorded",
+    "explanation": "The catch block only logs a warning, then execution continues and inserts a refund with status 'succeeded' and gatewayRef null. The customer is not refunded, but the API returns success and the bogus row counts toward the refunded total, blocking legitimate refunds. Fix: rethrow (e.g. throw new RefundError(502, 'gateway refund failed')) and do not insert a succeeded refund (or record it as 'failed' and exclude failed rows from the sum)."
+  },
+  {
+    "line": 47,
+    "severity": "medium",
+    "title": "Fee and net amounts are floating point, not integer cents",
+    "explanation": "fee = amountCents * 0.029 produces a fractional value (e.g. 1000 -> 29.000000000000004, 1234 -> 35.786), so netCents and feeCents (line 67) are non-integers, violating the integer-cents requirement and causing rounding drift. Fix: feeCents = Math.round(amountCents * 29 / 1000) (or an explicit rounding rule), netCents = amountCents - feeCents, both integers."
+  },
+  {
+    "line": 22,
+    "severity": "low",
+    "title": "requestId is not validated",
+    "explanation": "requestId is destructured but never validated; a missing/empty requestId makes idempotent retry handling impossible and inserts rows with undefined requestId. Fix: reject with 400 when requestId is not a non-empty string."
+  }
+]

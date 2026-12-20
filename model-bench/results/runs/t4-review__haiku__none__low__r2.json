@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "low",
+  "rep": 2,
+  "id": "t4-review__haiku__none__low__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 11.9,
+  "cost_usd": 0.00368614,
+  "num_turns": 3,
+  "duration_ms": 11169,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 8820,
+   "cache_read_input_tokens": 66904,
+   "output_tokens": 2505,
+   "output_tokens_details": {
+    "thinking_tokens": 906
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8820,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 48,
+     "cache_read_input_tokens": 25100,
+     "cache_creation_input_tokens": 2431,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2431
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 2505,
+    "cacheReadInputTokens": 66904,
+    "cacheCreationInputTokens": 8820,
+    "webSearchRequests": 0,
+    "costUSD": 0.00368614,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 906,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 8820,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Wrote 9 findings to `review.json` (7 high, 1 medium, 1 low); `src/refunds.js` is unchanged.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 9,
+  "precision": 0.778,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

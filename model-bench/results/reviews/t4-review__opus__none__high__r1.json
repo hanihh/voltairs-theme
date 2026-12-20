@@ -1,0 +1,38 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Missing merchant ownership check (IDOR) in createRefund",
+    "explanation": "createRefund loads the order by id and never checks user.merchantId === order.merchantId, so any merchant can refund any other merchant's orders. The requirement says other merchants must get 404. Fix: after loading, throw RefundError(404, 'order not found') if !order || order.merchantId !== user.merchantId, as listRefunds already does."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed with wrong unit (ms divided by 86400)",
+    "explanation": "Date.now() - createdAt.getTime() is in milliseconds, but it is divided by 86400 (seconds per day) instead of 86_400_000 (ms per day). ageDays comes out 1000x too large, so refunds are rejected about 43 minutes after the order instead of after 30 days. Fix: divide by 24 * 60 * 60 * 1000."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Race condition lets concurrent refunds exceed order total",
+    "explanation": "The already-refunded sum is read and checked, then the gateway call and insert happen later, with no transaction or row lock. Two concurrent requests can both pass the check and together refund more than order.totalCents. Fix: do the check and the insert inside db.transaction(async tx => ...), lock the order with tx.orders.findByIdForUpdate(orderId), and read existing refunds and insert through tx. Alternatively reserve the amount (insert a pending refund) under the lock before calling the gateway, then finalize it."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Retries with the same requestId refund twice (non-deterministic idempotency key)",
+    "explanation": "The gateway idempotency key is `${orderId}-${Date.now()}`, which is different on every attempt, and the code never looks up an existing refund by requestId. A client retry after a timeout causes a second gateway refund and a second DB row. Fix: require and validate requestId, return the existing refund if one with the same (orderId/merchant, requestId) exists, enforce a unique constraint on requestId, and pass a deterministic idempotency key derived from requestId (e.g. `refund-${orderId}-${requestId}`) to the gateway."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and recorded as a successful refund",
+    "explanation": "If gateway.refund throws, the error is only logged, and execution falls through to insert a refund with status 'succeeded' and gatewayRef null. The API returns success even though no money moved, and the phantom refund counts toward the refunded total. Fix: on failure, rethrow a RefundError (e.g. 502) and do not insert a succeeded record. Record it as 'failed' if needed, or roll back the pending reservation."
+  },
+  {
+    "line": 47,
+    "severity": "medium",
+    "title": "Fee and net amounts are non-integer floats",
+    "explanation": "fee = amountCents * 0.029 gives fractional cents (e.g. 1000 -> 29.000000000000004, 333 -> 9.657), so netCents and feeCents become floats. This breaks the integer-cents requirement and adds floating-point error. Fix: compute feeCents = Math.round(amountCents * 29 / 1000), or use an explicit rounding policy in integer math, then netCents = amountCents - feeCents."
+  }
+]

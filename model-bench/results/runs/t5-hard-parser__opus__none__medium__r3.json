@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "task": "t5-hard-parser",
+  "model": "opus",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t5-hard-parser__opus__none__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 59.5,
+  "cost_usd": 0.2760664,
+  "num_turns": 5,
+  "duration_ms": 58713,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 14029,
+   "cache_read_input_tokens": 94012,
+   "output_tokens": 7250,
+   "output_tokens_details": {
+    "thinking_tokens": 2330
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 14029,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 78,
+     "cache_read_input_tokens": 29265,
+     "cache_creation_input_tokens": 2644,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2644
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 7250,
+    "cacheReadInputTokens": 94012,
+    "cacheCreationInputTokens": 14029,
+    "webSearchRequests": 0,
+    "costUSD": 0.2760664,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2330,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 14029,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented the parser and `to_number` in `edi.py` and added spec tests in `tests/test_spec.py`; all 24 tests pass, though where the spec was unclear (such as which error wins when several apply) I made my own choices.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 2,
+   "Write": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 18,
+  "hidden_total": 18,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

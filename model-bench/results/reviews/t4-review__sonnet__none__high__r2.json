@@ -1,0 +1,62 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Missing merchant ownership check in createRefund (IDOR)",
+    "explanation": "createRefund never compares user.merchantId with order.merchantId. Any merchant user can refund any other merchant's order. Add `if (!order || order.merchantId !== user.merchantId) throw new RefundError(404, 'order not found')` (404 for both cases, as listRefunds does), and do it on the locked order inside the transaction."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed with wrong time unit (seconds instead of days)",
+    "explanation": "Date.now() - createdAt.getTime() is in milliseconds but is divided by 86400 (seconds per day) instead of 86400000. 'ageDays' is therefore 1000x too large and orders older than ~43 minutes are rejected as outside the 30 day window. Divide by 24*60*60*1000 (or compare timestamps against a 30-day cutoff)."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Race condition: over-refund check not done under a row lock / transaction",
+    "explanation": "The order is read with findById and the previous refunds are summed outside any transaction and without a lock. Two concurrent requests both see the same alreadyRefunded total, both pass the check and both refund, so the sum can exceed order.totalCents. Wrap the logic in db.transaction(async tx => ...), load the order with tx.orders.findByIdForUpdate(orderId), and sum refunds / insert via tx so concurrent requests for the same order are serialized."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "No idempotency handling for retried requestId",
+    "explanation": "requestId is never validated and never looked up. A client retry after a timeout with the same requestId performs a second gateway refund and a second insert, refunding the customer twice. Require requestId, and inside the order lock look up an existing refund for (orderId, requestId); if one exists return it instead of calling the gateway again. Back this with a unique constraint on (orderId, requestId)."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every call",
+    "explanation": "The key `${orderId}-${Date.now()}` is different for each attempt, so it gives the gateway no protection against duplicates on retry (and timed-out-but-processed calls get refunded again). Derive the key from stable values, e.g. `${orderId}-${requestId}`."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and a 'succeeded' refund is recorded",
+    "explanation": "The catch block only logs a warning, then execution continues to insert a refund with gatewayRef=null and status 'succeeded' and returns it as success. This violates the requirement that a gateway failure must return an error and not record a successful refund. Rethrow as a RefundError (e.g. 502) and do not insert a succeeded record (optionally record a 'failed' status or nothing). Also consider that the gateway call occurs inside the DB transaction/lock, so handle the case of a gateway success followed by a DB insert failure (reconcile via the idempotency key)."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Non-integer fee and net amounts (floating-point money)",
+    "explanation": "fee = amountCents * 0.029 is generally fractional (e.g. 1001 * 0.029 = 29.029), so netCents and feeCents (computed as amountCents - netCents, which also suffers float error) are not integers, violating 'Money is integer cents everywhere'. Compute an integer fee with explicit rounding, e.g. `const feeCents = Math.round(amountCents * 29 / 1000)` (or integer arithmetic with a defined rounding rule) and `netCents = amountCents - feeCents`."
+  },
+  {
+    "line": 62,
+    "severity": "medium",
+    "title": "Refund insert not atomic with the limit check or gateway outcome",
+    "explanation": "The insert uses db.refunds directly rather than a transaction handle, so the sum check, gateway call and insert are three independent operations. Even with a lock the insert must use tx.refunds so it commits atomically with the check; otherwise a crash between gateway success and insert leaves an unrecorded refund that a retry would refund again."
+  },
+  {
+    "line": 27,
+    "severity": "low",
+    "title": "Mutates caller's input body and reason is not validated",
+    "explanation": "The handler mutates the request body object (body.reason = ...) instead of using a local variable, and the reason is otherwise unvalidated (type/length) and persisted as-is. Use `const finalReason = reason ?? 'unspecified'` and validate it is a string of bounded length. Also requestId is destructured without validating it is a non-empty string."
+  },
+  {
+    "line": 84,
+    "severity": "medium",
+    "title": "listRefunds sorts by createdAt that may be Date/undefined and mutates the result; ordering not guaranteed",
+    "explanation": "Sorting relies on `b.createdAt - a.createdAt`, which yields NaN if createdAt is missing or a non-coercible string, giving an undefined order, and sorts the array returned by the db in place. Prefer ordering in the query (ORDER BY created_at DESC) or copy and compare explicitly using getTime()/Date.parse, with a tiebreaker such as id."
+  }
+]

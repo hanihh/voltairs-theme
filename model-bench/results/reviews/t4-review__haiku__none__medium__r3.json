@@ -1,0 +1,62 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "No merchant ownership check in createRefund",
+    "explanation": "createRefund loads any order by id and never compares order.merchantId with user.merchantId, so a merchant can refund another merchant's orders. Requirement: other merchants must get 404. Fix: after findById, throw RefundError(404, 'order not found') when !order || order.merchantId !== user.merchantId, as listRefunds already does."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed in seconds, not days",
+    "explanation": "Date.now() - createdAt is in milliseconds, but it is divided by 86400 (seconds per day) instead of 86400000 (ms per day). The age is therefore 1000x too large, so the 30-day window closes after about 43 minutes. Fix: divide by 24 * 60 * 60 * 1000."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Check-then-act race allows over-refunding",
+    "explanation": "The sum of previous refunds is read and compared outside any transaction or row lock. Two concurrent requests can both see the same alreadyRefunded total and both pass the check, so the total can exceed order.totalCents. Requirement: must hold under concurrency. Fix: wrap the read, check, gateway call and insert in db.transaction(async (tx) => ...), take the lock with tx.orders.findByIdForUpdate(orderId), and read refunds through tx."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Retries with the same requestId are not deduplicated",
+    "explanation": "requestId is stored but never looked up. A client retry after a timeout creates a second refund; if room remains under the total it is recorded and sent to the gateway again. Requirement: a retry must never refund twice. Fix: inside the locked transaction, look up an existing refund for (orderId, requestId) and return it if found, before any gateway call. Also add a unique constraint on (orderId, requestId) as a backstop."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every attempt",
+    "explanation": "idempotencyKey uses Date.now(), so each retry produces a new key and the gateway can refund the same request twice. Fix: derive the key from the client's requestId (for example `refund:${orderId}:${requestId}`), which is stable across retries."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and recorded as a successful refund",
+    "explanation": "When gateway.refund throws, the error is only logged and execution continues. A refund row with status 'succeeded' and gatewayRef null is then inserted and returned as success. Requirement: on gateway failure the API must return an error and must not record a success. Fix: rethrow (or throw a RefundError with a 502/503 status) in the catch block so the insert never runs."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Fee and net amounts are fractional, not integer cents",
+    "explanation": "amountCents * 0.029 is a float, so netCents and feeCents are non-integers (for example 1000 * 0.029 = 29 but 333 * 0.029 = 9.657). Requirement: money is integer cents and feeCents/netCents must be integers. Fix: compute fee with integer rounding, for example const feeCents = Math.round(amountCents * 29 / 1000) (or a rate in basis points), set netCents = amountCents - feeCents, and use that feeCents in the insert."
+  },
+  {
+    "line": 62,
+    "severity": "medium",
+    "title": "Gateway refund and DB insert are not atomic",
+    "explanation": "The gateway refund happens outside any transaction, and the record is written afterwards. If the insert fails after the gateway succeeded, the customer is refunded with no record, and a retry will refund again. Fix: keep the gateway call and insert inside one transaction, with a stable idempotency key (requestId) so a retry after a partial failure is safe, and record a pending state before calling the gateway."
+  },
+  {
+    "line": 22,
+    "severity": "medium",
+    "title": "requestId is not validated",
+    "explanation": "requestId is never checked. If it is missing or empty, the retry protection described in the requirements cannot work, and the refund row gets a null requestId. Fix: reject requests without a non-empty string requestId with RefundError(400)."
+  },
+  {
+    "line": 28,
+    "severity": "low",
+    "title": "Caller's body object is mutated",
+    "explanation": "The function writes body.reason = 'unspecified' into the caller's object as a side effect. Callers that reuse or log the body will see changed data. Fix: use a local variable, for example const reason = body.reason ?? 'unspecified', and pass that to insert."
+  }
+]

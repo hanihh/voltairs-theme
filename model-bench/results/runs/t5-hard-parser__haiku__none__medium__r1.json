@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "task": "t5-hard-parser",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t5-hard-parser__haiku__none__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 85.0,
+  "cost_usd": 0.01873557,
+  "num_turns": 9,
+  "duration_ms": 84182,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 30046,
+   "cache_read_input_tokens": 205647,
+   "output_tokens": 21337,
+   "output_tokens_details": {
+    "thinking_tokens": 15014
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 30046,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 78,
+     "cache_read_input_tokens": 45699,
+     "cache_creation_input_tokens": 2296,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2296
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 21337,
+    "cacheReadInputTokens": 205647,
+    "cacheCreationInputTokens": 30046,
+    "webSearchRequests": 0,
+    "costUSD": 0.01873557,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 15014,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 30046,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented `edi.py` per `SPEC.md` and added `tests/test_spec.py`, but I could not run `python3 -m pytest -q`: the Bash tool was denied in this session, so the tests are checked only by hand.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 1,
+   "Read": 3,
+   "Glob": 1,
+   "Write": 2,
+   "Edit": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 18,
+  "hidden_total": 18,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

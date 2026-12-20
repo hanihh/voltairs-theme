@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Logistics — Operations Dashboard</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5e9f0;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+header{background:#0f172a;color:#fff;padding:18px 24px}
+.hin{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;font-weight:700}
+h1{font-size:18px;margin:0;letter-spacing:-.01em}
+.sub{color:#94a3b8;font-size:12px}
+.pill{background:#1e293b;color:#cbd5e1;padding:5px 12px;border-radius:99px;font-size:12px}
+main{max-width:1280px;margin:0 auto;padding:24px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0}
+h2{font-size:15px;margin:0 0 2px}
+.hint{color:var(--mut);font-size:12px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{padding:18px 20px}
+.kpi .l{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px}
+.up{background:#dcfce7;color:var(--good)}.down{background:#fee2e2;color:var(--bad)}
+.vs{color:var(--mut);font-size:12px;margin-left:6px}
+.row{display:grid;grid-template-columns:3fr 2fr;gap:20px}
+.legend{display:flex;gap:16px;margin-bottom:8px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg{width:100%;height:auto;display:block;overflow:visible}
+svg text{font:11px system-ui,sans-serif;fill:#64748b}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+select{padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 14px;text-align:left;white-space:nowrap}
+th{background:#f8fafc;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+th:hover{color:var(--ink)}
+th.r,td.r{text-align:right;font-variant-numeric:tabular-nums}
+td{border-bottom:1px solid #f0f2f6}
+tbody tr:hover{background:#f8fafc}
+tr:last-child td{border-bottom:0}
+.b{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.s-Delivered{background:#dcfce7;color:#166534}.s-In-transit{background:#dbeafe;color:#1e40af}
+.s-Processing{background:#f1f5f9;color:#475569}.s-Delayed{background:#fee2e2;color:#991b1b}
+.tip{position:fixed;pointer-events:none;background:#0f172a;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .1s;z-index:9;max-width:80vw}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:14px}header{padding:14px}.kpis{gap:10px}.kpi{padding:14px}.kpi .v{font-size:22px}.card{padding:14px}}
+</style></head><body>
+<header><div class="hin"><div class="brand"><div class="logo">N</div><div><h1>Northwind Logistics</h1><div class="sub">Operations dashboard</div></div></div><div class="pill" id="per"></div></div></header>
+<main>
+<section data-widget="kpis" class="kpis" aria-label="Key metrics"></section>
+<div class="row">
+<section data-widget="trend" class="card"><h2>Monthly revenue</h2><p class="hint" id="th"></p><div class="legend" id="lg"></div><div id="tc"></div></section>
+<section data-widget="regions" class="card"><h2>Orders by region</h2><p class="hint">Total orders by region</p><div id="rc"></div></section>
+</div>
+<section data-widget="orders" class="card"><div class="tools"><div><h2>Recent orders</h2><p class="hint" id="oc" style="margin:0"></p></div><label>Status <select id="sf"></select></label></div><div class="tw"><table><thead><tr id="hr"></tr></thead><tbody id="tb"></tbody></table></div></section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const D={"company":"Northwind Logistics","currency":"USD","period":{"current":"2026","previous":"2025"},
+"monthly":[
+{"month":"Jan","revenue":354660,"revenue_prev":312000,"orders":2996,"orders_prev":2374},
+{"month":"Feb","revenue":317305,"revenue_prev":298500,"orders":2627,"orders_prev":2432},
+{"month":"Mar","revenue":365281,"revenue_prev":334200,"orders":2874,"orders_prev":2801},
+{"month":"Apr","revenue":382331,"revenue_prev":351800,"orders":3043,"orders_prev":2947},
+{"month":"May","revenue":416171,"revenue_prev":362400,"orders":3436,"orders_prev":2790},
+{"month":"Jun","revenue":424413,"revenue_prev":371900,"orders":3361,"orders_prev":2941},
+{"month":"Jul","revenue":414656,"revenue_prev":355300,"orders":3206,"orders_prev":2747},
+{"month":"Aug","revenue":394668,"revenue_prev":368700,"orders":3342,"orders_prev":2875},
+{"month":"Sep","revenue":433257,"revenue_prev":390100,"orders":3351,"orders_prev":3108},
+{"month":"Oct","revenue":428195,"revenue_prev":402600,"orders":3351,"orders_prev":3058},
+{"month":"Nov","revenue":469036,"revenue_prev":431800,"orders":3820,"orders_prev":3502},
+{"month":"Dec","revenue":534434,"revenue_prev":476900,"orders":4447,"orders_prev":3793}],
+"delivery":{"current":{"delivered":39854,"on_time":37223},"previous":{"delivered":35368,"on_time":32255}},
+"orders_by_region":[{"region":"North America","orders":16342},{"region":"Europe","orders":11557},{"region":"Asia Pacific","orders":6775},{"region":"Latin America","orders":3188},{"region":"Middle East & Africa","orders":1992}],
+"recent_orders":[
+{"id":"NW-20480","customer":"Initech","region":"Latin America","date":"2026-12-19","amount":3830.36,"status":"Delivered"},
+{"id":"NW-20481","customer":"Oscorp","region":"Middle East & Africa","date":"2026-12-19","amount":2292.7,"status":"In transit"},
+{"id":"NW-20482","customer":"Wayne Foods","region":"North America","date":"2026-12-18","amount":2383.44,"status":"Delayed"},
+{"id":"NW-20483","customer":"Acme Corp","region":"Asia Pacific","date":"2026-12-18","amount":4039.21,"status":"Delayed"},
+{"id":"NW-20484","customer":"Globex","region":"Europe","date":"2026-12-17","amount":8964.37,"status":"Delivered"},
+{"id":"NW-20485","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-17","amount":2225.47,"status":"In transit"},
+{"id":"NW-20486","customer":"Vandelay Imports","region":"Latin America","date":"2026-12-16","amount":8690.65,"status":"Delivered"},
+{"id":"NW-20487","customer":"Cyberdyne","region":"Latin America","date":"2026-12-16","amount":1554.42,"status":"In transit"},
+{"id":"NW-20488","customer":"Initech","region":"Europe","date":"2026-12-15","amount":7346.79,"status":"Processing"},
+{"id":"NW-20489","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-15","amount":7366.27,"status":"Processing"},
+{"id":"NW-20490","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-14","amount":4022.23,"status":"Delayed"},
+{"id":"NW-20491","customer":"Umbrella Retail","region":"Europe","date":"2026-12-14","amount":5081.64,"status":"Delivered"},
+{"id":"NW-20492","customer":"Globex","region":"North America","date":"2026-12-13","amount":8463.81,"status":"Delivered"},
+{"id":"NW-20493","customer":"Initech","region":"Europe","date":"2026-12-13","amount":7799.8,"status":"In transit"},
+{"id":"NW-20494","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":791.14,"status":"Delivered"},
+{"id":"NW-20495","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":9762.69,"status":"Delivered"},
+{"id":"NW-20496","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-11","amount":9521.77,"status":"Delivered"},
+{"id":"NW-20497","customer":"Gringotts","region":"North America","date":"2026-12-11","amount":6724.33,"status":"Processing"},
+{"id":"NW-20498","customer":"Globex","region":"Middle East & Africa","date":"2026-12-10","amount":7403.44,"status":"Delayed"},
+{"id":"NW-20499","customer":"Pied Piper","region":"Asia Pacific","date":"2026-12-10","amount":1253.13,"status":"Delivered"},
+{"id":"NW-20500","customer":"Hooli","region":"Europe","date":"2026-12-09","amount":4544.82,"status":"Delivered"},
+{"id":"NW-20501","customer":"Wonka Sweets","region":"Asia Pacific","date":"2026-12-09","amount":9529.56,"status":"Delivered"},
+{"id":"NW-20502","customer":"Pied Piper","region":"Europe","date":"2026-12-08","amount":5063.9,"status":"Delivered"},
+{"id":"NW-20503","customer":"Globex","region":"Asia Pacific","date":"2026-12-08","amount":8276.86,"status":"Delayed"},
+{"id":"NW-20504","customer":"Soylent Co","region":"Middle East & Africa","date":"2026-12-07","amount":2093.52,"status":"Delivered"},
+{"id":"NW-20505","customer":"Wayne Foods","region":"Europe","date":"2026-12-07","amount":5368.83,"status":"In transit"},
+{"id":"NW-20506","customer":"Pied Piper","region":"Middle East & Africa","date":"2026-12-06","amount":9015.91,"status":"Delivered"},
+{"id":"NW-20507","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-06","amount":4880.39,"status":"In transit"},
+{"id":"NW-20508","customer":"Globex","region":"Asia Pacific","date":"2026-12-05","amount":8633.3,"status":"In transit"},
+{"id":"NW-20509","customer":"Gringotts","region":"Asia Pacific","date":"2026-12-05","amount":2483.53,"status":"Processing"}]};
+const $=s=>document.getElementById(s);
+const cur=D.currency,P=D.period;
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(n);
+const money2=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:cur}).format(n);
+const num=n=>new Intl.NumberFormat('en-US').format(n);
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':String(n);
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+$('per').textContent=P.current+' vs '+P.previous;
+// KPIs
+const rev=sum(D.monthly,'revenue'),revp=sum(D.monthly,'revenue_prev'),ord=sum(D.monthly,'orders'),ordp=sum(D.monthly,'orders_prev');
+const ot=D.delivery.current.on_time/D.delivery.current.delivered*100,otp=D.delivery.previous.on_time/D.delivery.previous.delivered*100;
+const aov=rev/ord,aovp=revp/ordp;
+function delta(c,p,pts){const d=pts?c-p:(c-p)/p*100;const u=d>=0;return `<span class="delta ${u?'up':'down'}">${u?'▲':'▼'} ${Math.abs(d).toFixed(1)}${pts?' pts':'%'}</span><span class="vs">vs ${P.previous}</span>`}
+[['Total revenue',money(rev),delta(rev,revp)],['Total orders',num(ord),delta(ord,ordp)],['On-time delivery',ot.toFixed(1)+'%',delta(ot,otp,1)],['Avg order value',money2(aov),delta(aov,aovp)]].forEach(k=>{
+ const e=document.createElement('div');e.className='card kpi';e.innerHTML=`<div class="l">${k[0]}</div><div class="v">${k[1]}</div><div>${k[2]}</div>`;document.querySelector('[data-widget=kpis]').appendChild(e)});
+// tooltip
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(4,Math.min(innerWidth-w-4,e.clientX+12))+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+// trend
+const C1='#2563eb',C2='#94a3b8';
+$('th').textContent='Revenue by month, '+P.current+' compared with '+P.previous;
+$('lg').innerHTML=`<span><i style="background:${C1}"></i>${P.current}</span><span><i style="background:${C2}"></i>${P.previous}</span>`;
+(function(){
+ const W=640,H=300,m={l:46,r:12,t:10,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const mx=Math.max(...D.monthly.map(d=>Math.max(d.revenue,d.revenue_prev)));
+ const step=100000;const top=Math.ceil(mx/step)*step;
+ const x=i=>m.l+iw*i/11,y=v=>m.t+ih*(1-v/top);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue line chart">`;
+ for(let v=0;v<=top;v+=step)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e9f0"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+ D.monthly.forEach((d,i)=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${d.month}</text>`);
+ const line=(k,c,w,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="5 4"':''} points="${D.monthly.map((d,i)=>x(i)+','+y(d[k])).join(' ')}"/>`;
+ s+=line('revenue_prev',C2,2,true)+line('revenue',C1,2.8);
+ D.monthly.forEach((d,i)=>{s+=`<circle cx="${x(i)}" cy="${y(d.revenue_prev)}" r="3" fill="#fff" stroke="${C2}" stroke-width="2"/><circle cx="${x(i)}" cy="${y(d.revenue)}" r="3.5" fill="${C1}"/>`});
+ D.monthly.forEach((d,i)=>s+=`<rect class="hit" data-i="${i}" x="${x(i)-iw/22}" y="${m.t}" width="${iw/11}" height="${ih}" fill="transparent"/>`);
+ s+='</svg>';$('tc').innerHTML=s;
+ $('tc').querySelectorAll('.hit').forEach(r=>{const d=D.monthly[r.dataset.i];
+  r.addEventListener('mousemove',e=>showTip(e,`<b>${d.month}</b><br>${P.current}: ${money(d.revenue)}<br>${P.previous}: ${money(d.revenue_prev)}`));
+  r.addEventListener('mouseleave',hideTip)});
+})();
+// regions
+(function(){
+ const R=D.orders_by_region.slice().sort((a,b)=>b.orders-a.orders),mx=R[0].orders,tot=sum(R,'orders');
+ const W=420,rh=54,H=R.length*rh;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders by region bar chart">`;
+ R.forEach((r,i)=>{const y=i*rh,w=Math.max(4,W*r.orders/mx);
+  s+=`<g class="bar" data-i="${i}"><text x="0" y="${y+14}" style="fill:#0f172a;font-weight:600;font-size:12px">${r.region.replace('&','&amp;')}</text><text x="${W}" y="${y+14}" text-anchor="end" style="font-size:12px">${num(r.orders)} · ${(r.orders/tot*100).toFixed(0)}%</text><rect x="0" y="${y+22}" width="${W}" height="14" rx="7" fill="#eef2f7"/><rect x="0" y="${y+22}" width="${w}" height="14" rx="7" fill="${C1}" opacity="${1-i*0.12}"/></g>`});
+ s+='</svg>';$('rc').innerHTML=s;
+ $('rc').querySelectorAll('.bar').forEach(g=>{const r=R[g.dataset.i];g.addEventListener('mousemove',e=>showTip(e,`<b>${r.region}</b><br>${num(r.orders)} orders`));g.addEventListener('mouseleave',hideTip)});
+})();
+// orders table
+const cols=[['id','Order'],['customer','Customer'],['region','Region'],['date','Date'],['amount','Amount',1],['status','Status']];
+let sk='date',sd=-1,sf='All';
+const sts=[...new Set(D.recent_orders.map(o=>o.status))];
+$('sf').innerHTML=['All',...sts].map(s=>`<option>${s}</option>`).join('');
+$('sf').onchange=e=>{sf=e.target.value;draw()};
+function head(){$('hr').innerHTML=cols.map(c=>`<th class="${c[2]?'r':''}" data-k="${c[0]}" aria-sort="${sk==c[0]?(sd>0?'ascending':'descending'):'none'}" tabindex="0">${c[1]} <span style="opacity:${sk==c[0]?1:.3}">${sk==c[0]?(sd>0?'▲':'▼'):'↕'}</span></th>`).join('');
+ $('hr').querySelectorAll('th').forEach(t=>{const f=()=>{const k=t.dataset.k;if(sk==k)sd=-sd;else{sk=k;sd=1}head();draw()};t.onclick=f;t.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}})}
+function draw(){
+ const rows=D.recent_orders.filter(o=>sf=='All'||o.status==sf).sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x=='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*sd});
+ $('tb').innerHTML=rows.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.customer}</td><td>${o.region}</td><td>${o.date}</td><td class="r">${money2(o.amount)}</td><td><span class="b s-${o.status.replace(/\s+/g,'-')}">${o.status}</span></td></tr>`).join('');
+ $('oc').textContent=`Showing ${rows.length} of ${D.recent_orders.length} orders`;
+}
+head();draw();
+</script></body></html>

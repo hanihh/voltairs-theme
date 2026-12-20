@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "low",
+  "rep": 1,
+  "id": "t4-review__haiku__none__low__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 14.0,
+  "cost_usd": 0.00388485,
+  "num_turns": 3,
+  "duration_ms": 13155,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 9114,
+   "cache_read_input_tokens": 66945,
+   "output_tokens": 2784,
+   "output_tokens_details": {
+    "thinking_tokens": 1068
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9114,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 67,
+     "cache_read_input_tokens": 25141,
+     "cache_creation_input_tokens": 2684,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2684
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 2784,
+    "cacheReadInputTokens": 66945,
+    "cacheCreationInputTokens": 9114,
+    "webSearchRequests": 0,
+    "costUSD": 0.00388485,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1068,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9114,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote nine findings to `review.json`, covering the merchant scope check, the 30-day window units, the concurrency race, non-integer fees, retry idempotency, and swallowed gateway failures.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 9,
+  "precision": 0.889,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "task": "t5-hard-parser",
+  "model": "opus",
+  "skill": "none",
+  "effort": "low",
+  "rep": 2,
+  "id": "t5-hard-parser__opus__none__low__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 49.9,
+  "cost_usd": 0.26506699999999994,
+  "num_turns": 6,
+  "duration_ms": 49083,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 13706,
+   "cache_read_input_tokens": 92635,
+   "output_tokens": 6843,
+   "output_tokens_details": {
+    "thinking_tokens": 492
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13706,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 59,
+     "cache_read_input_tokens": 28109,
+     "cache_creation_input_tokens": 3477,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3477
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 6843,
+    "cacheReadInputTokens": 92635,
+    "cacheCreationInputTokens": 13706,
+    "webSearchRequests": 0,
+    "costUSD": 0.26506699999999994,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 492,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 13706,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented the parser in `edi.py` and added tests for each error code in `tests/test_spec.py`; all 4 tests pass with `python3 -m pytest -q`.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 3,
+   "Write": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 18,
+  "hidden_total": 18,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

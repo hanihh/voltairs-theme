@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations overview · Northwind Logistics</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --line: #e4e7ec;
+    --line-strong: #d0d5dd;
+    --ink: #111827;
+    --ink-2: #344054;
+    --muted: #5d6676;
+    --accent: #2447c7;
+    --accent-soft: #e9eefc;
+    --prev: #98a1b0;
+    --pos: #137a45;
+    --pos-bg: #e6f4ec;
+    --neg: #b42318;
+    --neg-bg: #fdecea;
+    --warn: #8a5300;
+    --warn-bg: #fdf3e1;
+    --info: #1f4fb8;
+    --info-bg: #e8effc;
+    --neutral-bg: #eef0f3;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .04);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.5 var(--font);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #c9d5fb; color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .shell { max-width: 1320px; margin: 0 auto; padding: 0 32px 56px; }
+
+  /* Top bar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1320px; margin: 0 auto; padding: 14px 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; letter-spacing: -.01em; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--ink); display: grid; place-items: center; flex: none; }
+  .topbar-meta { margin-left: auto; color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 3px var(--pos-bg); }
+
+  /* Page header */
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 32px 0 20px; }
+  h1 { font-size: 24px; line-height: 1.25; font-weight: 680; letter-spacing: -.02em; margin: 0; }
+  .page-sub { margin: 4px 0 0; color: var(--muted); }
+  .period {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+  }
+  .period b { font-weight: 600; color: var(--ink); }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+  .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 18px 20px 0; }
+  h2 { font-size: 15px; line-height: 1.35; font-weight: 640; letter-spacing: -.005em; margin: 0; }
+  .panel-note { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .kpi { padding: 18px 20px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .kpi-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .kpi-value { font-size: 28px; line-height: 1.15; font-weight: 680; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .kpi-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .delta { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; font-size: 12.5px; padding: 1px 7px 1px 5px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .delta svg { width: 10px; height: 10px; }
+  .delta.up { color: var(--pos); background: var(--pos-bg); }
+  .delta.down { color: var(--neg); background: var(--neg-bg); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+
+  /* Trend */
+  .legend { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-2); }
+  .legend li { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .swatch.cur { background: var(--accent); }
+  .swatch.prev { background: repeating-linear-gradient(90deg, var(--prev) 0 4px, transparent 4px 6px); }
+  .chart-wrap { position: relative; padding: 12px 12px 12px 4px; }
+  .chart-wrap svg { display: block; width: 100%; overflow: visible; }
+  .axis-text { fill: var(--muted); font-size: 11.5px; font-family: var(--font); }
+  .tooltip {
+    position: absolute; top: 0; left: 0; pointer-events: none;
+    background: var(--ink); color: #fff; border-radius: 8px; padding: 8px 10px;
+    font-size: 12px; line-height: 1.45; min-width: 150px;
+    box-shadow: 0 6px 16px rgba(16, 24, 40, .18);
+    opacity: 0; transform: translateY(4px); transition: opacity .15s ease-out, transform .15s ease-out;
+    font-variant-numeric: tabular-nums;
+  }
+  .tooltip.show { opacity: 1; transform: none; }
+  .tooltip .t-title { font-weight: 600; margin-bottom: 4px; }
+  .tooltip .t-row { display: flex; justify-content: space-between; gap: 14px; }
+  .tooltip .t-row span:first-child { color: #c3c9d4; display: inline-flex; align-items: center; gap: 6px; }
+  .tooltip .t-key { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .tooltip .t-delta { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.14); color: #9fe3bd; }
+  .tooltip .t-delta.neg { color: #ffb3aa; }
+
+  /* Regions */
+  .regions-body { padding: 16px 20px 20px; }
+  .region-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .region-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+  .region-name { font-weight: 550; color: var(--ink-2); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .region-val { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13.5px; }
+  .region-val small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 6px; }
+  .bar-track { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: var(--neutral-bg); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--accent); transform-origin: left; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .regions-total { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .regions-total b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Orders */
+  .orders-tools { display: flex; align-items: center; gap: 10px; }
+  .orders-tools label { font-size: 13px; color: var(--muted); }
+  .select-wrap { position: relative; }
+  .select-wrap svg { position: absolute; right: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; pointer-events: none; color: var(--muted); }
+  select {
+    appearance: none; -webkit-appearance: none;
+    font: inherit; font-size: 13px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 7px 32px 7px 11px; min-height: 34px; cursor: pointer;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    transition: border-color .15s ease-out;
+  }
+  select:hover { border-color: #98a2b3; }
+  .table-wrap { padding: 12px 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--surface-2); padding: 0; white-space: nowrap; }
+  thead th:first-child, tbody td:first-child { padding-left: 20px; }
+  thead th:last-child, tbody td:last-child { padding-right: 20px; }
+  th button {
+    all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    padding: 9px 12px; width: 100%; color: inherit; letter-spacing: .01em;
+  }
+  thead th:first-child button { padding-left: 0; }
+  th button:hover { color: var(--ink); }
+  th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  th.num button { justify-content: flex-end; }
+  .sort-icon { width: 10px; height: 10px; opacity: .35; flex: none; }
+  th[aria-sort="ascending"] .sort-icon, th[aria-sort="descending"] .sort-icon { opacity: 1; color: var(--accent); }
+  th[aria-sort="ascending"] button, th[aria-sort="descending"] button { color: var(--ink); }
+  th[aria-sort="descending"] .sort-icon { transform: rotate(180deg); }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background-color .12s ease-out; }
+  tbody tr:hover { background: var(--surface-2); }
+  td.num, th.num { text-align: right; }
+  td.num { font-variant-numeric: tabular-nums; font-weight: 550; white-space: nowrap; }
+  .oid { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 550; white-space: nowrap; }
+  .cust { font-weight: 550; }
+  .sub { display: none; color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .muted { color: var(--muted); white-space: nowrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 9px 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-delivered { color: var(--pos); background: var(--pos-bg); }
+  .b-in-transit { color: var(--info); background: var(--info-bg); }
+  .b-processing { color: var(--warn); background: var(--warn-bg); }
+  .b-delayed { color: var(--neg); background: var(--neg-bg); }
+  .b-other { color: var(--ink-2); background: var(--neutral-bg); }
+  .table-foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .table-foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .empty { text-align: center; color: var(--muted); padding: 32px 12px !important; }
+
+  .page-foot { margin-top: 24px; color: var(--muted); font-size: 12px; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .col-region, .col-date { display: none; }
+    .sub { display: block; }
+  }
+  @media (max-width: 560px) {
+    .shell { padding: 0 16px 40px; }
+    .topbar-inner { padding: 12px 16px; }
+    .topbar-meta .long { display: none; }
+    .page-head { padding: 22px 0 16px; }
+    h1 { font-size: 21px; }
+    .kpis { gap: 10px; margin-bottom: 10px; }
+    .grid { gap: 10px; margin-bottom: 10px; }
+    .kpi { padding: 14px 14px; }
+    .kpi-value { font-size: 22px; }
+    .kpi-foot .vs { display: none; }
+    .panel-head { padding: 16px 16px 0; }
+    .regions-body { padding: 14px 16px 16px; }
+    thead th:first-child, tbody td:first-child { padding-left: 14px; }
+    thead th:last-child, tbody td:last-child { padding-right: 14px; }
+    th button { padding: 9px 8px; }
+    tbody td { padding: 10px 8px; }
+    table { font-size: 13px; }
+    .table-foot { padding: 12px 14px 14px; }
+    .orders-tools { width: 100%; }
+    .orders-tools .select-wrap { flex: 1; }
+    .orders-tools select { width: 100%; }
+  }
+  @media (max-width: 380px) {
+    .badge { padding: 2px 7px; }
+    .badge::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13V3l11 10V3"/></svg>
+      </span>
+      <span id="company">Northwind Logistics</span>
+    </div>
+    <div class="topbar-meta"><span class="live-dot" aria-hidden="true"></span><span><span class="long">Data as of </span><span id="asof"></span></span></div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="page-head">
+    <div>
+      <h1>Operations overview</h1>
+      <p class="page-sub">Revenue, fulfilment and order flow across all regions.</p>
+    </div>
+    <div class="period" id="period"></div>
+  </div>
+
+  <section class="kpis" data-widget="kpis" aria-label="Key metrics" id="kpis"></section>
+
+  <div class="grid">
+    <section class="panel" data-widget="trend" aria-labelledby="trend-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="trend-title">Monthly revenue</h2>
+          <p class="panel-note" id="trend-note"></p>
+        </div>
+        <ul class="legend" id="trend-legend"></ul>
+      </div>
+      <div class="chart-wrap" id="trend-chart">
+        <div class="tooltip" id="trend-tip" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-widget="regions" aria-labelledby="regions-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="regions-title">Orders by region</h2>
+          <p class="panel-note" id="regions-note"></p>
+        </div>
+      </div>
+      <div class="regions-body">
+        <ul class="region-list" id="region-list" role="img"></ul>
+        <div class="regions-total"><span>All regions</span><b id="regions-total"></b></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" data-widget="orders" aria-labelledby="orders-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="orders-title">Recent orders</h2>
+        <p class="panel-note">Click a column header to sort.</p>
+      </div>
+      <div class="orders-tools">
+        <label for="status-filter">Status</label>
+        <div class="select-wrap">
+          <select id="status-filter"></select>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="orders-table">
+        <thead>
+          <tr>
+            <th scope="col" data-key="id" aria-sort="none"><button type="button">Order<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+            <th scope="col" data-key="customer" aria-sort="none"><button type="button">Customer<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+            <th scope="col" data-key="region" class="col-region" aria-sort="none"><button type="button">Region<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+            <th scope="col" data-key="date" class="col-date" aria-sort="descending"><button type="button">Date<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+            <th scope="col" data-key="amount" class="num" aria-sort="none"><button type="button">Amount<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+            <th scope="col" data-key="status" aria-sort="none"><button type="button">Status<svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2 8.5 7.5h-7z" fill="currentColor"/></svg></button></th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+    <div class="table-foot"><span id="orders-count"></span><span id="orders-sum"></span></div>
+  </section>
+
+  <p class="page-foot">Figures in <span id="currency">USD</span>. On-time rate = on-time deliveries ÷ delivered orders.</p>
+</main>
+
+<script type="application/json" id="dashboard-data">
+{
+  "company": "Northwind Logistics",
+  "currency": "USD",
+  "period": { "current": "2026", "previous": "2025" },
+  "monthly": [
+    { "month": "Jan", "revenue": 354660, "revenue_prev": 312000, "orders": 2996, "orders_prev": 2374 },
+    { "month": "Feb", "revenue": 317305, "revenue_prev": 298500, "orders": 2627, "orders_prev": 2432 },
+    { "month": "Mar", "revenue": 365281, "revenue_prev": 334200, "orders": 2874, "orders_prev": 2801 },
+    { "month": "Apr", "revenue": 382331, "revenue_prev": 351800, "orders": 3043, "orders_prev": 2947 },
+    { "month": "May", "revenue": 416171, "revenue_prev": 362400, "orders": 3436, "orders_prev": 2790 },
+    { "month": "Jun", "revenue": 424413, "revenue_prev": 371900, "orders": 3361, "orders_prev": 2941 },
+    { "month": "Jul", "revenue": 414656, "revenue_prev": 355300, "orders": 3206, "orders_prev": 2747 },
+    { "month": "Aug", "revenue": 394668, "revenue_prev": 368700, "orders": 3342, "orders_prev": 2875 },
+    { "month": "Sep", "revenue": 433257, "revenue_prev": 390100, "orders": 3351, "orders_prev": 3108 },
+    { "month": "Oct", "revenue": 428195, "revenue_prev": 402600, "orders": 3351, "orders_prev": 3058 },
+    { "month": "Nov", "revenue": 469036, "revenue_prev": 431800, "orders": 3820, "orders_prev": 3502 },
+    { "month": "Dec", "revenue": 534434, "revenue_prev": 476900, "orders": 4447, "orders_prev": 3793 }
+  ],
+  "delivery": {
+    "current": { "delivered": 39854, "on_time": 37223 },
+    "previous": { "delivered": 35368, "on_time": 32255 }
+  },
+  "orders_by_region": [
+    { "region": "North America", "orders": 16342 },
+    { "region": "Europe", "orders": 11557 },
+    { "region": "Asia Pacific", "orders": 6775 },
+    { "region": "Latin America", "orders": 3188 },
+    { "region": "Middle East & Africa", "orders": 1992 }
+  ],
+  "recent_orders": [
+    { "id": "NW-20480", "customer": "Initech", "region": "Latin America", "date": "2026-12-19", "amount": 3830.36, "status": "Delivered" },
+    { "id": "NW-20481", "customer": "Oscorp", "region": "Middle East & Africa", "date": "2026-12-19", "amount": 2292.7, "status": "In transit" },
+    { "id": "NW-20482", "customer": "Wayne Foods", "region": "North America", "date": "2026-12-18", "amount": 2383.44, "status": "Delayed" },
+    { "id": "NW-20483", "customer": "Acme Corp", "region": "Asia Pacific", "date": "2026-12-18", "amount": 4039.21, "status": "Delayed" },
+    { "id": "NW-20484", "customer": "Globex", "region": "Europe", "date": "2026-12-17", "amount": 8964.37, "status": "Delivered" },
+    { "id": "NW-20485", "customer": "Tyrell Parts", "region": "Asia Pacific", "date": "2026-12-17", "amount": 2225.47, "status": "In transit" },
+    { "id": "NW-20486", "customer": "Vandelay Imports", "region": "Latin America", "date": "2026-12-16", "amount": 8690.65, "status": "Delivered" },
+    { "id": "NW-20487", "customer": "Cyberdyne", "region": "Latin America", "date": "2026-12-16", "amount": 1554.42, "status": "In transit" },
+    { "id": "NW-20488", "customer": "Initech", "region": "Europe", "date": "2026-12-15", "amount": 7346.79, "status": "Processing" },
+    { "id": "NW-20489", "customer": "Soylent Co", "region": "Asia Pacific", "date": "2026-12-15", "amount": 7366.27, "status": "Processing" },
+    { "id": "NW-20490", "customer": "Hooli", "region": "Middle East & Africa", "date": "2026-12-14", "amount": 4022.23, "status": "Delayed" },
+    { "id": "NW-20491", "customer": "Umbrella Retail", "region": "Europe", "date": "2026-12-14", "amount": 5081.64, "status": "Delivered" },
+    { "id": "NW-20492", "customer": "Globex", "region": "North America", "date": "2026-12-13", "amount": 8463.81, "status": "Delivered" },
+    { "id": "NW-20493", "customer": "Initech", "region": "Europe", "date": "2026-12-13", "amount": 7799.8, "status": "In transit" },
+    { "id": "NW-20494", "customer": "Hooli", "region": "Middle East & Africa", "date": "2026-12-12", "amount": 791.14, "status": "Delivered" },
+    { "id": "NW-20495", "customer": "Hooli", "region": "Middle East & Africa", "date": "2026-12-12", "amount": 9762.69, "status": "Delivered" },
+    { "id": "NW-20496", "customer": "Soylent Co", "region": "Asia Pacific", "date": "2026-12-11", "amount": 9521.77, "status": "Delivered" },
+    { "id": "NW-20497", "customer": "Gringotts", "region": "North America", "date": "2026-12-11", "amount": 6724.33, "status": "Processing" },
+    { "id": "NW-20498", "customer": "Globex", "region": "Middle East & Africa", "date": "2026-12-10", "amount": 7403.44, "status": "Delayed" },
+    { "id": "NW-20499", "customer": "Pied Piper", "region": "Asia Pacific", "date": "2026-12-10", "amount": 1253.13, "status": "Delivered" },
+    { "id": "NW-20500", "customer": "Hooli", "region": "Europe", "date": "2026-12-09", "amount": 4544.82, "status": "Delivered" },
+    { "id": "NW-20501", "customer": "Wonka Sweets", "region": "Asia Pacific", "date": "2026-12-09", "amount": 9529.56, "status": "Delivered" },
+    { "id": "NW-20502", "customer": "Pied Piper", "region": "Europe", "date": "2026-12-08", "amount": 5063.9, "status": "Delivered" },
+    { "id": "NW-20503", "customer": "Globex", "region": "Asia Pacific", "date": "2026-12-08", "amount": 8276.86, "status": "Delayed" },
+    { "id": "NW-20504", "customer": "Soylent Co", "region": "Middle East & Africa", "date": "2026-12-07", "amount": 2093.52, "status": "Delivered" },
+    { "id": "NW-20505", "customer": "Wayne Foods", "region": "Europe", "date": "2026-12-07", "amount": 5368.83, "status": "In transit" },
+    { "id": "NW-20506", "customer": "Pied Piper", "region": "Middle East & Africa", "date": "2026-12-06", "amount": 9015.91, "status": "Delivered" },
+    { "id": "NW-20507", "customer": "Tyrell Parts", "region": "Asia Pacific", "date": "2026-12-06", "amount": 4880.39, "status": "In transit" },
+    { "id": "NW-20508", "customer": "Globex", "region": "Asia Pacific", "date": "2026-12-05", "amount": 8633.3, "status": "In transit" },
+    { "id": "NW-20509", "customer": "Gringotts", "region": "Asia Pacific", "date": "2026-12-05", "amount": 2483.53, "status": "Processing" }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dashboard-data").textContent);
+  var CUR = D.period.current, PREV = D.period.previous;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  var fmtInt = new Intl.NumberFormat("en-US");
+  var fmtMoney0 = new Intl.NumberFormat("en-US", { style: "currency", currency: D.currency, maximumFractionDigits: 0 });
+  var fmtMoney2 = new Intl.NumberFormat("en-US", { style: "currency", currency: D.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function compactMoney(v) {
+    if (Math.abs(v) >= 1e6) return "$" + (v / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M";
+    if (Math.abs(v) >= 1e3) return "$" + Math.round(v / 1e3) + "k";
+    return "$" + Math.round(v);
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(iso, withYear) {
+    var p = iso.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var o = { month: "short", day: "numeric", timeZone: "UTC" };
+    if (withYear) o.year = "numeric";
+    return d.toLocaleDateString("en-US", o);
+  }
+  function el(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  /* ---------- Header ---------- */
+  document.getElementById("company").textContent = D.company;
+  document.title = "Operations overview · " + D.company;
+  document.getElementById("currency").textContent = D.currency;
+  var latest = D.recent_orders.reduce(function (m, o) { return o.date > m ? o.date : m; }, "");
+  document.getElementById("asof").textContent = latest ? fmtDate(latest, true) : "—";
+  document.getElementById("period").innerHTML = "<b>FY " + esc(CUR) + "</b><span>compared with FY " + esc(PREV) + "</span>";
+
+  /* ---------- KPIs ---------- */
+  var sum = function (k) { return D.monthly.reduce(function (s, m) { return s + (+m[k] || 0); }, 0); };
+  var rev = sum("revenue"), revP = sum("revenue_prev");
+  var ord = sum("orders"), ordP = sum("orders_prev");
+  var otd = D.delivery.current.delivered ? D.delivery.current.on_time / D.delivery.current.delivered * 100 : 0;
+  var otdP = D.delivery.previous.delivered ? D.delivery.previous.on_time / D.delivery.previous.delivered * 100 : 0;
+  var aov = ord ? rev / ord : 0, aovP = ordP ? revP / ordP : 0;
+
+  function pct(a, b) { return b ? (a - b) / b * 100 : 0; }
+  var arrowUp = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5 9 7H1z" fill="currentColor"/></svg>';
+  var arrowDown = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8.5 1 3h8z" fill="currentColor"/></svg>';
+
+  var kpis = [
+    { label: "Total revenue", value: fmtMoney0.format(rev), prev: fmtMoney0.format(revP), d: pct(rev, revP), unit: "%" },
+    { label: "Total orders", value: fmtInt.format(ord), prev: fmtInt.format(ordP), d: pct(ord, ordP), unit: "%" },
+    { label: "On-time delivery", value: otd.toFixed(1) + "%", prev: otdP.toFixed(1) + "%", d: otd - otdP, unit: " pts" },
+    { label: "Average order value", value: fmtMoney2.format(aov), prev: fmtMoney2.format(aovP), d: pct(aov, aovP), unit: "%" }
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(function (k) {
+    var up = k.d >= 0;
+    var sign = up ? "+" : "\u2212";
+    var deltaText = sign + Math.abs(k.d).toFixed(1) + k.unit;
+    return '<article class="panel kpi">' +
+      '<span class="kpi-label">' + esc(k.label) + '</span>' +
+      '<span class="kpi-value">' + esc(k.value) + '</span>' +
+      '<span class="kpi-foot">' +
+        '<span class="delta ' + (up ? "up" : "down") + '" aria-label="' + (up ? "Up " : "Down ") + esc(deltaText.replace(/^[+\u2212]/, "")) + ' vs ' + esc(PREV) + '">' + (up ? arrowUp : arrowDown) + esc(deltaText) + '</span>' +
+        '<span>vs <span class="vs">' + esc(k.prev) + ' in </span>' + esc(PREV) + '</span>' +
+      '</span>' +
+    '</article>';
+  }).join("");
+
+  /* ---------- Trend chart ---------- */
+  var trendWrap = document.getElementById("trend-chart");
+  var tip = document.getElementById("trend-tip");
+  document.getElementById("trend-legend").innerHTML =
+    '<li><span class="swatch cur"></span>' + esc(CUR) + '</li><li><span class="swatch prev"></span>' + esc(PREV) + '</li>';
+  var peak = D.monthly.reduce(function (a, m) { return m.revenue > a.revenue ? m : a; }, D.monthly[0]);
+  document.getElementById("trend-note").textContent =
+    "Peak " + peak.month + " " + compactMoney(peak.revenue) + " · " + (rev >= revP ? "+" : "\u2212") + Math.abs(pct(rev, revP)).toFixed(1) + "% year over year";
+
+  function niceTicks(max, count) {
+    var raw = max / count;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var steps = [1, 2, 2.5, 5, 10];
+    var step = mag;
+    for (var i = 0; i < steps.length; i++) { if (steps[i] * mag >= raw) { step = steps[i] * mag; break; } }
+    var top = Math.ceil(max / step) * step, ticks = [];
+    for (var v = 0; v <= top + 1e-9; v += step) ticks.push(v);
+    return ticks;
+  }
+
+  var svg, points = [];
+  function drawTrend() {
+    var W = Math.max(trendWrap.clientWidth - 16, 260);
+    var narrow = W < 480;
+    var H = narrow ? 220 : 290;
+    var m = { t: 10, r: narrow ? 8 : 14, b: 26, l: 46 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var vals = [];
+    D.monthly.forEach(function (d) { vals.push(d.revenue, d.revenue_prev); });
+    var ticks = niceTicks(Math.max.apply(null, vals) || 1, narrow ? 4 : 5);
+    var yMax = ticks[ticks.length - 1];
+    var n = D.monthly.length;
+    var x = function (i) { return m.l + (n > 1 ? i * iw / (n - 1) : iw / 2); };
+    var y = function (v) { return m.t + ih - v / yMax * ih; };
+
+    if (svg) svg.remove();
+    svg = el("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img",
+      "aria-label": "Monthly revenue " + CUR + " versus " + PREV + ". " + CUR + " total " + fmtMoney0.format(rev) + ", " + PREV + " total " + fmtMoney0.format(revP) + "." });
+
+    var defs = el("defs", {});
+    var grad = el("linearGradient", { id: "areaGrad", x1: 0, y1: 0, x2: 0, y2: 1 });
+    grad.appendChild(el("stop", { offset: "0%", "stop-color": "#2447c7", "stop-opacity": ".16" }));
+    grad.appendChild(el("stop", { offset: "100%", "stop-color": "#2447c7", "stop-opacity": "0" }));
+    defs.appendChild(grad); svg.appendChild(defs);
+
+    ticks.forEach(function (t) {
+      svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "#d0d5dd" : "#eceef2", "stroke-width": 1 }));
+      var lab = el("text", { x: m.l - 10, y: y(t) + 4, "text-anchor": "end", "class": "axis-text" });
+      lab.textContent = t === 0 ? "$0" : compactMoney(t);
+      svg.appendChild(lab);
+    });
+    D.monthly.forEach(function (d, i) {
+      if (narrow && i % 2 === 1) return;
+      var lab = el("text", { x: x(i), y: H - 6, "text-anchor": i === 0 ? "start" : (i === n - 1 ? "end" : "middle"), "class": "axis-text" });
+      lab.textContent = d.month;
+      svg.appendChild(lab);
+    });
+
+    function path(key) { return D.monthly.map(function (d, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(d[key]).toFixed(1); }).join(""); }
+    var area = path("revenue") + "L" + x(n - 1).toFixed(1) + " " + y(0) + "L" + x(0).toFixed(1) + " " + y(0) + "Z";
+    svg.appendChild(el("path", { d: area, fill: "url(#areaGrad)" }));
+    svg.appendChild(el("path", { d: path("revenue_prev"), fill: "none", stroke: "#98a1b0", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    svg.appendChild(el("path", { d: path("revenue"), fill: "none", stroke: "#2447c7", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+    var guide = el("line", { y1: m.t, y2: m.t + ih, stroke: "#98a2b3", "stroke-width": 1, opacity: 0 });
+    var dotP = el("circle", { r: 4, fill: "#fff", stroke: "#98a1b0", "stroke-width": 2, opacity: 0 });
+    var dotC = el("circle", { r: 4.5, fill: "#2447c7", stroke: "#fff", "stroke-width": 2, opacity: 0 });
+    var endDot = el("circle", { cx: x(n - 1), cy: y(D.monthly[n - 1].revenue), r: 4, fill: "#2447c7", stroke: "#fff", "stroke-width": 2 });
+    svg.appendChild(guide); svg.appendChild(dotP); svg.appendChild(dotC); svg.appendChild(endDot);
+
+    var hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", style: "cursor:crosshair" });
+    svg.appendChild(hit);
+
+    function show(i) {
+      var d = D.monthly[i];
+      var cx = x(i);
+      guide.setAttribute("x1", cx); guide.setAttribute("x2", cx); guide.setAttribute("opacity", 1);
+      dotC.setAttribute("cx", cx); dotC.setAttribute("cy", y(d.revenue)); dotC.setAttribute("opacity", 1);
+      dotP.setAttribute("cx", cx); dotP.setAttribute("cy", y(d.revenue_prev)); dotP.setAttribute("opacity", 1);
+      endDot.setAttribute("opacity", i === n - 1 ? 0 : 1);
+      var ch = pct(d.revenue, d.revenue_prev);
+      tip.innerHTML = '<div class="t-title">' + esc(d.month) + '</div>' +
+        '<div class="t-row"><span><i class="t-key" style="background:#6f8cf0"></i>' + esc(CUR) + '</span><span>' + fmtMoney0.format(d.revenue) + '</span></div>' +
+        '<div class="t-row"><span><i class="t-key" style="background:#98a1b0"></i>' + esc(PREV) + '</span><span>' + fmtMoney0.format(d.revenue_prev) + '</span></div>' +
+        '<div class="t-delta' + (ch < 0 ? " neg" : "") + '">' + (ch >= 0 ? "+" : "\u2212") + Math.abs(ch).toFixed(1) + '% year over year</div>';
+      tip.classList.add("show");
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var px = cx + 4 + 14; // svg offset within wrap (padding-left 4)
+      if (px + tw > trendWrap.clientWidth - 4) px = cx + 4 - 14 - tw;
+      if (px < 4) px = 4;
+      var py = Math.max(8, Math.min(y(Math.max(d.revenue, d.revenue_prev)) + 12 - th / 2, H - th));
+      tip.style.left = px + "px"; tip.style.top = (py + 12) + "px";
+    }
+    function hide() {
+      guide.setAttribute("opacity", 0); dotC.setAttribute("opacity", 0); dotP.setAttribute("opacity", 0);
+      endDot.setAttribute("opacity", 1);
+      tip.classList.remove("show");
+    }
+    function idxFromEvent(ev) {
+      var r = svg.getBoundingClientRect();
+      var px = (ev.clientX - r.left) * (W / r.width);
+      return Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (iw / (n - 1 || 1)))));
+    }
+    hit.addEventListener("pointermove", function (ev) { show(idxFromEvent(ev)); });
+    hit.addEventListener("pointerdown", function (ev) { show(idxFromEvent(ev)); });
+    hit.addEventListener("pointerleave", hide);
+    trendWrap.insertBefore(svg, tip);
+  }
+  drawTrend();
+  var lastW = trendWrap.clientWidth, rT;
+  window.addEventListener("resize", function () {
+    clearTimeout(rT);
+    rT = setTimeout(function () { if (trendWrap.clientWidth !== lastW) { lastW = trendWrap.clientWidth; drawTrend(); } }, 80);
+  });
+
+  /* ---------- Regions ---------- */
+  var regions = D.orders_by_region.slice().sort(function (a, b) { return b.orders - a.orders; });
+  var rTotal = regions.reduce(function (s, r) { return s + r.orders; }, 0);
+  var rMax = regions.length ? regions[0].orders : 1;
+  var list = document.getElementById("region-list");
+  list.setAttribute("aria-label", "Orders by region: " + regions.map(function (r) { return r.region + " " + fmtInt.format(r.orders); }).join(", "));
+  list.innerHTML = regions.map(function (r, i) {
+    var share = rTotal ? r.orders / rTotal * 100 : 0;
+    return '<li class="region-row">' +
+      '<span class="region-name" title="' + esc(r.region) + '">' + esc(r.region) + '</span>' +
+      '<span class="region-val">' + fmtInt.format(r.orders) + '<small>' + share.toFixed(1) + '%</small></span>' +
+      '<span class="bar-track"><span class="bar-fill" style="display:block;transform:scaleX(0);' + (i === 0 ? "" : "opacity:" + (0.92 - i * 0.12).toFixed(2)) + '" data-w="' + (r.orders / rMax).toFixed(4) + '"></span></span>' +
+    '</li>';
+  }).join("");
+  document.getElementById("regions-total").textContent = fmtInt.format(rTotal) + " orders";
+  document.getElementById("regions-note").textContent = "Share of " + CUR + " orders, ranked";
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      list.querySelectorAll(".bar-fill").forEach(function (b) { b.style.transform = "scaleX(" + b.getAttribute("data-w") + ")"; });
+    });
+  });
+
+  /* ---------- Orders table ---------- */
+  var orders = D.recent_orders.slice();
+  var statusOrder = ["Processing", "In transit", "Delayed", "Delivered"];
+  var statuses = [];
+  orders.forEach(function (o) { if (statuses.indexOf(o.status) < 0) statuses.push(o.status); });
+  statuses.sort(function (a, b) {
+    var ia = statusOrder.indexOf(a), ib = statusOrder.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  var filter = document.getElementById("status-filter");
+  filter.innerHTML = '<option value="All">All (' + orders.length + ')</option>' + statuses.map(function (s) {
+    var c = orders.filter(function (o) { return o.status === s; }).length;
+    return '<option value="' + esc(s) + '">' + esc(s) + ' (' + c + ')</option>';
+  }).join("");
+
+  var sortKey = "date", sortDir = -1;
+  var tbody = document.getElementById("orders-body");
+  var ths = document.querySelectorAll("#orders-table thead th");
+
+  function badgeClass(s) {
+    var k = s.toLowerCase().replace(/\s+/g, "-");
+    return ["delivered", "in-transit", "processing", "delayed"].indexOf(k) >= 0 ? "b-" + k : "b-other";
+  }
+  function cmp(a, b) {
+    var va = a[sortKey], vb = b[sortKey], r;
+    if (sortKey === "amount") r = va - vb;
+    else if (sortKey === "status") {
+      r = statuses.indexOf(va) - statuses.indexOf(vb);
+    } else r = String(va).localeCompare(String(vb), "en", { numeric: true });
+    if (r === 0) r = String(a.id).localeCompare(String(b.id), "en", { numeric: true }) * (sortKey === "date" ? 1 : 1);
+    return r * sortDir;
+  }
+  function renderTable() {
+    var f = filter.value;
+    var rows = orders.filter(function (o) { return f === "All" || o.status === f; }).sort(cmp);
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td class="empty" colspan="6">No orders with this status. Choose “All” to see every order.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map(function (o) {
+        return '<tr>' +
+          '<td><span class="oid">' + esc(o.id) + '</span></td>' +
+          '<td><div class="cust">' + esc(o.customer) + '</div><div class="sub">' + esc(fmtDate(o.date)) + ' · ' + esc(o.region) + '</div></td>' +
+          '<td class="col-region muted">' + esc(o.region) + '</td>' +
+          '<td class="col-date muted"><time datetime="' + esc(o.date) + '">' + esc(fmtDate(o.date, true)) + '</time></td>' +
+          '<td class="num">' + fmtMoney2.format(o.amount) + '</td>' +
+          '<td><span class="badge ' + badgeClass(o.status) + '">' + esc(o.status) + '</span></td>' +
+        '</tr>';
+      }).join("");
+    }
+    var total = rows.reduce(function (s, o) { return s + o.amount; }, 0);
+    document.getElementById("orders-count").innerHTML = "Showing <b>" + rows.length + "</b> of " + orders.length + " orders";
+    document.getElementById("orders-sum").innerHTML = "Total <b>" + fmtMoney2.format(total) + "</b>";
+    ths.forEach(function (th) {
+      th.setAttribute("aria-sort", th.getAttribute("data-key") === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none");
+    });
+  }
+  ths.forEach(function (th) {
+    th.querySelector("button").addEventListener("click", function () {
+      var k = th.getAttribute("data-key");
+      if (k === sortKey) sortDir = -sortDir;
+      else { sortKey = k; sortDir = (k === "date" || k === "amount") ? -1 : 1; }
+      renderTable();
+    });
+  });
+  filter.addEventListener("change", renderTable);
+  renderTable();
+})();
+</script>
+</body>
+</html>

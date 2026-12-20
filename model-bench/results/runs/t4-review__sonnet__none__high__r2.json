@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "high",
+  "rep": 2,
+  "id": "t4-review__sonnet__none__high__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 22.1,
+  "cost_usd": 0.0629673,
+  "num_turns": 4,
+  "duration_ms": 21339,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 8336,
+   "cache_read_input_tokens": 64313,
+   "output_tokens": 2318,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 8336,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 116,
+     "cache_read_input_tokens": 24131,
+     "cache_creation_input_tokens": 2114,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2114
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 2318,
+    "cacheReadInputTokens": 64313,
+    "cacheCreationInputTokens": 8336,
+    "webSearchRequests": 0,
+    "costUSD": 0.0629673,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 8336,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I reviewed `src/refunds.js` against `PR.md` and wrote 10 findings to `review.json`. Eight are high or medium severity and cover the missing merchant check, the wrong 30-day window math, the concurrency race, no `requestId` idempotency, gateway failures recorded as succeeded, and non-integer fee and net amounts.",
+  "permission_denials": 0,
+  "tools": {
+   "Read": 2,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 10,
+  "precision": 0.8,
+  "decoy_hits": [
+   "D2"
+  ],
+  "score": 1.0,
+  "success": false
+ }
+}

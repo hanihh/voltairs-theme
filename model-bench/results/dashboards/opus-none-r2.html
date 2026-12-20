@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Logistics · Operations Dashboard</title>
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --surface:#ffffff;
+    --border:#e3e7ee;
+    --border-soft:#eef1f5;
+    --text:#0f172a;
+    --text-2:#334155;
+    --muted:#64748b;
+    --faint:#94a3b8;
+    --primary:#2563eb;
+    --primary-soft:#dbe6fd;
+    --prev:#a3adbd;
+    --good:#047857;
+    --good-bg:#e6f6ef;
+    --bad:#b42318;
+    --bad-bg:#fdecea;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.04);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .num{font-variant-numeric:tabular-nums}
+  .wrap{max-width:1320px;margin:0 auto;padding:28px 32px 56px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1e40af);display:grid;place-items:center;flex:none;box-shadow:0 2px 6px rgba(37,99,235,.3)}
+  .brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;color:var(--text-2);font-weight:500;white-space:nowrap}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  .span-12{grid-column:span 12}
+  .span-8{grid-column:span 8}
+  .span-4{grid-column:span 4}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;min-width:0}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+  .card-head h2{margin:0;font-size:15px;font-weight:650;letter-spacing:-.005em}
+  .card-head .sub{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .kpi{display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+  .kpi-label{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .kpi-value{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+  .kpi-delta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-weight:650;font-size:12px}
+  .chip.up{color:var(--good);background:var(--good-bg)}
+  .chip.down{color:var(--bad);background:var(--bad-bg)}
+  .chip svg{width:9px;height:9px}
+  .kpi-foot{margin-top:auto;padding-top:10px}
+  .spark{display:block;width:100%;height:36px}
+  .meter{height:8px;border-radius:999px;background:var(--border-soft);overflow:hidden;margin-top:8px}
+  .meter > span{display:block;height:100%;border-radius:999px;background:var(--primary)}
+  .meter-cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+
+  /* Legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--text-2)}
+  .legend-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .legend-item b{font-weight:650;color:var(--text)}
+  .sw{display:inline-block;width:18px;height:0;border-top:3px solid var(--primary);border-radius:2px}
+  .sw.prev{border-top:2px dashed var(--prev)}
+
+  /* Charts */
+  .chart{position:relative;width:100%;min-width:0}
+  .chart svg{display:block;overflow:visible}
+  .axis text{fill:var(--muted);font-size:11.5px}
+  .gridline{stroke:var(--border-soft);stroke-width:1}
+  .tooltip{position:absolute;top:0;pointer-events:none;background:#0f172a;color:#fff;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;box-shadow:0 8px 24px rgba(15,23,42,.22);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+  .tooltip.show{opacity:1}
+  .tooltip .tt-title{font-weight:650;margin-bottom:4px}
+  .tooltip .tt-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .tooltip .tt-row span:first-child{display:inline-flex;align-items:center;gap:6px;color:#cbd5e1}
+  .tooltip .tt-k{width:8px;height:8px;border-radius:50%}
+  .tooltip .tt-delta{margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.14);color:#86efac;font-weight:600}
+  .tooltip .tt-delta.neg{color:#fca5a5}
+
+  .bar-row{cursor:default}
+  .bar-row:hover .bar{fill:#1d4ed8}
+
+  /* Table */
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .toolbar label{font-size:12.5px;color:var(--muted);font-weight:500}
+  .select{position:relative}
+  .select select{
+    appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;color:var(--text);
+    background:var(--surface);border:1px solid var(--border);border-radius:9px;
+    padding:7px 34px 7px 12px;cursor:pointer;min-width:150px;
+  }
+  .select select:hover{border-color:#cbd3df}
+  .select select:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+  .select::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -22px;width:calc(100% + 44px);padding:0 22px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);padding:0;white-space:nowrap;background:var(--surface)}
+  thead th.right{text-align:right}
+  th button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:10px 12px;cursor:pointer;border-radius:6px;width:100%}
+  th.right button{justify-content:flex-end}
+  th button:hover{color:var(--text)}
+  th button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+  th[aria-sort="ascending"] button, th[aria-sort="descending"] button{color:var(--text)}
+  .sort-ind{display:inline-flex;flex-direction:column;gap:2px;opacity:.45}
+  .sort-ind i{display:block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+  .sort-ind i.u{border-bottom:4px solid currentColor}
+  .sort-ind i.d{border-top:4px solid currentColor}
+  th[aria-sort="ascending"] .sort-ind, th[aria-sort="descending"] .sort-ind{opacity:1;color:var(--primary)}
+  th[aria-sort="ascending"] .sort-ind i.d, th[aria-sort="descending"] .sort-ind i.u{opacity:.25}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--border-soft);vertical-align:middle;color:var(--text-2)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:#f8fafc}
+  td.right{text-align:right}
+  .oid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--text);font-weight:500}
+  .cust{font-weight:600;color:var(--text)}
+  .cust-sub{display:none;color:var(--muted);font-size:12px;font-weight:400;margin-top:1px}
+  .amt{font-weight:600;color:var(--text)}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.delivered{color:#067647;background:#ecfdf3;border-color:#abefc6}
+  .badge.in-transit{color:#175cd3;background:#eff8ff;border-color:#b2ddff}
+  .badge.processing{color:#93370d;background:#fffaeb;border-color:#fedf89}
+  .badge.delayed{color:#b42318;background:#fef3f2;border-color:#fecdca}
+  .table-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+  .table-foot b{color:var(--text);font-weight:650}
+  .empty td{text-align:center;color:var(--muted);padding:32px 12px}
+  .status-sum{display:flex;gap:6px;flex-wrap:wrap}
+
+  footer{margin-top:28px;text-align:center;color:var(--faint);font-size:12px}
+
+  @media (max-width:1100px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .span-8,.span-4{grid-column:span 12}
+  }
+  @media (max-width:700px){
+    .wrap{padding:18px 14px 40px}
+    .grid,.kpis{gap:12px}
+    .card{padding:16px}
+    .table-wrap{margin:0 -16px;width:calc(100% + 32px);padding:0 10px}
+    .kpi-value{font-size:23px}
+    .kpi-label{font-size:11px;letter-spacing:.04em}
+    .kpi-delta .vs{display:none}
+    .brand h1{font-size:18px}
+    .col-id,.col-region{display:none}
+    .cust-sub{display:block}
+    th button{padding:9px 6px}
+    tbody td{padding:10px 6px}
+    table{font-size:13px}
+    .badge{padding:2px 8px 2px 7px;font-size:11.5px}
+    .toolbar{width:100%}
+    .select{flex:1}
+    .select select{width:100%}
+  }
+  @media (max-width:340px){
+    .kpis{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+      </div>
+      <div>
+        <h1 id="company">Northwind Logistics</h1>
+        <p>Operations dashboard</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="pill" id="period-pill">FY 2026 vs 2025</span>
+      <span class="pill"><span class="dot"></span><span id="asof">Data through —</span></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="span-12 kpis" data-widget="kpis" aria-label="Key metrics" id="kpis"></section>
+
+    <section class="card span-8" data-widget="trend" aria-labelledby="trend-title">
+      <div class="card-head">
+        <div>
+          <h2 id="trend-title">Monthly revenue</h2>
+          <p class="sub" id="trend-sub">Current year vs previous year</p>
+        </div>
+        <div class="legend" id="trend-legend"></div>
+      </div>
+      <div class="chart" id="trend-chart" role="img" aria-label="Line chart of monthly revenue, current year versus previous year"></div>
+    </section>
+
+    <section class="card span-4" data-widget="regions" aria-labelledby="regions-title">
+      <div class="card-head">
+        <div>
+          <h2 id="regions-title">Orders by region</h2>
+          <p class="sub" id="regions-sub">Share of total orders</p>
+        </div>
+      </div>
+      <div class="chart" id="regions-chart" role="img" aria-label="Bar chart of orders by region"></div>
+    </section>
+
+    <section class="card span-12" data-widget="orders" aria-labelledby="orders-title">
+      <div class="card-head">
+        <div>
+          <h2 id="orders-title">Recent orders</h2>
+          <p class="sub">Click a column header to sort</p>
+        </div>
+        <div class="toolbar">
+          <label for="status-filter">Status</label>
+          <div class="select"><select id="status-filter"></select></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id" data-key="id" aria-sort="none"><button type="button">Order<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+              <th data-key="customer" aria-sort="none"><button type="button">Customer<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+              <th class="col-region" data-key="region" aria-sort="none"><button type="button">Region<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+              <th data-key="date" aria-sort="none"><button type="button">Date<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+              <th class="right" data-key="amount" aria-sort="none"><button type="button">Amount<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+              <th data-key="status" aria-sort="none"><button type="button">Status<span class="sort-ind"><i class="u"></i><i class="d"></i></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span id="orders-count"></span>
+        <span id="orders-total"></span>
+      </div>
+    </section>
+  </main>
+  <footer>Northwind Logistics · Internal operations reporting · Figures in <span id="cur">USD</span></footer>
+</div>
+
+<script type="application/json" id="nw-data">
+{"company":"Northwind Logistics","currency":"USD","period":{"current":"2026","previous":"2025"},
+"monthly":[
+{"month":"Jan","revenue":354660,"revenue_prev":312000,"orders":2996,"orders_prev":2374},
+{"month":"Feb","revenue":317305,"revenue_prev":298500,"orders":2627,"orders_prev":2432},
+{"month":"Mar","revenue":365281,"revenue_prev":334200,"orders":2874,"orders_prev":2801},
+{"month":"Apr","revenue":382331,"revenue_prev":351800,"orders":3043,"orders_prev":2947},
+{"month":"May","revenue":416171,"revenue_prev":362400,"orders":3436,"orders_prev":2790},
+{"month":"Jun","revenue":424413,"revenue_prev":371900,"orders":3361,"orders_prev":2941},
+{"month":"Jul","revenue":414656,"revenue_prev":355300,"orders":3206,"orders_prev":2747},
+{"month":"Aug","revenue":394668,"revenue_prev":368700,"orders":3342,"orders_prev":2875},
+{"month":"Sep","revenue":433257,"revenue_prev":390100,"orders":3351,"orders_prev":3108},
+{"month":"Oct","revenue":428195,"revenue_prev":402600,"orders":3351,"orders_prev":3058},
+{"month":"Nov","revenue":469036,"revenue_prev":431800,"orders":3820,"orders_prev":3502},
+{"month":"Dec","revenue":534434,"revenue_prev":476900,"orders":4447,"orders_prev":3793}],
+"delivery":{"current":{"delivered":39854,"on_time":37223},"previous":{"delivered":35368,"on_time":32255}},
+"orders_by_region":[
+{"region":"North America","orders":16342},
+{"region":"Europe","orders":11557},
+{"region":"Asia Pacific","orders":6775},
+{"region":"Latin America","orders":3188},
+{"region":"Middle East & Africa","orders":1992}],
+"recent_orders":[
+{"id":"NW-20480","customer":"Initech","region":"Latin America","date":"2026-12-19","amount":3830.36,"status":"Delivered"},
+{"id":"NW-20481","customer":"Oscorp","region":"Middle East & Africa","date":"2026-12-19","amount":2292.7,"status":"In transit"},
+{"id":"NW-20482","customer":"Wayne Foods","region":"North America","date":"2026-12-18","amount":2383.44,"status":"Delayed"},
+{"id":"NW-20483","customer":"Acme Corp","region":"Asia Pacific","date":"2026-12-18","amount":4039.21,"status":"Delayed"},
+{"id":"NW-20484","customer":"Globex","region":"Europe","date":"2026-12-17","amount":8964.37,"status":"Delivered"},
+{"id":"NW-20485","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-17","amount":2225.47,"status":"In transit"},
+{"id":"NW-20486","customer":"Vandelay Imports","region":"Latin America","date":"2026-12-16","amount":8690.65,"status":"Delivered"},
+{"id":"NW-20487","customer":"Cyberdyne","region":"Latin America","date":"2026-12-16","amount":1554.42,"status":"In transit"},
+{"id":"NW-20488","customer":"Initech","region":"Europe","date":"2026-12-15","amount":7346.79,"status":"Processing"},
+{"id":"NW-20489","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-15","amount":7366.27,"status":"Processing"},
+{"id":"NW-20490","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-14","amount":4022.23,"status":"Delayed"},
+{"id":"NW-20491","customer":"Umbrella Retail","region":"Europe","date":"2026-12-14","amount":5081.64,"status":"Delivered"},
+{"id":"NW-20492","customer":"Globex","region":"North America","date":"2026-12-13","amount":8463.81,"status":"Delivered"},
+{"id":"NW-20493","customer":"Initech","region":"Europe","date":"2026-12-13","amount":7799.8,"status":"In transit"},
+{"id":"NW-20494","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":791.14,"status":"Delivered"},
+{"id":"NW-20495","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":9762.69,"status":"Delivered"},
+{"id":"NW-20496","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-11","amount":9521.77,"status":"Delivered"},
+{"id":"NW-20497","customer":"Gringotts","region":"North America","date":"2026-12-11","amount":6724.33,"status":"Processing"},
+{"id":"NW-20498","customer":"Globex","region":"Middle East & Africa","date":"2026-12-10","amount":7403.44,"status":"Delayed"},
+{"id":"NW-20499","customer":"Pied Piper","region":"Asia Pacific","date":"2026-12-10","amount":1253.13,"status":"Delivered"},
+{"id":"NW-20500","customer":"Hooli","region":"Europe","date":"2026-12-09","amount":4544.82,"status":"Delivered"},
+{"id":"NW-20501","customer":"Wonka Sweets","region":"Asia Pacific","date":"2026-12-09","amount":9529.56,"status":"Delivered"},
+{"id":"NW-20502","customer":"Pied Piper","region":"Europe","date":"2026-12-08","amount":5063.9,"status":"Delivered"},
+{"id":"NW-20503","customer":"Globex","region":"Asia Pacific","date":"2026-12-08","amount":8276.86,"status":"Delayed"},
+{"id":"NW-20504","customer":"Soylent Co","region":"Middle East & Africa","date":"2026-12-07","amount":2093.52,"status":"Delivered"},
+{"id":"NW-20505","customer":"Wayne Foods","region":"Europe","date":"2026-12-07","amount":5368.83,"status":"In transit"},
+{"id":"NW-20506","customer":"Pied Piper","region":"Middle East & Africa","date":"2026-12-06","amount":9015.91,"status":"Delivered"},
+{"id":"NW-20507","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-06","amount":4880.39,"status":"In transit"},
+{"id":"NW-20508","customer":"Globex","region":"Asia Pacific","date":"2026-12-05","amount":8633.3,"status":"In transit"},
+{"id":"NW-20509","customer":"Gringotts","region":"Asia Pacific","date":"2026-12-05","amount":2483.53,"status":"Processing"}]}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var D = JSON.parse(document.getElementById("nw-data").textContent);
+  var M = D.monthly;
+  var CUR = D.period.current, PREV = D.period.previous;
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var COLOR_CUR = "#2563eb", COLOR_PREV = "#a3adbd";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function sum(a, f){ return a.reduce(function(s, x){ return s + f(x); }, 0); }
+  var fInt = new Intl.NumberFormat("en-US");
+  var fUSD0 = new Intl.NumberFormat("en-US", {style:"currency", currency:D.currency, maximumFractionDigits:0});
+  var fUSD2 = new Intl.NumberFormat("en-US", {style:"currency", currency:D.currency, minimumFractionDigits:2, maximumFractionDigits:2});
+  function compactUSD(v){
+    var a = Math.abs(v);
+    if (a >= 1e6) return "$" + (v/1e6).toFixed(2) + "M";
+    if (a >= 1e3) return "$" + (v/1e3).toFixed(a >= 1e5 ? 0 : 1) + "K";
+    return "$" + Math.round(v);
+  }
+  function axisUSD(v){
+    if (v === 0) return "$0";
+    if (Math.abs(v) >= 1e6) return "$" + (v/1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    return "$" + Math.round(v/1e3) + "K";
+  }
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parseDate(s){ var p = s.split("-"); return {y:+p[0], m:+p[1], d:+p[2]}; }
+  function shortDate(s){ var p = parseDate(s); return MONTHS[p.m-1] + " " + p.d; }
+  function longDate(s){ var p = parseDate(s); return MONTHS[p.m-1] + " " + p.d + ", " + p.y; }
+  function niceStep(range, count){
+    var raw = range / count, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+    var s = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return s * mag;
+  }
+  function arrow(up){
+    return '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + (up ? "M5 1.5 9 8H1z" : "M5 8.5 1 2h8z") + '" fill="currentColor"/></svg>';
+  }
+
+  /* ---------- header ---------- */
+  $("company").textContent = D.company;
+  document.title = D.company + " · Operations Dashboard";
+  $("period-pill").textContent = "FY " + CUR + " vs " + PREV;
+  $("cur").textContent = D.currency;
+  var latest = D.recent_orders.reduce(function(m, o){ return o.date > m ? o.date : m; }, "");
+  $("asof").textContent = latest ? "Data through " + longDate(latest) : "Live data";
+
+  /* ---------- KPIs ---------- */
+  var rev = sum(M, function(m){ return m.revenue; }), revP = sum(M, function(m){ return m.revenue_prev; });
+  var ord = sum(M, function(m){ return m.orders; }), ordP = sum(M, function(m){ return m.orders_prev; });
+  var dc = D.delivery.current, dp = D.delivery.previous;
+  var ot = dc.on_time / dc.delivered * 100, otP = dp.on_time / dp.delivered * 100;
+  var aov = rev / ord, aovP = revP / ordP;
+
+  function pctDelta(a, b){ return (a - b) / b * 100; }
+
+  function sparkline(values){
+    var w = 200, h = 36, pad = 3;
+    var lo = Math.min.apply(null, values), hi = Math.max.apply(null, values), rng = (hi - lo) || 1;
+    var pts = values.map(function(v, i){
+      return [ (i / (values.length - 1)) * w, pad + (h - 2*pad) * (1 - (v - lo) / rng) ];
+    });
+    var line = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
+    var area = line + "L" + w + " " + h + "L0 " + h + "Z";
+    var last = pts[pts.length - 1];
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + area + '" fill="' + COLOR_CUR + '" opacity=".08"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + COLOR_CUR + '" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
+  var kpis = [
+    { label:"Total revenue", value:compactUSD(rev), title:fUSD0.format(rev),
+      delta:pctDelta(rev, revP), unit:"%", prev:compactUSD(revP),
+      foot:sparkline(M.map(function(m){ return m.revenue; })) },
+    { label:"Total orders", value:fInt.format(ord), title:fInt.format(ord) + " orders",
+      delta:pctDelta(ord, ordP), unit:"%", prev:fInt.format(ordP),
+      foot:sparkline(M.map(function(m){ return m.orders; })) },
+    { label:"On-time delivery", value:ot.toFixed(1) + "%", title:fInt.format(dc.on_time) + " of " + fInt.format(dc.delivered) + " delivered on time",
+      delta:ot - otP, unit:" pp", prev:otP.toFixed(1) + "%",
+      foot:'<div class="meter" role="presentation"><span style="width:' + ot.toFixed(2) + '%"></span></div>' +
+           '<div class="meter-cap num"><span>' + fInt.format(dc.on_time) + ' on time</span><span>' + fInt.format(dc.delivered) + ' delivered</span></div>' },
+    { label:"Avg. order value", value:fUSD2.format(aov), title:"Revenue ÷ orders",
+      delta:pctDelta(aov, aovP), unit:"%", prev:fUSD2.format(aovP),
+      foot:sparkline(M.map(function(m){ return m.revenue / m.orders; })) }
+  ];
+
+  $("kpis").innerHTML = kpis.map(function(k){
+    var up = k.delta >= 0;
+    var d = (up ? "+" : "−") + Math.abs(k.delta).toFixed(1) + k.unit;
+    return '<article class="card kpi">' +
+      '<div class="kpi-label">' + esc(k.label) + '</div>' +
+      '<div class="kpi-value num" title="' + esc(k.title) + '">' + esc(k.value) + '</div>' +
+      '<div class="kpi-delta num"><span class="chip ' + (up ? "up" : "down") + '" aria-label="' + (up ? "Up " : "Down ") + esc(d) + ' versus ' + PREV + '">' + arrow(up) + esc(d) + '</span>' +
+      '<span>vs ' + esc(PREV) + '<span class="vs"> (' + esc(k.prev) + ')</span></span></div>' +
+      '<div class="kpi-foot">' + k.foot + '</div>' +
+      '</article>';
+  }).join("");
+
+  /* ---------- Trend chart ---------- */
+  var curTotal = rev, prevTotal = revP;
+  $("trend-sub").textContent = "Jan – Dec · " + CUR + " vs " + PREV;
+  $("trend-legend").innerHTML =
+    '<span class="legend-item"><span class="sw"></span>' + esc(CUR) + ' <b class="num">' + compactUSD(curTotal) + '</b></span>' +
+    '<span class="legend-item"><span class="sw prev"></span>' + esc(PREV) + ' <b class="num">' + compactUSD(prevTotal) + '</b></span>';
+
+  function renderTrend(host){
+    var W = Math.floor(host.clientWidth);
+    if (!W) return;
+    var narrow = W < 520;
+    var H = narrow ? 230 : 300;
+    var m = {t:14, r:narrow ? 8 : 14, b:30, l:narrow ? 42 : 52};
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var cur = M.map(function(x){ return x.revenue; }), prev = M.map(function(x){ return x.revenue_prev; });
+    var all = cur.concat(prev);
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var step = niceStep(hi - lo, 4);
+    var y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step;
+    if (y1 === hi) y1 += step;
+    var n = M.length;
+    function x(i){ return m.l + (n === 1 ? iw / 2 : i * iw / (n - 1)); }
+    function y(v){ return m.t + ih * (1 - (v - y0) / (y1 - y0)); }
+    function path(vals){ return vals.map(function(v, i){ return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(""); }
+
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+    s += '<defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + COLOR_CUR + '" stop-opacity=".16"/><stop offset="1" stop-color="' + COLOR_CUR + '" stop-opacity="0"/></linearGradient></defs>';
+    s += '<g class="axis">';
+    for (var t = y0; t <= y1 + 1e-6; t += step){
+      var yy = y(t).toFixed(1);
+      s += '<line class="gridline" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '"/>';
+      s += '<text x="' + (m.l - 10) + '" y="' + yy + '" text-anchor="end" dominant-baseline="middle">' + axisUSD(t) + '</text>';
+    }
+    var every = iw / n < 34 ? 2 : 1;
+    M.forEach(function(d, i){
+      if (i % every) return;
+      s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(d.month) + '</text>';
+    });
+    s += '</g>';
+    var cp = path(cur);
+    s += '<path d="' + cp + 'L' + x(n-1).toFixed(1) + ' ' + (m.t + ih) + 'L' + x(0).toFixed(1) + ' ' + (m.t + ih) + 'Z" fill="url(#trendFill)"/>';
+    s += '<path d="' + path(prev) + '" fill="none" stroke="' + COLOR_PREV + '" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<path d="' + cp + '" fill="none" stroke="' + COLOR_CUR + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    // end-point marker
+    s += '<circle cx="' + x(n-1).toFixed(1) + '" cy="' + y(cur[n-1]).toFixed(1) + '" r="4" fill="' + COLOR_CUR + '" stroke="#fff" stroke-width="2"/>';
+    // hover layer
+    s += '<g class="hover" style="display:none">' +
+         '<line class="hl" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="#cbd5e1" stroke-width="1"/>' +
+         '<circle class="hp" r="4" fill="#fff" stroke="' + COLOR_PREV + '" stroke-width="2"/>' +
+         '<circle class="hc" r="5" fill="' + COLOR_CUR + '" stroke="#fff" stroke-width="2"/></g>';
+    s += '<rect class="hit" x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
+    s += '</svg><div class="tooltip" role="status" aria-live="polite"></div>';
+    host.innerHTML = s;
+
+    var svg = host.querySelector("svg"), g = svg.querySelector(".hover"), hit = svg.querySelector(".hit");
+    var hl = g.querySelector(".hl"), hp = g.querySelector(".hp"), hc = g.querySelector(".hc");
+    var tip = host.querySelector(".tooltip");
+
+    function show(i){
+      var cx = x(i);
+      g.style.display = "";
+      hl.setAttribute("x1", cx); hl.setAttribute("x2", cx);
+      hp.setAttribute("cx", cx); hp.setAttribute("cy", y(prev[i]));
+      hc.setAttribute("cx", cx); hc.setAttribute("cy", y(cur[i]));
+      var dlt = pctDelta(cur[i], prev[i]);
+      tip.innerHTML = '<div class="tt-title">' + esc(M[i].month) + '</div>' +
+        '<div class="tt-row"><span><i class="tt-k" style="background:' + COLOR_CUR + '"></i>' + esc(CUR) + '</span><b class="num">' + fUSD0.format(cur[i]) + '</b></div>' +
+        '<div class="tt-row"><span><i class="tt-k" style="background:' + COLOR_PREV + '"></i>' + esc(PREV) + '</span><b class="num">' + fUSD0.format(prev[i]) + '</b></div>' +
+        '<div class="tt-delta num' + (dlt < 0 ? " neg" : "") + '">' + (dlt >= 0 ? "+" : "−") + Math.abs(dlt).toFixed(1) + '% YoY</div>';
+      tip.classList.add("show");
+      var tw = tip.offsetWidth;
+      var left = cx + 14;
+      if (left + tw > W) left = cx - 14 - tw;
+      if (left < 0) left = Math.max(0, Math.min(W - tw, cx - tw / 2));
+      tip.style.left = left + "px";
+      tip.style.top = m.t + "px";
+    }
+    function hide(){ g.style.display = "none"; tip.classList.remove("show"); }
+    function idxFromEvent(e){
+      var r = svg.getBoundingClientRect();
+      var px = e.clientX - r.left;
+      var i = Math.round((px - m.l) / (iw / (n - 1)));
+      return Math.max(0, Math.min(n - 1, i));
+    }
+    hit.addEventListener("pointermove", function(e){ show(idxFromEvent(e)); });
+    hit.addEventListener("pointerdown", function(e){ show(idxFromEvent(e)); });
+    hit.addEventListener("pointerleave", hide);
+  }
+
+  /* ---------- Regions bar chart ---------- */
+  var regions = D.orders_by_region.slice().sort(function(a, b){ return b.orders - a.orders; });
+  var regTotal = sum(regions, function(r){ return r.orders; });
+  $("regions-sub").textContent = fInt.format(regTotal) + " orders · " + CUR;
+
+  function renderRegions(host){
+    var W = Math.floor(host.clientWidth);
+    if (!W) return;
+    var rowH = 52, barH = 10, top = 2;
+    var H = top + rowH * regions.length;
+    var max = Math.max.apply(null, regions.map(function(r){ return r.orders; }));
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+    regions.forEach(function(r, i){
+      var y0 = top + i * rowH;
+      var share = r.orders / regTotal * 100;
+      var bw = Math.max(4, (r.orders / max) * W);
+      s += '<g class="bar-row"><title>' + esc(r.region) + ': ' + fInt.format(r.orders) + ' orders (' + share.toFixed(1) + '%)</title>';
+      s += '<text x="0" y="' + (y0 + 16) + '" font-size="13" fill="#334155" font-weight="500">' + esc(r.region) + '</text>';
+      s += '<text x="' + W + '" y="' + (y0 + 16) + '" font-size="13" text-anchor="end" class="num"><tspan fill="#0f172a" font-weight="650">' + fInt.format(r.orders) + '</tspan><tspan fill="#64748b" dx="6">' + share.toFixed(1) + '%</tspan></text>';
+      s += '<rect x="0" y="' + (y0 + 26) + '" width="' + W + '" height="' + barH + '" rx="5" fill="#eef1f5"/>';
+      s += '<rect class="bar" x="0" y="' + (y0 + 26) + '" width="' + bw.toFixed(1) + '" height="' + barH + '" rx="5" fill="' + COLOR_CUR + '"/>';
+      s += '</g>';
+    });
+    s += '</svg>';
+    host.innerHTML = s;
+  }
+
+  /* responsive rendering */
+  var charts = [[$("trend-chart"), renderTrend], [$("regions-chart"), renderRegions]];
+  var lastW = new Map();
+  function renderAll(force){
+    charts.forEach(function(c){
+      var w = Math.floor(c[0].clientWidth);
+      if (force || lastW.get(c[0]) !== w){ lastW.set(c[0], w); c[1](c[0]); }
+    });
+  }
+  renderAll(true);
+  var raf = 0;
+  function schedule(){ if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ raf = 0; renderAll(false); }); }
+  if (typeof ResizeObserver !== "undefined"){
+    var ro = new ResizeObserver(schedule);
+    charts.forEach(function(c){ ro.observe(c[0]); });
+  } else {
+    window.addEventListener("resize", schedule);
+  }
+
+  /* ---------- Orders table ---------- */
+  var ORDERS = D.recent_orders.slice();
+  var PREFERRED = ["Processing", "In transit", "Delayed", "Delivered"];
+  var present = [];
+  ORDERS.forEach(function(o){ if (present.indexOf(o.status) < 0) present.push(o.status); });
+  var STATUSES = PREFERRED.filter(function(s){ return present.indexOf(s) >= 0; })
+    .concat(present.filter(function(s){ return PREFERRED.indexOf(s) < 0; }));
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+
+  var sel = $("status-filter");
+  var opt = document.createElement("option"); opt.value = "All"; opt.textContent = "All"; sel.appendChild(opt);
+  STATUSES.forEach(function(st){
+    var o = document.createElement("option"); o.value = st; o.textContent = st; sel.appendChild(o);
+  });
+
+  var state = { key:"date", dir:"desc", filter:"All" };
+  var NUMERIC = { amount:true };
+  var ths = document.querySelectorAll('[data-widget="orders"] thead th');
+
+  function cmp(a, b){
+    var k = state.key, va = a[k], vb = b[k], r;
+    if (NUMERIC[k]) r = va - vb;
+    else r = String(va).localeCompare(String(vb), "en", {numeric:true, sensitivity:"base"});
+    if (r === 0) r = a.id.localeCompare(b.id);
+    return state.dir === "asc" ? r : -r;
+  }
+
+  function renderTable(){
+    var rows = ORDERS.filter(function(o){ return state.filter === "All" || o.status === state.filter; }).sort(cmp);
+    var body = $("orders-body");
+    if (!rows.length){
+      body.innerHTML = '<tr class="empty"><td colspan="6">No orders match this filter.</td></tr>';
+    } else {
+      body.innerHTML = rows.map(function(o){
+        return '<tr>' +
+          '<td class="col-id"><span class="oid">' + esc(o.id) + '</span></td>' +
+          '<td><div class="cust">' + esc(o.customer) + '</div><div class="cust-sub">' + esc(o.id) + ' · ' + esc(o.region) + '</div></td>' +
+          '<td class="col-region">' + esc(o.region) + '</td>' +
+          '<td class="num" title="' + esc(longDate(o.date)) + '"><time datetime="' + esc(o.date) + '">' + esc(shortDate(o.date)) + '</time></td>' +
+          '<td class="right num amt">' + fUSD2.format(o.amount) + '</td>' +
+          '<td><span class="badge ' + slug(o.status) + '">' + esc(o.status) + '</span></td>' +
+          '</tr>';
+      }).join("");
+    }
+    ths.forEach(function(th){
+      th.setAttribute("aria-sort", th.dataset.key === state.key ? (state.dir === "asc" ? "ascending" : "descending") : "none");
+    });
+    var total = sum(rows, function(o){ return o.amount; });
+    $("orders-count").innerHTML = 'Showing <b class="num">' + rows.length + '</b> of <b class="num">' + ORDERS.length + '</b> orders' +
+      (state.filter !== "All" ? ' · ' + esc(state.filter) : '');
+    $("orders-total").innerHTML = 'Total value <b class="num">' + fUSD2.format(total) + '</b>';
+  }
+
+  ths.forEach(function(th){
+    th.querySelector("button").addEventListener("click", function(){
+      var k = th.dataset.key;
+      if (state.key === k) state.dir = state.dir === "asc" ? "desc" : "asc";
+      else { state.key = k; state.dir = (k === "date" || k === "amount") ? "desc" : "asc"; }
+      renderTable();
+    });
+  });
+  sel.addEventListener("change", function(){ state.filter = sel.value; renderTable(); });
+  renderTable();
+})();
+</script>
+</body>
+</html>

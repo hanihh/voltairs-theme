@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "sonnet",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t4-review__sonnet__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 19.7,
+  "cost_usd": 0.0727941,
+  "num_turns": 6,
+  "duration_ms": 18925,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 11083,
+   "cache_read_input_tokens": 66601,
+   "output_tokens": 2179,
+   "output_tokens_details": {
+    "thinking_tokens": 426
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 11083,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 124,
+     "cache_read_input_tokens": 26321,
+     "cache_creation_input_tokens": 1908,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1908
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 2179,
+    "cacheReadInputTokens": 66601,
+    "cacheCreationInputTokens": 11083,
+    "webSearchRequests": 0,
+    "costUSD": 0.0727941,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 426,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 11083,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote 10 findings to `review.json`: 6 high, 2 medium and 2 low severity. The high ones are the missing merchant ownership check, the refund-window division bug, the concurrent over-refund race, no handling of retried `requestId`s, the `Date.now()` gateway key, and gateway failures recorded as succeeded. I read the code but didn't run it.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Read": 2,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 10,
+  "precision": 0.6,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

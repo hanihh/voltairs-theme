@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "task": "t2-feature",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "low",
+  "rep": 1,
+  "id": "t2-feature__haiku__none__low__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 48.3,
+  "cost_usd": 0.01221119,
+  "num_turns": 6,
+  "duration_ms": 47428,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 20783,
+   "cache_read_input_tokens": 125259,
+   "output_tokens": 13602,
+   "output_tokens_details": {
+    "thinking_tokens": 2397
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20783,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 177,
+     "cache_read_input_tokens": 32543,
+     "cache_creation_input_tokens": 6863,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6863
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 13602,
+    "cacheReadInputTokens": 125259,
+    "cacheCreationInputTokens": 20783,
+    "webSearchRequests": 0,
+    "costUSD": 0.01221119,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2397,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 20783,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Implemented pricing v2 in `src/pricing.js` and added `test/pricing-v2.test.js`, but I could not run `npm test` because Bash was denied in this session, so the tests are unverified.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 3,
+   "Write": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 20,
+  "hidden_total": 20,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

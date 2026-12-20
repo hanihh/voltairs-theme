@@ -1,0 +1,44 @@
+[
+  {
+    "line": 32,
+    "severity": "high",
+    "title": "Missing merchant ownership check in createRefund",
+    "explanation": "createRefund loads the order by id and never compares order.merchantId with user.merchantId, so a merchant user can refund another merchant's orders. Fix: after the null check, throw RefundError(404, 'order not found') when order.merchantId !== user.merchantId (same as listRefunds)."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed in wrong units",
+    "explanation": "Date.now() - createdAt is in milliseconds but is divided by 86400 (seconds per day) instead of 86400000, so ageDays is 1000x too large. Refunds are rejected after about 43 minutes instead of 30 days. Fix: divide by 86400 * 1000 (or use a ms constant for the window)."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Over-refund race: no transaction or row lock",
+    "explanation": "The order is read (line 31), previous refunds are summed (line 41) and the limit is checked (line 43) outside any transaction, then the refund is inserted later. Two concurrent requests can both pass the check and exceed order.totalCents. Fix: run the whole read-check-insert inside db.transaction(async (tx) => ...) using tx.orders.findByIdForUpdate(orderId) before summing refunds."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Retries with the same requestId create duplicate refunds",
+    "explanation": "requestId is stored (line 64) but never checked before refunding. A client retry after a timeout with the same requestId passes the checks and issues a second gateway refund and a second record. Fix: look up an existing refund by (orderId, requestId) inside the locked transaction and return it if found; also add a unique constraint on (orderId, requestId) and reject a missing requestId with 400."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every attempt",
+    "explanation": "idempotencyKey uses Date.now(), so every call gets a new key and the gateway cannot deduplicate retries. Fix: derive the key from the stable client requestId, e.g. `${orderId}:${requestId}`, so the gateway treats retries as the same refund."
+  },
+  {
+    "line": 59,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and recorded as success",
+    "explanation": "If gateway.refund throws, the error is only logged, execution continues, and a refund with status 'succeeded' and gatewayRef null is inserted (line 70). This records a refund the customer never received and violates the requirement to return an error and not record success. Fix: rethrow (or return a 502-style RefundError) when the gateway call fails, and do not insert a record."
+  },
+  {
+    "line": 47,
+    "severity": "medium",
+    "title": "Fee and net amounts are non-integer",
+    "explanation": "amountCents * 0.029 yields a fractional number (e.g. 1000 * 0.029 = 29.000000000000004 style floats, and 333 * 0.029 = 9.657), so feeCents and netCents are not integers, which violates the integer-cents requirement. Fix: compute fee = Math.round(amountCents * 0.029) (or use integer basis points) and set netCents = amountCents - fee, feeCents = fee."
+  }
+]

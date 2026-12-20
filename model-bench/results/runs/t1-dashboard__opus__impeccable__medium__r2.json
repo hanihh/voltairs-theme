@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "opus",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t1-dashboard__opus__impeccable__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 139.2,
+  "cost_usd": 0.6629844,
+  "num_turns": 9,
+  "duration_ms": 138401,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 33178,
+   "cache_read_input_tokens": 129902,
+   "output_tokens": 18577,
+   "output_tokens_details": {
+    "thinking_tokens": 1171
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 33178,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 648,
+     "cache_read_input_tokens": 34118,
+     "cache_creation_input_tokens": 17360,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 17360
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 18577,
+    "cacheReadInputTokens": 129902,
+    "cacheCreationInputTokens": 33178,
+    "webSearchRequests": 0,
+    "costUSD": 0.6629844,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1171,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 33178,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I built `index.html` with the data embedded, four `data-widget` widgets that draw their own charts, a sortable and filterable orders table, and separate desktop and phone layouts \u2014 but I couldn't open it in a browser (shell access was blocked), so console errors and the 1440px/390px layouts are unchecked.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "Read": 3,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 2
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": true,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 35338,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 1,
+  "axe_rules": [
+   "aria-prohibited-attr"
+  ],
+  "mobile_scroll_width": 390,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 16,
+  "checks_total": 16,
+  "score": 1.0,
+  "success": true
+ }
+}

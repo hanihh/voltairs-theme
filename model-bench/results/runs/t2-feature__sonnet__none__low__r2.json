@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "task": "t2-feature",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "low",
+  "rep": 2,
+  "id": "t2-feature__sonnet__none__low__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 34.7,
+  "cost_usd": 0.1283184,
+  "num_turns": 6,
+  "duration_ms": 33923,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 13469,
+   "cache_read_input_tokens": 92064,
+   "output_tokens": 6522,
+   "output_tokens_details": {
+    "thinking_tokens": 287
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13469,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 69,
+     "cache_read_input_tokens": 27760,
+     "cache_creation_input_tokens": 3530,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3530
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 6522,
+    "cacheReadInputTokens": 92064,
+    "cacheCreationInputTokens": 13469,
+    "webSearchRequests": 0,
+    "costUSD": 0.1283184,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 287,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 13469,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented pricing v2 in `src/pricing.js` (with `PricingError` exported and `priceCart` kept) and added `test/v2.test.js`; `npm test` passes all 11 tests.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 3,
+   "Write": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 20,
+  "hidden_total": 20,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

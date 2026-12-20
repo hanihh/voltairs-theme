@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "sonnet",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t1-dashboard__sonnet__impeccable__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 111.2,
+  "cost_usd": 0.3549737,
+  "num_turns": 8,
+  "duration_ms": 110493,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 34263,
+   "cache_read_input_tokens": 175077,
+   "output_tokens": 20039,
+   "output_tokens_details": {
+    "thinking_tokens": 549
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 34263,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 125,
+     "cache_read_input_tokens": 41775,
+     "cache_creation_input_tokens": 10714,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10714
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 20039,
+    "cacheReadInputTokens": 175077,
+    "cacheCreationInputTokens": 34263,
+    "webSearchRequests": 0,
+    "costUSD": 0.3549737,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 549,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 34263,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote `index.html` as a single self-contained file with the data embedded and the four widgets (`kpis`, `trend`, `regions`, `orders`). I couldn't run it or check it in a browser. A shell command was denied, so I never rendered it at 1440px or 390px or looked at the console, and the checks for horizontal scrolling and JavaScript errors are still undone.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 1,
+   "Bash": 3,
+   "Read": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 21374,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 2,
+  "axe_rules": [
+   "aria-prohibited-attr",
+   "color-contrast",
+   "landmark-one-main"
+  ],
+  "mobile_scroll_width": 400,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 15,
+  "checks_total": 16,
+  "score": 0.938,
+  "success": false
+ }
+}

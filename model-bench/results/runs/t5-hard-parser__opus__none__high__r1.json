@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "task": "t5-hard-parser",
+  "model": "opus",
+  "skill": "none",
+  "effort": "high",
+  "rep": 1,
+  "id": "t5-hard-parser__opus__none__high__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 89.9,
+  "cost_usd": 0.369927,
+  "num_turns": 6,
+  "duration_ms": 89038,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 17176,
+   "cache_read_input_tokens": 120695,
+   "output_tokens": 10417,
+   "output_tokens_details": {
+    "thinking_tokens": 4539
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 17176,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 128,
+     "cache_read_input_tokens": 31445,
+     "cache_creation_input_tokens": 3611,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3611
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 10417,
+    "cacheReadInputTokens": 120695,
+    "cacheCreationInputTokens": 17176,
+    "webSearchRequests": 0,
+    "costUSD": 0.369927,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4539,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 17176,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented the parser and `to_number` in `edi.py` and added `tests/test_spec.py`; all 39 tests pass, and where the spec was silent I gave `DANGLING_RELEASE` and `UNTERMINATED_SEGMENT` the index of the unfinished segment, compared the `UNZ` count as a string, and treated a newline right after `UNA` as data.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 3,
+   "Write": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 18,
+  "hidden_total": 18,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

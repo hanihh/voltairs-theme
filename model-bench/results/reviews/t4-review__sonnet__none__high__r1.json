@@ -1,0 +1,62 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Missing merchant ownership check in createRefund (authorization bypass)",
+    "explanation": "createRefund loads the order but never checks user.merchantId === order.merchantId, so any merchant can refund any other merchant's order. Requirement: other merchants must get 404. After loading the order, throw RefundError(404, 'order not found') if !order || order.merchantId !== user.merchantId (same response for missing and foreign orders to avoid leaking existence)."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed with wrong unit (seconds-per-day divisor applied to milliseconds)",
+    "explanation": "Date.now() - createdAt is in milliseconds, but it is divided by 86400 (seconds/day) instead of 86_400_000. 'ageDays' is therefore ~1000x too large, so orders older than ~43 minutes get rejected as outside the 30-day window and valid refunds are blocked. Divide by 24*60*60*1000 (or compare the timestamp against a cutoff of createdAt + 30*86400000)."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Race condition: over-refund possible with concurrent requests (no transaction / row lock)",
+    "explanation": "The order is read, previous refunds are summed and the new refund inserted without a transaction or lock. Two concurrent requests both see the same alreadyRefunded value, both pass the check and together exceed order.totalCents. Wrap the whole flow in db.transaction(async tx => ...), load the order with tx.orders.findByIdForUpdate(orderId), and do the sum check and insert on tx while holding the lock."
+  },
+  {
+    "line": 22,
+    "severity": "high",
+    "title": "No idempotency handling on requestId: client retries refund the customer twice",
+    "explanation": "requestId is never validated and never looked up; it is only stored. A retry with the same requestId runs the whole flow again and calls the gateway again, double-refunding the customer. Validate requestId is a non-empty string, and inside the locked transaction look up an existing refund for (orderId, requestId) and return it instead of creating a new one (ideally also enforce a unique (orderId, requestId) constraint)."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key uses Date.now(), defeating gateway-level dedup",
+    "explanation": "The key `${orderId}-${Date.now()}` is different for every attempt, so a retry (or a timed-out-but-actually-processed first call) produces a new key and the gateway refunds again. Derive the key deterministically from the client's requestId (e.g. `${orderId}-${requestId}`) so that retries are deduplicated by the gateway too."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and refund recorded as 'succeeded'",
+    "explanation": "The catch block only logs a warning, then execution continues to insert a refund with status 'succeeded' and gatewayRef null. The customer receives no money but the system counts the refund against the order total, and the API returns success. Requirement: on gateway failure return an error and do not record a successful refund. Rethrow (e.g. RefundError(502, 'gateway refund failed')) and do not insert a succeeded row (at most record a failed/pending status that is excluded from the refunded sum)."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Fee and net amounts are floating-point, not integer cents",
+    "explanation": "fee = amountCents * 0.029 yields fractional values (e.g. 1001 * 0.029 = 29.029), so netCents and feeCents are stored as non-integers, violating the integer-cents requirement and accumulating rounding errors. Compute the fee with explicit integer rounding, e.g. feeCents = Math.round(amountCents * 29 / 1000) (or integer math with a defined rounding rule), and netCents = amountCents - feeCents."
+  },
+  {
+    "line": 43,
+    "severity": "medium",
+    "title": "Refunded sum may include failed refunds / unvalidated stored values",
+    "explanation": "alreadyRefunded sums every refund row for the order regardless of status. Once failed/pending refunds are recorded (as they should be instead of fake successes), they would wrongly consume the order's refundable balance. Filter to status === 'succeeded' (or the statuses that actually moved money) when summing, inside the locked transaction."
+  },
+  {
+    "line": 27,
+    "severity": "low",
+    "title": "Mutates caller's input object",
+    "explanation": "body.reason = 'unspecified' mutates the request body passed in by the caller. Use a local variable (const finalReason = reason ?? 'unspecified') instead to avoid side effects; also reason is not validated as a string or length-bounded before being stored."
+  },
+  {
+    "line": 84,
+    "severity": "medium",
+    "title": "listRefunds sorts by createdAt that may be a Date and mutates the DB result; ordering relies on subtraction",
+    "explanation": "The sort mutates the array returned by the db layer in place and relies on b.createdAt - a.createdAt, which yields NaN (unstable order) if createdAt is missing or not a Date/number. Copy before sorting ([...refunds].sort(...)) and compare explicitly with getTime()/numeric values so 'newest first' is reliable."
+  }
+]

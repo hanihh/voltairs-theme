@@ -1,0 +1,11 @@
+[
+{"line":31,"severity":"high","title":"Missing merchant ownership check in createRefund","explanation":"Any merchant can refund any order. Require order.merchantId === user.merchantId and return 404 otherwise (as listRefunds does)."},
+{"line":36,"severity":"high","title":"Refund window computed wrongly","explanation":"Milliseconds are divided by 86400 instead of 86400000, so ageDays is about 1000x too large and refunds are rejected after about 43 minutes. Divide by 86400000."},
+{"line":41,"severity":"high","title":"Race condition on total refunded check","explanation":"Order is read and refunds summed outside a transaction/lock, so concurrent requests can both pass and over-refund. Wrap in db.transaction and use tx.orders.findByIdForUpdate, doing the check, gateway call and insert inside it."},
+{"line":22,"severity":"high","title":"No idempotency handling for requestId","explanation":"requestId is never validated or checked for an existing refund, so a retry refunds again. Within the lock, look up an existing refund by orderId+requestId and return it; add a unique constraint; require requestId."},
+{"line":55,"severity":"high","title":"Gateway idempotency key uses Date.now()","explanation":"The key differs on every attempt, so gateway retries are not deduplicated and the customer is refunded twice. Derive the key from orderId and requestId."},
+{"line":58,"severity":"high","title":"Gateway failure swallowed and refund recorded as succeeded","explanation":"On gateway error the code only logs, then inserts a refund with status 'succeeded' and null gatewayRef. Rethrow a RefundError (e.g. 502) and do not record a successful refund."},
+{"line":47,"severity":"high","title":"Fee and net are non-integer cents","explanation":"amountCents * 0.029 yields fractional values, so netCents and feeCents are not integers. Use feeCents = Math.round(amountCents * 29 / 1000) and netCents = amountCents - feeCents."},
+{"line":27,"severity":"low","title":"Mutates caller's body object","explanation":"body.reason is assigned in place. Use a local const reason = body.reason ?? 'unspecified'."},
+{"line":84,"severity":"low","title":"Sort mutates db result array","explanation":"sort() mutates the array returned by db; copy with [...refunds] first and compare createdAt via getTime() if they may be Dates."}
+]

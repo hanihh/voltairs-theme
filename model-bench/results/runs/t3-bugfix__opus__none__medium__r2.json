@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "task": "t3-bugfix",
+  "model": "opus",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t3-bugfix__opus__none__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 34.1,
+  "cost_usd": 0.2214012,
+  "num_turns": 11,
+  "duration_ms": 33310,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 13729,
+   "cache_read_input_tokens": 119646,
+   "output_tokens": 4380,
+   "output_tokens_details": {
+    "thinking_tokens": 517
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13729,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 107,
+     "cache_read_input_tokens": 28682,
+     "cache_creation_input_tokens": 2927,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2927
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 4380,
+    "cacheReadInputTokens": 119646,
+    "cacheCreationInputTokens": 13729,
+    "webSearchRequests": 0,
+    "costUSD": 0.2214012,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 517,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 13729,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I fixed all four bugs in `scheduler.py` (back-to-back bookings no longer conflict, calendars no longer share bookings, the weekly `until` date is included, and DST-day free slots now run 09:00\u201317:00 local) and added tests in `tests/test_scheduler.py`; all 6 tests pass.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 3,
+   "Read": 2,
+   "Edit": 5
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

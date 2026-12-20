@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "opus",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 3,
+  "id": "t4-review__opus__superpowers__medium__r3",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 21.8,
+  "cost_usd": 0.1530458,
+  "num_turns": 6,
+  "duration_ms": 20963,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 10430,
+   "cache_read_input_tokens": 120529,
+   "output_tokens": 2273,
+   "output_tokens_details": {
+    "thinking_tokens": 473
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 10430,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 114,
+     "cache_read_input_tokens": 28296,
+     "cache_creation_input_tokens": 170,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 170
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 2273,
+    "cacheReadInputTokens": 120529,
+    "cacheCreationInputTokens": 10430,
+    "webSearchRequests": 0,
+    "costUSD": 0.1530458,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 473,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 10430,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I wrote 8 findings to `review.json`, including five high-severity ones: a missing merchant ownership check, a 30-day refund window that closes after about 43 minutes, a race that allows refunds over the order total, retries that refund twice, and gateway failures recorded as successful refunds.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "using-superpowers"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 8,
+  "precision": 0.75,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

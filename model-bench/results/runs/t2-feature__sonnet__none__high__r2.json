@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "task": "t2-feature",
+  "model": "sonnet",
+  "skill": "none",
+  "effort": "high",
+  "rep": 2,
+  "id": "t2-feature__sonnet__none__high__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 66.7,
+  "cost_usd": 0.2292099,
+  "num_turns": 11,
+  "duration_ms": 65933,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 20686,
+   "cache_read_input_tokens": 230939,
+   "output_tokens": 12334,
+   "output_tokens_details": {
+    "thinking_tokens": 1024
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20686,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 77,
+     "cache_read_input_tokens": 37792,
+     "cache_creation_input_tokens": 715,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 715
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 12334,
+    "cacheReadInputTokens": 230939,
+    "cacheCreationInputTokens": 20686,
+    "webSearchRequests": 0,
+    "costUSD": 0.2292099,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1024,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 20686,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Pricing v2 is implemented in `src/pricing.js`, which exports `priceCart` and `PricingError`. The new tests are in `test/pricing-v2.test.js`, and `npm test` passes all 14 tests.",
+  "permission_denials": 1,
+  "tools": {
+   "Bash": 6,
+   "Write": 2,
+   "Edit": 2
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 20,
+  "hidden_total": 20,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

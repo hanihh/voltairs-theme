@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "task": "t2-feature",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t2-feature__haiku__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 56.0,
+  "cost_usd": 0.016261130000000002,
+  "num_turns": 12,
+  "duration_ms": 55277,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 28414,
+   "cache_read_input_tokens": 331883,
+   "output_tokens": 14515,
+   "output_tokens_details": {
+    "thinking_tokens": 5807
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28414,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 789,
+     "cache_read_input_tokens": 45886,
+     "cache_creation_input_tokens": 477,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 477
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 14515,
+    "cacheReadInputTokens": 331883,
+    "cacheCreationInputTokens": 28414,
+    "webSearchRequests": 0,
+    "costUSD": 0.016261130000000002,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 5807,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 28414,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Pricing v2 is implemented in `src/pricing.js` with new tests in `test/pricing-v2.test.js`, but I could not run `npm test` because Bash was denied after the first run, so the tests are unverified.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 2,
+   "Bash": 4,
+   "Write": 2,
+   "Edit": 1
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "test-driven-development"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 20,
+  "hidden_total": 20,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

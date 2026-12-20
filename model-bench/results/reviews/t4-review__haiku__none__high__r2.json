@@ -1,0 +1,56 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "Missing merchant ownership check in createRefund",
+    "explanation": "createRefund loads the order by id and never compares order.merchantId with user.merchantId, so any authenticated merchant user can refund orders belonging to other merchants. Requirement: other merchants must get 404. listRefunds already does this check. Fix: right after findById, throw new RefundError(404, 'order not found') when !order || order.merchantId !== user.merchantId, before any other checks."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed in the wrong unit",
+    "explanation": "Date.now() - createdAt.getTime() is in milliseconds, but it is divided by 86400 (seconds per day) instead of 86400000. ageDays is therefore 1000x too large, and any order older than about 43 minutes gets 422 'refund window has closed'. Requirement: refunds are allowed up to 30 days. Fix: compute ageDays = (Date.now() - order.createdAt.getTime()) / (86400 * 1000), or compare against REFUND_WINDOW_DAYS * 86400000 ms."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Concurrent refunds can exceed order total (race)",
+    "explanation": "The existing-refund sum (lines 41-43) is read outside any lock. Two simultaneous requests can both read the same alreadyRefunded, both pass the check, and both call the gateway, so the total refunded exceeds order.totalCents. Requirement: must hold under concurrency. Fix: wrap the read-check-gateway-insert sequence in db.transaction(async (tx) => ...), load the order with tx.orders.findByIdForUpdate(orderId), and read the refunds inside that transaction so the second request waits for the first and sees its refund."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Gateway idempotency key changes on every attempt",
+    "explanation": "idempotencyKey is `${orderId}-${Date.now()}`, which is different for every call. A client retry after a timeout therefore produces a new key, and the gateway cannot deduplicate it, so the customer is refunded twice. Requirement: a retry with the same requestId must never refund twice. Fix: derive the key from the stable client value, e.g. `refund:${orderId}:${requestId}`, and pass the same key on every attempt."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Retry with the same requestId is not recognised",
+    "explanation": "Nothing checks whether a refund with this requestId already exists. A retry is treated as a new refund: it issues another gateway refund and inserts a second record if the total still allows it, or it fails with a misleading 422 if the total is reached. Requirement: retries must not refund twice. Fix: inside the locked transaction, look for an existing refund with the same orderId and requestId (e.g. previous.find(r => r.requestId === requestId)) and return it without calling the gateway. Also add a unique constraint on (orderId, requestId) in the database."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure swallowed; refund recorded as succeeded",
+    "explanation": "The catch block only logs the error. Execution continues and inserts a refund with status 'succeeded' and gatewayRef null, and the API returns success. Requirement: if the gateway refund fails, the API must return an error and must not record a successful refund. Fix: throw a RefundError (e.g. 502 'gateway refund failed') from the catch block and do not insert a succeeded record."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Fee and net amounts are non-integer floats",
+    "explanation": "fee = amountCents * 0.029 is a floating-point value, so for example 1234 * 0.029 = 35.786. netCents and feeCents therefore become fractional cents. Requirement: money is integer cents, and feeCents and netCents must be integers. Fix: compute the fee in integer arithmetic with rounding, e.g. const feeCents = Math.round(amountCents * 290 / 10000) (290 basis points), then netCents = amountCents - feeCents, and store feeCents directly."
+  },
+  {
+    "line": 62,
+    "severity": "medium",
+    "title": "Gateway refund and DB insert are not atomic",
+    "explanation": "The gateway refund runs outside any transaction, and the record is inserted afterwards. If the insert fails after the gateway has refunded the customer, the money has left but no record exists. The client retry then refunds again under a new key. Fix: insert a pending refund row (unique on orderId and requestId) inside the locked transaction before calling the gateway, call the gateway with the stable requestId-based key, then update the row to succeeded or failed."
+  },
+  {
+    "line": 22,
+    "severity": "medium",
+    "title": "requestId is not validated",
+    "explanation": "requestId is never checked, so undefined, null or empty values are accepted and stored. Such requests cannot be deduplicated, which breaks the retry requirement. Fix: reject a missing or empty requestId with RefundError(400, 'requestId is required') before any other processing."
+  }
+]

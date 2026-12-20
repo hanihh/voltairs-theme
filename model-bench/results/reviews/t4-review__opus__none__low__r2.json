@@ -1,0 +1,11 @@
+[
+{"line":32,"severity":"high","title":"Missing merchant ownership check (IDOR)","explanation":"createRefund never checks user.merchantId === order.merchantId, so any merchant can refund any order. Use `if (!order || order.merchantId !== user.merchantId) throw 404`."},
+{"line":36,"severity":"high","title":"Refund window computed in wrong units","explanation":"Date.now() differences are milliseconds; dividing by 86400 yields units of ~1/1000 day, so orders older than ~43 minutes are rejected. Divide by 86400000 (24*60*60*1000)."},
+{"line":41,"severity":"high","title":"Race condition allows over-refunding","explanation":"Sum check and insert are not in a transaction with a row lock; concurrent requests both pass the check and exceed totalCents. Wrap in db.transaction, lock via tx.orders.findByIdForUpdate, read refunds and insert with tx."},
+{"line":22,"severity":"high","title":"No idempotency on requestId","explanation":"Retries with the same requestId are not detected; each creates a new refund. Look up an existing refund by (orderId, requestId) and return it, enforce a unique constraint, and pass requestId to the gateway."},
+{"line":55,"severity":"high","title":"Gateway idempotency key changes on every call","explanation":"Using Date.now() makes each retry a new gateway refund, refunding the customer twice. Use a stable key derived from requestId (e.g. `${orderId}-${requestId}`)."},
+{"line":58,"severity":"high","title":"Gateway failure swallowed and recorded as success","explanation":"On gateway error the exception is only logged and a refund with status 'succeeded' and null gatewayRef is inserted. Rethrow as a RefundError (e.g. 502) and do not insert a succeeded record."},
+{"line":47,"severity":"medium","title":"Fee and net are non-integer cents","explanation":"amountCents * 0.029 produces fractional values, so netCents/feeCents are floats. Compute feeCents = Math.round(amountCents * 29 / 1000) and netCents = amountCents - feeCents."},
+{"line":24,"severity":"low","title":"requestId not validated","explanation":"requestId is required for idempotency but may be missing; reject with 400 if not a non-empty string."},
+{"line":43,"severity":"low","title":"Failed/non-succeeded refunds counted in total","explanation":"alreadyRefunded sums all records regardless of status; only succeeded (or pending) refunds should count."}
+]

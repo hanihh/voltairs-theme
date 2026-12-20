@@ -83,8 +83,15 @@ def judge_results(cells):
     both = [x for x in by_cmp.values() if len(x) == 2]
     agree = sum(1 for x in both if len(set(x.values())) == 1)
     pos_a = sum(1 for v in vs if v["winner"] == "A") / len(vs)
+    bj = defaultdict(lambda: [0.0, 0])
+    for v in vs:
+        for side in "AB":
+            m = v[side + "_run"].split("__")[1]
+            bj[(v["judge"], m)][0] += 1 if v["winner"] == side else 0.5 if v["winner"] == "tie" else 0
+            bj[(v["judge"], m)][1] += 1
+    by_judge = {f"{j} judge on {m}": round(a / n, 3) for (j, m), (a, n) in bj.items()}
     return dict(cells=stats, n_verdicts=len(vs), judge_agreement=round(agree / len(both), 3) if both else None,
-                position_A_rate=round(pos_a, 3), judge_cost=round(sum(v.get("cost_usd") or 0 for v in vs), 2))
+                position_A_rate=round(pos_a, 3), by_judge=by_judge, judge_cost=round(sum(v.get("cost_usd") or 0 for v in vs), 2))
 
 
 def aggregate(rows):
@@ -114,11 +121,11 @@ def recommend(cells, judge):
             continue
         if task == "t1-dashboard" and judge:
             best = max(judge["cells"].values(), key=lambda s: s["bt"])
-            ok = [c for c in cs if c["success_rate"] >= 0.67 and f"{c['model']}+{c['skill']}" in judge["cells"]
+            ok = [c for c in cs if c["success_rate"] >= 0.66 and f"{c['model']}+{c['skill']}" in judge["cells"]
                   and judge["cells"][f"{c['model']}+{c['skill']}"]["ci_high"] >= best["bt"]]
             bar = "all functional checks pass in >= 2 of 3 runs AND judged quality not clearly below the best setup (95% CI overlaps)"
         else:
-            ok = [c for c in cs if c["success_rate"] >= 0.67]
+            ok = [c for c in cs if c["success_rate"] >= 0.66]
             bar = "hidden tests / key fully met in >= 2 of 3 runs"
         pick = min(ok, key=lambda c: c["cost_per_success"]) if ok else None
         rec[task] = dict(bar=bar, pick=pick, candidates=len(ok))
@@ -152,7 +159,7 @@ def report(rows, cells, judge, rec):
         L.append("")
         hdr = "| Model | Skill | Effort | Runs | Success | Mean score | Mean cost | Cost per success | Mean time | Skill used |"
         if t == "t1-dashboard" and judge:
-            hdr = hdr[:-1] + " Judge Elo (95% CI) | Judge win rate |"
+            hdr = hdr + " Judge Elo (95% CI) | Judge win rate |"
         L.append(hdr); L.append("|" + "---|" * (hdr.count("|") - 1))
         for c in sorted(cs, key=lambda c: (c["effort"] != "medium", ["haiku", "sonnet", "opus"].index(c["model"]), c["skill"])):
             su = c["skill_used_rate"]
@@ -165,6 +172,25 @@ def report(rows, cells, judge, rec):
                 line += (f" {j['elo']} ({elo(j['ci_low'])}-{elo(j['ci_high'])}) | {j['win_rate']:.0%} |" if j and c["effort"] == "medium" else " | |")
             L.append(line)
         L.append("")
+    # Quality vs cost frontier for the design task.
+    if judge:
+        L.append("## Dashboard: quality vs cost frontier")
+        L.append("")
+        L.append("A setup is on the frontier when no other setup is both cheaper and judged better. "
+                 "Elo gap -> expected win rate: 100 = 64%, 200 = 76%, 400 = 91%.")
+        L.append("")
+        L.append("| Setup | Mean cost | Judge Elo | Functional success | On frontier |")
+        L.append("|---|---|---|---|---|")
+        t1 = [c for c in cells if c["task"] == "t1-dashboard" and c["effort"] == "medium"]
+        for c in sorted(t1, key=lambda c: c["mean_cost"]):
+            j = judge["cells"][f"{c['model']}+{c['skill']}"]
+            dominated = any(o["mean_cost"] < c["mean_cost"] and judge["cells"][f"{o['model']}+{o['skill']}"]["elo"] > j["elo"] for o in t1)
+            L.append(f"| {c['model']} + {c['skill']} | {fmt_money(c['mean_cost'])} | {j['elo']} | {c['success_rate']:.0%} | {'yes' if not dominated else ''} |")
+        L.append("")
+        if judge.get("by_judge"):
+            L.append("Judge bias check (win rate of each model's dashboards, per judge): " + "; ".join(
+                f"{k}: {v:.0%}" for k, v in sorted(judge["by_judge"].items())) + ".")
+            L.append("")
     # Skill lift per model: the "junior + training vs senior" question.
     L.append("## Skill lift per model (does a skill help the small model more?)")
     L.append("")
@@ -194,7 +220,7 @@ def report(rows, cells, judge, rec):
         L.append("")
         L.append("| Task | Model | low: success / cost | medium: success / cost | high: success / cost |")
         L.append("|---|---|---|---|---|")
-        for t in TASK_NAMES:
+        for t in [t for t in TASK_NAMES if t != "t1-dashboard"]:
             for m in ["haiku", "sonnet", "opus"]:
                 parts = []
                 for e in ["low", "medium", "high"]:

@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "task": "t3-bugfix",
+  "model": "haiku",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t3-bugfix__haiku__superpowers__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 32.7,
+  "cost_usd": 0.01162715,
+  "num_turns": 18,
+  "duration_ms": 31897,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 26861,
+   "cache_read_input_tokens": 278035,
+   "output_tokens": 6946,
+   "output_tokens_details": {
+    "thinking_tokens": 3170
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 26861,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 96,
+     "cache_read_input_tokens": 45243,
+     "cache_creation_input_tokens": 279,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 279
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 6946,
+    "cacheReadInputTokens": 278035,
+    "cacheCreationInputTokens": 26861,
+    "webSearchRequests": 0,
+    "costUSD": 0.01162715,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3170,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 26861,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "All four bugs are fixed in `scheduler.py` with a test for each, and `python3 -m pytest -q` passes 5/5.",
+  "permission_denials": 0,
+  "tools": {
+   "Skill": 3,
+   "Bash": 4,
+   "Read": 2,
+   "Edit": 5
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "systematic-debugging",
+   "test-driven-development"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 10,
+  "hidden_total": 10,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

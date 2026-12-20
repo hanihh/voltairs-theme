@@ -1,0 +1,44 @@
+[
+  {
+    "line": 31,
+    "severity": "high",
+    "title": "No merchant ownership check in createRefund",
+    "explanation": "createRefund loads the order by id and never compares order.merchantId with user.merchantId, so a merchant can refund another merchant's orders. The ticket requires other merchants to get 404. Fix: after findById, throw RefundError(404, 'order not found') if !order or order.merchantId !== user.merchantId (as listRefunds already does)."
+  },
+  {
+    "line": 36,
+    "severity": "high",
+    "title": "Refund window computed in wrong units",
+    "explanation": "getTime() returns milliseconds but the code divides by 86400 (seconds per day), so ageDays is 1000x too large. Refunds are rejected after roughly 43 minutes instead of 30 days. Fix: divide by 86400000 (ms per day), or compare against REFUND_WINDOW_DAYS * 86400000 ms."
+  },
+  {
+    "line": 41,
+    "severity": "high",
+    "title": "Race allows refunds to exceed order total",
+    "explanation": "The already-refunded sum is read with a plain query and the insert happens later, with no transaction and no row lock. Two concurrent requests can both pass the check at line 43 and together refund more than order.totalCents. The ticket requires db.transaction with tx.orders.findByIdForUpdate(orderId) around the read, check, gateway call and insert, and the sum must be read inside that transaction."
+  },
+  {
+    "line": 55,
+    "severity": "high",
+    "title": "Retries with same requestId can double refund",
+    "explanation": "The gateway idempotencyKey is `${orderId}-${Date.now()}`, which changes on every retry, so the gateway cannot deduplicate. requestId is also never checked against existing refunds before refunding, and it is not validated as present (line 22). A client retry after a timeout therefore refunds the customer again. Fix: require requestId, look up an existing refund by (orderId, requestId) inside the transaction and return it if found, and use a stable key such as `refund:${orderId}:${requestId}` for the gateway call."
+  },
+  {
+    "line": 58,
+    "severity": "high",
+    "title": "Gateway failure is swallowed and a success is recorded",
+    "explanation": "The catch block only logs the error. Execution then continues to insert a refund with status 'succeeded' and gatewayRef null. The ticket requires an error response and no successful refund record when the gateway fails. Fix: rethrow (or throw a RefundError 502) from the catch and do not insert the row, or insert with a failed status only if the design requires an audit trail."
+  },
+  {
+    "line": 47,
+    "severity": "high",
+    "title": "Fee and net amounts are not integer cents",
+    "explanation": "amountCents * 0.029 produces a fractional value (for example 1000 * 0.029 = 29.000000000000004 and 333 * 0.029 is fractional), so netCents on line 48 and feeCents on line 67 are non-integers. The ticket requires integer cents. Fix: compute const feeCents = Math.round(amountCents * PROCESSING_FEE_RATE) (or use integer basis points), then netCents = amountCents - feeCents."
+  },
+  {
+    "line": 22,
+    "severity": "low",
+    "title": "requestId is not validated",
+    "explanation": "requestId is destructured from body and stored without checking that it is a non-empty string. Without it there is no way to deduplicate retries, so a missing or undefined requestId leads to duplicate refunds. Fix: reject the request with 400 if requestId is missing or not a non-empty string."
+  }
+]

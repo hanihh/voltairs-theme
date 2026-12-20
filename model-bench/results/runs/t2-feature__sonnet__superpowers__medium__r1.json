@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "task": "t2-feature",
+  "model": "sonnet",
+  "skill": "superpowers",
+  "effort": "medium",
+  "rep": 1,
+  "id": "t2-feature__sonnet__superpowers__medium__r1",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 58.6,
+  "cost_usd": 0.2240226,
+  "num_turns": 12,
+  "duration_ms": 57799,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 25124,
+   "cache_read_input_tokens": 170626,
+   "output_tokens": 10644,
+   "output_tokens_details": {
+    "thinking_tokens": 1048
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 25124,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 135,
+     "cache_read_input_tokens": 38455,
+     "cache_creation_input_tokens": 3815,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3815
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 10644,
+    "cacheReadInputTokens": 170626,
+    "cacheCreationInputTokens": 25124,
+    "webSearchRequests": 0,
+    "costUSD": 0.2240226,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1048,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 25124,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "I implemented pricing v2 in `src/pricing.js` per `SPEC.md`, keeping `priceCart` and exporting `PricingError`; `npm test` passes all 19 tests.\n\nI wrote the new tests in `test/v2.test.js` after an earlier Bash call was denied, so I wrote them in the same step as the implementation. I never saw them fail first, which departs from the test-first skill.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 2,
+   "Read": 1,
+   "Bash": 3,
+   "Write": 2,
+   "Edit": 1
+  },
+  "skills_invoked": [
+   "using-superpowers",
+   "test-driven-development"
+  ],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "hidden_passed": 20,
+  "hidden_total": 20,
+  "score": 1.0,
+  "success": true,
+  "failed": []
+ }
+}

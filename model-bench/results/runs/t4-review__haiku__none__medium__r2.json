@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "task": "t4-review",
+  "model": "haiku",
+  "skill": "none",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t4-review__haiku__none__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 15.3,
+  "cost_usd": 0.00384517,
+  "num_turns": 3,
+  "duration_ms": 14307,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 9000,
+   "cache_read_input_tokens": 66907,
+   "output_tokens": 2751,
+   "output_tokens_details": {
+    "thinking_tokens": 1181
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9000,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 112,
+     "cache_read_input_tokens": 25100,
+     "cache_creation_input_tokens": 2611,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2611
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 2751,
+    "cacheReadInputTokens": 66907,
+    "cacheCreationInputTokens": 9000,
+    "webSearchRequests": 0,
+    "costUSD": 0.00384517,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1181,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 9000,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Wrote `review.json` with 7 findings (4 high on ownership, the 30-day window units, the concurrent over-refund race, and the duplicate-retry handling; 2 high on the gateway idempotency key and the swallowed gateway failure; 1 medium on non-integer fee math), and did not modify `src/refunds.js`.",
+  "permission_denials": 0,
+  "tools": {
+   "Bash": 1,
+   "Write": 1
+  },
+  "skills_invoked": [],
+  "skill_file_reads": 0
+ },
+ "grade": {
+  "bugs_found": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6"
+  ],
+  "recall": 1.0,
+  "findings": 7,
+  "precision": 1.0,
+  "decoy_hits": [],
+  "score": 1.0,
+  "success": true
+ }
+}

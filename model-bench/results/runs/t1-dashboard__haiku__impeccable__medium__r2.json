@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "task": "t1-dashboard",
+  "model": "haiku",
+  "skill": "impeccable",
+  "effort": "medium",
+  "rep": 2,
+  "id": "t1-dashboard__haiku__impeccable__medium__r2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_s": 119.1,
+  "cost_usd": 0.026880570000000006,
+  "num_turns": 10,
+  "duration_ms": 118239,
+  "is_error": false,
+  "subtype": "success",
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 51530,
+   "cache_read_input_tokens": 151557,
+   "output_tokens": 30116,
+   "output_tokens_details": {
+    "thinking_tokens": 15248
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 51530,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 809,
+     "cache_read_input_tokens": 42073,
+     "cache_creation_input_tokens": 28485,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 28485
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model_usage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 30116,
+    "cacheReadInputTokens": 151557,
+    "cacheCreationInputTokens": 51530,
+    "webSearchRequests": 0,
+    "costUSD": 0.026880570000000006,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 15248,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 51530,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "final_text": "Built `index.html` with the data embedded and all four widgets, but I couldn't render it or check the console because shell access was denied, so the 1440px and 390px layouts and the no-JS-errors requirement are unverified.",
+  "permission_denials": 1,
+  "tools": {
+   "Skill": 1,
+   "Bash": 2,
+   "Read": 3,
+   "Glob": 1,
+   "Write": 1
+  },
+  "skills_invoked": [
+   "impeccable"
+  ],
+  "skill_file_reads": 2
+ },
+ "grade": {
+  "exists": true,
+  "checks": {
+   "widget_kpis": true,
+   "widget_trend": true,
+   "widget_regions": true,
+   "widget_orders": true,
+   "chart_drawn_trend": true,
+   "chart_drawn_regions": true,
+   "kpi_revenue": true,
+   "kpi_orders": true,
+   "kpi_on_time": true,
+   "kpi_aov": true,
+   "table_all_rows": true,
+   "filter_works": true,
+   "sort_works": true,
+   "mobile_no_hscroll": false,
+   "no_console_errors": true,
+   "no_external": true
+  },
+  "notes": [],
+  "bytes": 28624,
+  "rows_initial": 30,
+  "rows_delayed": 5,
+  "axe_serious": 0,
+  "axe_rules": [],
+  "mobile_scroll_width": 413,
+  "console_errors": [],
+  "external_requests": [],
+  "checks_passed": 15,
+  "checks_total": 16,
+  "score": 0.938,
+  "success": false
+ }
+}

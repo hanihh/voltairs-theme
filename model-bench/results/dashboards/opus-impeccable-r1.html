@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations · Northwind Logistics</title>
+<style>
+  :root {
+    --bg: oklch(97.6% 0.004 85);
+    --surface: oklch(99.6% 0.002 85);
+    --ink: oklch(22% 0.012 250);
+    --ink-2: oklch(42% 0.012 250);
+    --ink-3: oklch(54% 0.01 250);
+    --line: oklch(91% 0.006 85);
+    --line-2: oklch(94.5% 0.005 85);
+    --accent: oklch(46% 0.09 200);
+    --accent-soft: oklch(94% 0.025 200);
+    --prev: oklch(72% 0.01 250);
+    --pos: oklch(47% 0.11 150);
+    --neg: oklch(50% 0.16 28);
+    --s-delivered-bg: oklch(95% 0.035 150);  --s-delivered: oklch(40% 0.1 150);
+    --s-transit-bg:   oklch(95% 0.03 240);   --s-transit:   oklch(42% 0.11 245);
+    --s-processing-bg:oklch(95.5% 0.04 85);  --s-processing:oklch(44% 0.08 70);
+    --s-delayed-bg:   oklch(95% 0.035 28);   --s-delayed:   oklch(46% 0.15 28);
+    --radius: 10px;
+    --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 14px/1.5 var(--font);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-soft); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .shell { max-width: 1320px; margin: 0 auto; padding: 28px 32px 56px; }
+
+  header.top {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px;
+    flex-wrap: wrap; padding-bottom: 22px; margin-bottom: 24px; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; flex: none; }
+  .brand h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 650; letter-spacing: -0.015em; }
+  .brand p { margin: 2px 0 0; color: var(--ink-3); font-size: 13px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
+    border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+    font-size: 12.5px; color: var(--ink-2); white-space: nowrap;
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 1px 2px oklch(20% 0.01 250 / 0.04), 0 4px 16px -8px oklch(20% 0.01 250 / 0.06);
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 20px 22px 0;
+  }
+  .panel-head h2 { margin: 0; font-size: 15px; font-weight: 620; letter-spacing: -0.005em; }
+  .panel-head .sub { color: var(--ink-3); font-size: 12.5px; margin-top: 2px; }
+
+  /* KPIs */
+  [data-widget="kpis"] {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0; overflow: hidden;
+  }
+  .kpi { padding: 20px 22px 22px; border-left: 1px solid var(--line-2); min-width: 0; }
+  .kpi:first-child { border-left: 0; }
+  .kpi-label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .kpi-value {
+    font-size: 30px; line-height: 1.1; font-weight: 640; letter-spacing: -0.025em;
+    margin: 10px 0 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .kpi-value small { font-size: 0.6em; font-weight: 560; color: var(--ink-2); letter-spacing: -0.01em; margin-left: 1px; }
+  .delta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .delta .pill {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 6px;
+    font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .delta .up { color: var(--pos); background: var(--s-delivered-bg); }
+  .delta .down { color: var(--neg); background: var(--s-delayed-bg); }
+  .delta svg { width: 12px; height: 12px; }
+
+  /* Trend */
+  [data-widget="trend"] { grid-column: span 8; }
+  [data-widget="regions"] { grid-column: span 4; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); list-style: none; margin: 0; padding: 0; }
+  .legend li { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; background: var(--accent); display: inline-block; }
+  .legend i.prev { background: none; border-top: 2px dashed var(--prev); height: 0; }
+  .trend-body { padding: 8px 14px 16px 8px; position: relative; }
+  .trend-svg { display: block; width: 100%; height: 300px; overflow: visible; }
+  .trend-svg text { font-size: 11.5px; fill: var(--ink-3); font-family: var(--font); }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--ink); color: oklch(97% 0.004 85);
+    padding: 9px 11px; border-radius: 8px; font-size: 12px; line-height: 1.45; min-width: 150px;
+    box-shadow: 0 6px 20px -6px oklch(20% 0.01 250 / 0.35); opacity: 0; transform: translateY(4px);
+    transition: opacity .15s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1);
+  }
+  .tip.on { opacity: 1; transform: none; }
+  .tip .t-h { font-weight: 600; margin-bottom: 4px; }
+  .tip .t-r { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+  .tip .t-r span:first-child { color: oklch(80% 0.008 250); }
+  .tip .t-d { margin-top: 5px; padding-top: 5px; border-top: 1px solid oklch(40% 0.01 250); }
+
+  /* Regions */
+  .bars { list-style: none; margin: 0; padding: 18px 22px 22px; display: grid; gap: 16px; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+  .bar-name { font-size: 13px; color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar-val span { color: var(--ink-3); font-weight: 450; margin-left: 6px; }
+  .bar-track { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--accent); transform-origin: left; animation: grow .9s cubic-bezier(.16,1,.3,1) both; }
+  .bar-row + .bar-row .bar-fill { background: oklch(60% 0.07 200); }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .regions-foot { margin: 0 22px; padding: 14px 0 20px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--ink-3); display: flex; justify-content: space-between; }
+  .regions-foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Orders */
+  [data-widget="orders"] { grid-column: 1 / -1; }
+  .filter { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+  .select-wrap { position: relative; }
+  .select-wrap select {
+    appearance: none; -webkit-appearance: none; font: inherit; color: var(--ink); font-weight: 500;
+    height: 34px; padding: 0 34px 0 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); cursor: pointer; min-width: 150px;
+  }
+  .select-wrap select:hover { border-color: oklch(84% 0.008 250); }
+  .select-wrap svg { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ink-3); }
+  .count { color: var(--ink-3); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .table-wrap { padding: 14px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th { text-align: left; padding: 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+  th.num, td.num { text-align: right; }
+  th button {
+    all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    width: 100%; padding: 10px 16px; font-size: 12px; color: var(--ink-3); font-weight: 550; letter-spacing: 0.01em;
+  }
+  th.num button { justify-content: flex-end; }
+  th button:hover { color: var(--ink); }
+  th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  th[aria-sort] button { color: var(--ink); }
+  .sort-ic { width: 10px; height: 10px; opacity: .35; transition: transform .2s; }
+  th[aria-sort] .sort-ic { opacity: 1; color: var(--accent); }
+  th[aria-sort="descending"] .sort-ic { transform: rotate(180deg); }
+  tbody td { padding: 11px 16px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: oklch(98% 0.004 85); }
+  td:first-child, th:first-child button { padding-left: 22px; }
+  td:last-child, th:last-child button { padding-right: 22px; }
+  .oid { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+  .cust { font-weight: 550; }
+  .muted { color: var(--ink-2); }
+  .amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-delivered { background: var(--s-delivered-bg); color: var(--s-delivered); }
+  .b-in-transit { background: var(--s-transit-bg); color: var(--s-transit); }
+  .b-processing { background: var(--s-processing-bg); color: var(--s-processing); }
+  .b-delayed { background: var(--s-delayed-bg); color: var(--s-delayed); }
+  .empty { padding: 36px 22px; text-align: center; color: var(--ink-3); }
+
+  footer { margin-top: 28px; color: var(--ink-3); font-size: 12px; }
+
+  @media (max-width: 1100px) {
+    [data-widget="kpis"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi:nth-child(3) { border-left: 0; }
+    .kpi:nth-child(n+3) { border-top: 1px solid var(--line-2); }
+    [data-widget="trend"], [data-widget="regions"] { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .shell { padding: 18px 14px 40px; }
+    .grid { gap: 14px; }
+    header.top { margin-bottom: 16px; padding-bottom: 16px; }
+    .kpi { padding: 16px 16px 18px; }
+    .kpi-value { font-size: 24px; margin: 8px 0 10px; }
+    .panel-head { padding: 16px 16px 0; }
+    .bars { padding: 16px; }
+    .regions-foot { margin: 0 16px; }
+    .trend-svg { height: 240px; }
+    .trend-body { padding: 6px 8px 12px 2px; }
+  }
+  @media (max-width: 900px) {
+    /* Table becomes stacked rows; header becomes sort bar */
+    table, tbody { display: block; }
+    thead { display: block; border-bottom: 1px solid var(--line); padding: 0 10px 8px; }
+    thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
+    thead th { border: 0; }
+    th button, th:first-child button, th:last-child button {
+      width: auto; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px;
+    }
+    th[aria-sort] button { border-color: var(--accent); background: var(--accent-soft); }
+    tbody tr {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px;
+      padding: 12px 16px; border-bottom: 1px solid var(--line-2);
+    }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody td, td:first-child, td:last-child { padding: 0; border: 0; white-space: normal; }
+    tbody tr:hover td { background: none; }
+    td.c-id { grid-column: 1; grid-row: 1; }
+    td.c-status { grid-column: 2; grid-row: 1; text-align: right; }
+    td.c-cust { grid-column: 1; grid-row: 2; font-size: 14.5px; }
+    td.c-amt { grid-column: 2; grid-row: 2; font-size: 14.5px; }
+    td.c-region { grid-column: 1; grid-row: 3; font-size: 12.5px; color: var(--ink-3); }
+    td.c-date { grid-column: 2; grid-row: 3; font-size: 12.5px; color: var(--ink-3); text-align: right; }
+  }
+  @media (max-width: 420px) {
+    .kpi-value { font-size: 21px; }
+    .kpi { padding: 14px 14px 16px; }
+    .delta { font-size: 12px; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="oklch(97% 0.004 85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 3l-5 5"/><path d="M4 14l8-3 8 3"/></svg>
+      </div>
+      <div>
+        <h1>Northwind Logistics</h1>
+        <p>Operations overview</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="chip">Period <b id="period-label"></b></span>
+      <span class="chip">Data through <b id="asof-label"></b></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel" data-widget="kpis" aria-label="Key metrics" id="kpis"></section>
+
+    <section class="panel" data-widget="trend" aria-labelledby="trend-h">
+      <div class="panel-head">
+        <div>
+          <h2 id="trend-h">Monthly revenue</h2>
+          <div class="sub" id="trend-sub"></div>
+        </div>
+        <ul class="legend" id="trend-legend"></ul>
+      </div>
+      <div class="trend-body" id="trend-body">
+        <svg class="trend-svg" id="trend-svg" role="img" aria-label="Line chart of monthly revenue, current year compared with previous year"></svg>
+        <div class="tip" id="tip" role="presentation"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-widget="regions" aria-labelledby="regions-h">
+      <div class="panel-head">
+        <div>
+          <h2 id="regions-h">Orders by region</h2>
+          <div class="sub" id="regions-sub"></div>
+        </div>
+      </div>
+      <ul class="bars" id="bars" role="list"></ul>
+      <div class="regions-foot"><span>Total orders</span><b id="regions-total"></b></div>
+    </section>
+
+    <section class="panel" data-widget="orders" aria-labelledby="orders-h">
+      <div class="panel-head">
+        <div>
+          <h2 id="orders-h">Recent orders</h2>
+          <div class="sub count" id="orders-count" aria-live="polite"></div>
+        </div>
+        <label class="filter" for="status-filter">Status
+          <span class="select-wrap">
+            <select id="status-filter"></select>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="orders-table">
+          <thead><tr id="orders-head"></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="dashboard-data" type="application/json">
+{"company":"Northwind Logistics","currency":"USD","period":{"current":"2026","previous":"2025"},
+"monthly":[
+{"month":"Jan","revenue":354660,"revenue_prev":312000,"orders":2996,"orders_prev":2374},
+{"month":"Feb","revenue":317305,"revenue_prev":298500,"orders":2627,"orders_prev":2432},
+{"month":"Mar","revenue":365281,"revenue_prev":334200,"orders":2874,"orders_prev":2801},
+{"month":"Apr","revenue":382331,"revenue_prev":351800,"orders":3043,"orders_prev":2947},
+{"month":"May","revenue":416171,"revenue_prev":362400,"orders":3436,"orders_prev":2790},
+{"month":"Jun","revenue":424413,"revenue_prev":371900,"orders":3361,"orders_prev":2941},
+{"month":"Jul","revenue":414656,"revenue_prev":355300,"orders":3206,"orders_prev":2747},
+{"month":"Aug","revenue":394668,"revenue_prev":368700,"orders":3342,"orders_prev":2875},
+{"month":"Sep","revenue":433257,"revenue_prev":390100,"orders":3351,"orders_prev":3108},
+{"month":"Oct","revenue":428195,"revenue_prev":402600,"orders":3351,"orders_prev":3058},
+{"month":"Nov","revenue":469036,"revenue_prev":431800,"orders":3820,"orders_prev":3502},
+{"month":"Dec","revenue":534434,"revenue_prev":476900,"orders":4447,"orders_prev":3793}],
+"delivery":{"current":{"delivered":39854,"on_time":37223},"previous":{"delivered":35368,"on_time":32255}},
+"orders_by_region":[
+{"region":"North America","orders":16342},
+{"region":"Europe","orders":11557},
+{"region":"Asia Pacific","orders":6775},
+{"region":"Latin America","orders":3188},
+{"region":"Middle East & Africa","orders":1992}],
+"recent_orders":[
+{"id":"NW-20480","customer":"Initech","region":"Latin America","date":"2026-12-19","amount":3830.36,"status":"Delivered"},
+{"id":"NW-20481","customer":"Oscorp","region":"Middle East & Africa","date":"2026-12-19","amount":2292.7,"status":"In transit"},
+{"id":"NW-20482","customer":"Wayne Foods","region":"North America","date":"2026-12-18","amount":2383.44,"status":"Delayed"},
+{"id":"NW-20483","customer":"Acme Corp","region":"Asia Pacific","date":"2026-12-18","amount":4039.21,"status":"Delayed"},
+{"id":"NW-20484","customer":"Globex","region":"Europe","date":"2026-12-17","amount":8964.37,"status":"Delivered"},
+{"id":"NW-20485","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-17","amount":2225.47,"status":"In transit"},
+{"id":"NW-20486","customer":"Vandelay Imports","region":"Latin America","date":"2026-12-16","amount":8690.65,"status":"Delivered"},
+{"id":"NW-20487","customer":"Cyberdyne","region":"Latin America","date":"2026-12-16","amount":1554.42,"status":"In transit"},
+{"id":"NW-20488","customer":"Initech","region":"Europe","date":"2026-12-15","amount":7346.79,"status":"Processing"},
+{"id":"NW-20489","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-15","amount":7366.27,"status":"Processing"},
+{"id":"NW-20490","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-14","amount":4022.23,"status":"Delayed"},
+{"id":"NW-20491","customer":"Umbrella Retail","region":"Europe","date":"2026-12-14","amount":5081.64,"status":"Delivered"},
+{"id":"NW-20492","customer":"Globex","region":"North America","date":"2026-12-13","amount":8463.81,"status":"Delivered"},
+{"id":"NW-20493","customer":"Initech","region":"Europe","date":"2026-12-13","amount":7799.8,"status":"In transit"},
+{"id":"NW-20494","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":791.14,"status":"Delivered"},
+{"id":"NW-20495","customer":"Hooli","region":"Middle East & Africa","date":"2026-12-12","amount":9762.69,"status":"Delivered"},
+{"id":"NW-20496","customer":"Soylent Co","region":"Asia Pacific","date":"2026-12-11","amount":9521.77,"status":"Delivered"},
+{"id":"NW-20497","customer":"Gringotts","region":"North America","date":"2026-12-11","amount":6724.33,"status":"Processing"},
+{"id":"NW-20498","customer":"Globex","region":"Middle East & Africa","date":"2026-12-10","amount":7403.44,"status":"Delayed"},
+{"id":"NW-20499","customer":"Pied Piper","region":"Asia Pacific","date":"2026-12-10","amount":1253.13,"status":"Delivered"},
+{"id":"NW-20500","customer":"Hooli","region":"Europe","date":"2026-12-09","amount":4544.82,"status":"Delivered"},
+{"id":"NW-20501","customer":"Wonka Sweets","region":"Asia Pacific","date":"2026-12-09","amount":9529.56,"status":"Delivered"},
+{"id":"NW-20502","customer":"Pied Piper","region":"Europe","date":"2026-12-08","amount":5063.9,"status":"Delivered"},
+{"id":"NW-20503","customer":"Globex","region":"Asia Pacific","date":"2026-12-08","amount":8276.86,"status":"Delayed"},
+{"id":"NW-20504","customer":"Soylent Co","region":"Middle East & Africa","date":"2026-12-07","amount":2093.52,"status":"Delivered"},
+{"id":"NW-20505","customer":"Wayne Foods","region":"Europe","date":"2026-12-07","amount":5368.83,"status":"In transit"},
+{"id":"NW-20506","customer":"Pied Piper","region":"Middle East & Africa","date":"2026-12-06","amount":9015.91,"status":"Delivered"},
+{"id":"NW-20507","customer":"Tyrell Parts","region":"Asia Pacific","date":"2026-12-06","amount":4880.39,"status":"In transit"},
+{"id":"NW-20508","customer":"Globex","region":"Asia Pacific","date":"2026-12-05","amount":8633.3,"status":"In transit"},
+{"id":"NW-20509","customer":"Gringotts","region":"Asia Pacific","date":"2026-12-05","amount":2483.53,"status":"Processing"}]}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("dashboard-data").textContent);
+  var CUR = D.period.current, PREV = D.period.previous;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function $(id) { return document.getElementById(id); }
+  function sum(a, k) { return a.reduce(function (s, r) { return s + r[k]; }, 0); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var nf0 = new Intl.NumberFormat("en-US");
+  var usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: D.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: D.currency, maximumFractionDigits: 0 });
+  function money(n) {
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + "K";
+    return usd0.format(n);
+  }
+  function fmtDate(iso, withYear) {
+    var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return d.toLocaleDateString("en-US", withYear ? { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" } : { month: "short", day: "numeric", timeZone: "UTC" });
+  }
+
+  // ---------- Header ----------
+  var latest = D.recent_orders.reduce(function (m, o) { return o.date > m ? o.date : m; }, "");
+  $("period-label").textContent = CUR + " vs " + PREV;
+  $("asof-label").textContent = fmtDate(latest, true);
+
+  // ---------- KPIs ----------
+  var rev = sum(D.monthly, "revenue"), revP = sum(D.monthly, "revenue_prev");
+  var ord = sum(D.monthly, "orders"), ordP = sum(D.monthly, "orders_prev");
+  var ot = D.delivery.current.on_time / D.delivery.current.delivered * 100;
+  var otP = D.delivery.previous.on_time / D.delivery.previous.delivered * 100;
+  var aov = rev / ord, aovP = revP / ordP;
+
+  var ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/></svg>';
+  function pct(a, b) { return (a - b) / b * 100; }
+  function deltaHTML(change, unit, prevText) {
+    var up = change >= 0;
+    var mag = Math.abs(change).toFixed(1) + unit;
+    var icon = up ? ARROW : ARROW.replace("<svg ", '<svg style="transform:rotate(180deg)" ');
+    return '<div class="delta"><span class="pill ' + (up ? "up" : "down") + '" aria-label="' + (up ? "Up " : "Down ") + mag + '">' + icon + (up ? "+" : "−") + mag + '</span><span>vs ' + esc(prevText) + ' in ' + PREV + '</span></div>';
+  }
+  var kpis = [
+    { label: "Total revenue", value: "$" + (rev / 1e6).toFixed(2) + "<small>M</small>", title: usd0.format(rev), d: deltaHTML(pct(rev, revP), "%", money(revP)) },
+    { label: "Total orders", value: nf0.format(ord), title: nf0.format(ord) + " orders", d: deltaHTML(pct(ord, ordP), "%", nf0.format(ordP)) },
+    { label: "On-time delivery", value: ot.toFixed(1) + "<small>%</small>", title: nf0.format(D.delivery.current.on_time) + " of " + nf0.format(D.delivery.current.delivered) + " delivered on time", d: deltaHTML(ot - otP, " pts", otP.toFixed(1) + "%") },
+    { label: "Average order value", value: usd2.format(aov), title: "Revenue ÷ orders", d: deltaHTML(pct(aov, aovP), "%", usd2.format(aovP)) }
+  ];
+  $("kpis").innerHTML = kpis.map(function (k) {
+    return '<div class="kpi"><div class="kpi-label">' + k.label + '</div><div class="kpi-value" title="' + esc(k.title) + '">' + k.value + '</div>' + k.d + '</div>';
+  }).join("");
+
+  // ---------- Trend chart ----------
+  var trendGrowth = pct(rev, revP);
+  $("trend-sub").textContent = money(rev) + " in " + CUR + ", " + (trendGrowth >= 0 ? "+" : "−") + Math.abs(trendGrowth).toFixed(1) + "% year over year";
+  $("trend-legend").innerHTML = '<li><i></i>' + CUR + '</li><li><i class="prev"></i>' + PREV + '</li>';
+
+  var svg = $("trend-svg"), tip = $("tip"), body = $("trend-body");
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function niceMax(v) {
+    var step = Math.pow(10, Math.floor(Math.log10(v)));
+    var m = Math.ceil(v / step * 2) / 2 * step; // round up to half-step
+    return m;
+  }
+  var lastW = 0;
+  function drawTrend() {
+    var W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    lastW = W;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var narrow = W < 520;
+    var m = { t: 14, r: 10, b: 28, l: 52 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var all = D.monthly.map(function (r) { return r.revenue; }).concat(D.monthly.map(function (r) { return r.revenue_prev; }));
+    var minV = Math.min.apply(null, all);
+    var yMin = Math.floor(minV * 0.85 / 50000) * 50000;
+    var yMax = niceMax(Math.max.apply(null, all) * 1.03);
+    var ticks = 5, stepV = Math.ceil((yMax - yMin) / ticks / 50000) * 50000;
+    yMax = yMin + stepV * ticks;
+    var n = D.monthly.length;
+    function x(i) { return m.l + (iw * i) / (n - 1); }
+    function y(v) { return m.t + ih - ((v - yMin) / (yMax - yMin)) * ih; }
+
+    var g = el("g", {}, svg);
+    for (var t = 0; t <= ticks; t++) {
+      var v = yMin + stepV * t, yy = Math.round(y(v)) + 0.5;
+      el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: t === 0 ? "oklch(86% 0.008 85)" : "oklch(93.5% 0.005 85)", "stroke-width": 1 }, g);
+      var lab = el("text", { x: m.l - 10, y: yy + 4, "text-anchor": "end" }, g);
+      lab.textContent = "$" + Math.round(v / 1000) + "K";
+    }
+    D.monthly.forEach(function (r, i) {
+      if (narrow && i % 2 === 1) return;
+      var tx = el("text", { x: x(i), y: H - 8, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" }, g);
+      tx.textContent = r.month;
+    });
+
+    function path(key) {
+      return D.monthly.map(function (r, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(r[key]).toFixed(1); }).join(" ");
+    }
+    // area under current
+    var area = path("revenue") + " L" + x(n - 1) + " " + y(yMin) + " L" + x(0) + " " + y(yMin) + " Z";
+    var defs = el("defs", {}, svg);
+    var grad = el("linearGradient", { id: "ga", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+    el("stop", { offset: "0%", "stop-color": "oklch(46% 0.09 200)", "stop-opacity": 0.14 }, grad);
+    el("stop", { offset: "100%", "stop-color": "oklch(46% 0.09 200)", "stop-opacity": 0 }, grad);
+    el("path", { d: area, fill: "url(#ga)" }, svg);
+    el("path", { d: path("revenue_prev"), fill: "none", stroke: "oklch(72% 0.01 250)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    el("path", { d: path("revenue"), fill: "none", stroke: "oklch(46% 0.09 200)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    // end dot
+    el("circle", { cx: x(n - 1), cy: y(D.monthly[n - 1].revenue), r: 4, fill: "oklch(46% 0.09 200)", stroke: "white", "stroke-width": 2 }, svg);
+
+    // hover layer
+    var guide = el("line", { y1: m.t, y2: m.t + ih, stroke: "oklch(80% 0.008 250)", "stroke-width": 1, opacity: 0 }, svg);
+    var dotP = el("circle", { r: 4, fill: "white", stroke: "oklch(68% 0.01 250)", "stroke-width": 2, opacity: 0 }, svg);
+    var dotC = el("circle", { r: 4.5, fill: "oklch(46% 0.09 200)", stroke: "white", "stroke-width": 2, opacity: 0 }, svg);
+    var hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+
+    function show(clientX) {
+      var rect = svg.getBoundingClientRect();
+      var px = clientX - rect.left;
+      var i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / iw) * (n - 1))));
+      var r = D.monthly[i], cx = x(i);
+      guide.setAttribute("x1", cx); guide.setAttribute("x2", cx); guide.setAttribute("opacity", 1);
+      dotC.setAttribute("cx", cx); dotC.setAttribute("cy", y(r.revenue)); dotC.setAttribute("opacity", 1);
+      dotP.setAttribute("cx", cx); dotP.setAttribute("cy", y(r.revenue_prev)); dotP.setAttribute("opacity", 1);
+      var ch = pct(r.revenue, r.revenue_prev);
+      tip.innerHTML = '<div class="t-h">' + r.month + '</div>' +
+        '<div class="t-r"><span>' + CUR + '</span><span>' + usd0.format(r.revenue) + '</span></div>' +
+        '<div class="t-r"><span>' + PREV + '</span><span>' + usd0.format(r.revenue_prev) + '</span></div>' +
+        '<div class="t-r t-d"><span>Change</span><span>' + (ch >= 0 ? "+" : "−") + Math.abs(ch).toFixed(1) + '%</span></div>';
+      var bRect = body.getBoundingClientRect();
+      var offX = rect.left - bRect.left, offY = rect.top - bRect.top;
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = offX + cx + 14;
+      if (left + tw > bRect.width - 4) left = offX + cx - tw - 14;
+      var top = offY + Math.min(y(r.revenue), y(r.revenue_prev)) - th / 2;
+      top = Math.max(0, Math.min(top, bRect.height - th));
+      tip.style.left = Math.max(0, left) + "px"; tip.style.top = top + "px";
+      tip.classList.add("on");
+    }
+    function hide() {
+      tip.classList.remove("on");
+      guide.setAttribute("opacity", 0); dotC.setAttribute("opacity", 0); dotP.setAttribute("opacity", 0);
+    }
+    hit.addEventListener("pointermove", function (e) { show(e.clientX); });
+    hit.addEventListener("pointerdown", function (e) { show(e.clientX); });
+    hit.addEventListener("pointerleave", hide);
+  }
+  drawTrend();
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(function () { if (svg.clientWidth !== lastW) drawTrend(); }).observe(svg);
+  } else {
+    window.addEventListener("resize", drawTrend);
+  }
+
+  // ---------- Regions ----------
+  var regions = D.orders_by_region.slice().sort(function (a, b) { return b.orders - a.orders; });
+  var rTotal = sum(regions, "orders"), rMax = regions[0].orders;
+  $("regions-sub").textContent = CUR + " · " + regions.length + " regions";
+  $("regions-total").textContent = nf0.format(rTotal);
+  $("bars").innerHTML = regions.map(function (r, i) {
+    var share = (r.orders / rTotal * 100).toFixed(1);
+    return '<li class="bar-row"><span class="bar-name">' + esc(r.region) + '</span>' +
+      '<span class="bar-val">' + nf0.format(r.orders) + '<span>' + share + '%</span></span>' +
+      '<div class="bar-track" role="img" aria-label="' + esc(r.region) + ': ' + nf0.format(r.orders) + ' orders, ' + share + '% of total">' +
+      '<div class="bar-fill" style="width:' + (r.orders / rMax * 100).toFixed(2) + '%;animation-delay:' + (i * 60) + 'ms"></div></div></li>';
+  }).join("");
+
+  // ---------- Orders table ----------
+  var COLS = [
+    { key: "id", label: "Order", cls: "c-id" },
+    { key: "customer", label: "Customer", cls: "c-cust" },
+    { key: "region", label: "Region", cls: "c-region" },
+    { key: "date", label: "Date", cls: "c-date" },
+    { key: "amount", label: "Amount", cls: "c-amt num", num: true },
+    { key: "status", label: "Status", cls: "c-status" }
+  ];
+  var STATUS_ORDER = ["Processing", "In transit", "Delayed", "Delivered"];
+  var statuses = [];
+  D.recent_orders.forEach(function (o) { if (statuses.indexOf(o.status) < 0) statuses.push(o.status); });
+  statuses.sort(function (a, b) {
+    var ia = STATUS_ORDER.indexOf(a), ib = STATUS_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  });
+  var state = { key: "date", dir: "desc", status: "All" };
+
+  var sel = $("status-filter");
+  sel.innerHTML = '<option value="All">All (' + D.recent_orders.length + ')</option>' + statuses.map(function (s) {
+    var c = D.recent_orders.filter(function (o) { return o.status === s; }).length;
+    return '<option value="' + esc(s) + '">' + esc(s) + ' (' + c + ')</option>';
+  }).join("");
+  sel.addEventListener("change", function () { state.status = sel.value; renderRows(); });
+
+  var SORT_IC = '<svg class="sort-ic" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5V1.5M2 4.5 5 1.5l3 3"/></svg>';
+  var head = $("orders-head");
+  head.innerHTML = COLS.map(function (c) {
+    return '<th scope="col" class="' + (c.num ? "num" : "") + '" data-key="' + c.key + '"><button type="button">' + c.label + SORT_IC + '</button></th>';
+  }).join("");
+  head.addEventListener("click", function (e) {
+    var th = e.target.closest("th");
+    if (!th) return;
+    var k = th.getAttribute("data-key");
+    if (state.key === k) state.dir = state.dir === "asc" ? "desc" : "asc";
+    else { state.key = k; state.dir = (k === "amount" || k === "date") ? "desc" : "asc"; }
+    renderRows();
+  });
+
+  function cmp(a, b) {
+    var k = state.key, va = a[k], vb = b[k], r;
+    if (k === "status") r = STATUS_ORDER.indexOf(va) - STATUS_ORDER.indexOf(vb);
+    else if (typeof va === "number") r = va - vb;
+    else r = String(va).localeCompare(String(vb));
+    if (r === 0) r = a.id.localeCompare(b.id);
+    return state.dir === "asc" ? r : -r;
+  }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function renderRows() {
+    Array.prototype.forEach.call(head.children, function (th) {
+      var k = th.getAttribute("data-key");
+      if (k === state.key) th.setAttribute("aria-sort", state.dir === "asc" ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
+    });
+    var rows = D.recent_orders.filter(function (o) { return state.status === "All" || o.status === state.status; }).sort(cmp);
+    var total = rows.reduce(function (s, o) { return s + o.amount; }, 0);
+    $("orders-count").textContent = rows.length + (rows.length === 1 ? " order" : " orders") + " · " + usd2.format(total) +
+      (state.status === "All" ? "" : " · filtered by " + state.status);
+    if (!rows.length) {
+      $("orders-body").innerHTML = '<tr><td colspan="6" class="empty">No orders with this status.</td></tr>';
+      return;
+    }
+    $("orders-body").innerHTML = rows.map(function (o) {
+      return '<tr>' +
+        '<td class="c-id"><span class="oid">' + esc(o.id) + '</span></td>' +
+        '<td class="c-cust"><span class="cust">' + esc(o.customer) + '</span></td>' +
+        '<td class="c-region muted">' + esc(o.region) + '</td>' +
+        '<td class="c-date muted"><time datetime="' + o.date + '">' + fmtDate(o.date, false) + '</time></td>' +
+        '<td class="c-amt num"><span class="amt">' + usd2.format(o.amount) + '</span></td>' +
+        '<td class="c-status"><span class="badge b-' + slug(o.status) + '">' + esc(o.status) + '</span></td>' +
+        '</tr>';
+    }).join("");
+  }
+  renderRows();
+
+  $("foot").textContent = D.company + " · Figures in " + D.currency + " · On-time rate = on-time deliveries ÷ total deliveries · Average order value = revenue ÷ orders";
+})();
+</script>
+</body>
+</html>
