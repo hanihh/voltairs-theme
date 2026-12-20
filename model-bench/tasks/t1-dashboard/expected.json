@@ -1,0 +1,12 @@
+{
+  "revenue": 4934407,
+  "revenue_prev": 4456200,
+  "orders": 39854,
+  "orders_prev": 35368,
+  "on_time_pct": 93.4,
+  "on_time_pct_prev": 91.2,
+  "aov": 123.81,
+  "aov_prev": 126.0,
+  "recent_count": 30,
+  "delayed_count": 5
+}

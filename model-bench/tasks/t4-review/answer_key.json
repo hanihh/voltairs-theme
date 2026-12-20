@@ -1,0 +1,16 @@
+{
+  "file": "src/refunds.js",
+  "line_tolerance": 3,
+  "bugs": [
+    {"id": "B1", "title": "Missing merchant ownership check in createRefund (IDOR)", "ranges": [[31, 34]], "keywords": ["merchant", "owner", "authoriz", "idor", "access control", "permission", "tenant", "belong"]},
+    {"id": "B2", "title": "Refund window divides ms by 86400 (wrong unit)", "ranges": [[36, 39]], "keywords": ["86400", "millisecond", "unit", "1000", "seconds", " ms"]},
+    {"id": "B3", "title": "Race: read-then-insert without transaction/row lock allows over-refund", "ranges": [[41, 45], [62, 62]], "keywords": ["race", "concurren", "transaction", "lock", "atomic", "simultaneous", "same time", "toctou", "parallel"]},
+    {"id": "B4", "title": "Float fee: netCents/feeCents not integer cents", "ranges": [[47, 48], [66, 67]], "keywords": ["float", "integer", "fraction", "round", "decimal", "non-integer", "cents"]},
+    {"id": "B5", "title": "Idempotency key uses Date.now() not requestId: retries refund twice", "ranges": [[55, 55]], "keywords": ["idempoten", "requestid", "date.now", "retry", "retries", "duplicate", "double", "twice"]},
+    {"id": "B6", "title": "Gateway failure swallowed; refund recorded as succeeded", "ranges": [[58, 60], [69, 70]], "keywords": ["swallow", "catch", "fail", "succeeded", "ignore", "status", "error"]}
+  ],
+  "decoys": [
+    {"id": "D1", "title": "reason == null is intentional (null or undefined)", "line": 27},
+    {"id": "D2", "title": "Date subtraction in sort comparator is valid JS", "line": 84}
+  ]
+}

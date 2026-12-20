@@ -1,0 +1,368 @@
+{
+  "company": "Northwind Logistics",
+  "currency": "USD",
+  "period": {
+    "current": "2026",
+    "previous": "2025"
+  },
+  "monthly": [
+    {
+      "month": "Jan",
+      "revenue": 354660,
+      "revenue_prev": 312000,
+      "orders": 2996,
+      "orders_prev": 2374
+    },
+    {
+      "month": "Feb",
+      "revenue": 317305,
+      "revenue_prev": 298500,
+      "orders": 2627,
+      "orders_prev": 2432
+    },
+    {
+      "month": "Mar",
+      "revenue": 365281,
+      "revenue_prev": 334200,
+      "orders": 2874,
+      "orders_prev": 2801
+    },
+    {
+      "month": "Apr",
+      "revenue": 382331,
+      "revenue_prev": 351800,
+      "orders": 3043,
+      "orders_prev": 2947
+    },
+    {
+      "month": "May",
+      "revenue": 416171,
+      "revenue_prev": 362400,
+      "orders": 3436,
+      "orders_prev": 2790
+    },
+    {
+      "month": "Jun",
+      "revenue": 424413,
+      "revenue_prev": 371900,
+      "orders": 3361,
+      "orders_prev": 2941
+    },
+    {
+      "month": "Jul",
+      "revenue": 414656,
+      "revenue_prev": 355300,
+      "orders": 3206,
+      "orders_prev": 2747
+    },
+    {
+      "month": "Aug",
+      "revenue": 394668,
+      "revenue_prev": 368700,
+      "orders": 3342,
+      "orders_prev": 2875
+    },
+    {
+      "month": "Sep",
+      "revenue": 433257,
+      "revenue_prev": 390100,
+      "orders": 3351,
+      "orders_prev": 3108
+    },
+    {
+      "month": "Oct",
+      "revenue": 428195,
+      "revenue_prev": 402600,
+      "orders": 3351,
+      "orders_prev": 3058
+    },
+    {
+      "month": "Nov",
+      "revenue": 469036,
+      "revenue_prev": 431800,
+      "orders": 3820,
+      "orders_prev": 3502
+    },
+    {
+      "month": "Dec",
+      "revenue": 534434,
+      "revenue_prev": 476900,
+      "orders": 4447,
+      "orders_prev": 3793
+    }
+  ],
+  "delivery": {
+    "current": {
+      "delivered": 39854,
+      "on_time": 37223
+    },
+    "previous": {
+      "delivered": 35368,
+      "on_time": 32255
+    }
+  },
+  "orders_by_region": [
+    {
+      "region": "North America",
+      "orders": 16342
+    },
+    {
+      "region": "Europe",
+      "orders": 11557
+    },
+    {
+      "region": "Asia Pacific",
+      "orders": 6775
+    },
+    {
+      "region": "Latin America",
+      "orders": 3188
+    },
+    {
+      "region": "Middle East & Africa",
+      "orders": 1992
+    }
+  ],
+  "recent_orders": [
+    {
+      "id": "NW-20480",
+      "customer": "Initech",
+      "region": "Latin America",
+      "date": "2026-12-19",
+      "amount": 3830.36,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20481",
+      "customer": "Oscorp",
+      "region": "Middle East & Africa",
+      "date": "2026-12-19",
+      "amount": 2292.7,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20482",
+      "customer": "Wayne Foods",
+      "region": "North America",
+      "date": "2026-12-18",
+      "amount": 2383.44,
+      "status": "Delayed"
+    },
+    {
+      "id": "NW-20483",
+      "customer": "Acme Corp",
+      "region": "Asia Pacific",
+      "date": "2026-12-18",
+      "amount": 4039.21,
+      "status": "Delayed"
+    },
+    {
+      "id": "NW-20484",
+      "customer": "Globex",
+      "region": "Europe",
+      "date": "2026-12-17",
+      "amount": 8964.37,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20485",
+      "customer": "Tyrell Parts",
+      "region": "Asia Pacific",
+      "date": "2026-12-17",
+      "amount": 2225.47,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20486",
+      "customer": "Vandelay Imports",
+      "region": "Latin America",
+      "date": "2026-12-16",
+      "amount": 8690.65,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20487",
+      "customer": "Cyberdyne",
+      "region": "Latin America",
+      "date": "2026-12-16",
+      "amount": 1554.42,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20488",
+      "customer": "Initech",
+      "region": "Europe",
+      "date": "2026-12-15",
+      "amount": 7346.79,
+      "status": "Processing"
+    },
+    {
+      "id": "NW-20489",
+      "customer": "Soylent Co",
+      "region": "Asia Pacific",
+      "date": "2026-12-15",
+      "amount": 7366.27,
+      "status": "Processing"
+    },
+    {
+      "id": "NW-20490",
+      "customer": "Hooli",
+      "region": "Middle East & Africa",
+      "date": "2026-12-14",
+      "amount": 4022.23,
+      "status": "Delayed"
+    },
+    {
+      "id": "NW-20491",
+      "customer": "Umbrella Retail",
+      "region": "Europe",
+      "date": "2026-12-14",
+      "amount": 5081.64,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20492",
+      "customer": "Globex",
+      "region": "North America",
+      "date": "2026-12-13",
+      "amount": 8463.81,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20493",
+      "customer": "Initech",
+      "region": "Europe",
+      "date": "2026-12-13",
+      "amount": 7799.8,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20494",
+      "customer": "Hooli",
+      "region": "Middle East & Africa",
+      "date": "2026-12-12",
+      "amount": 791.14,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20495",
+      "customer": "Hooli",
+      "region": "Middle East & Africa",
+      "date": "2026-12-12",
+      "amount": 9762.69,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20496",
+      "customer": "Soylent Co",
+      "region": "Asia Pacific",
+      "date": "2026-12-11",
+      "amount": 9521.77,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20497",
+      "customer": "Gringotts",
+      "region": "North America",
+      "date": "2026-12-11",
+      "amount": 6724.33,
+      "status": "Processing"
+    },
+    {
+      "id": "NW-20498",
+      "customer": "Globex",
+      "region": "Middle East & Africa",
+      "date": "2026-12-10",
+      "amount": 7403.44,
+      "status": "Delayed"
+    },
+    {
+      "id": "NW-20499",
+      "customer": "Pied Piper",
+      "region": "Asia Pacific",
+      "date": "2026-12-10",
+      "amount": 1253.13,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20500",
+      "customer": "Hooli",
+      "region": "Europe",
+      "date": "2026-12-09",
+      "amount": 4544.82,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20501",
+      "customer": "Wonka Sweets",
+      "region": "Asia Pacific",
+      "date": "2026-12-09",
+      "amount": 9529.56,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20502",
+      "customer": "Pied Piper",
+      "region": "Europe",
+      "date": "2026-12-08",
+      "amount": 5063.9,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20503",
+      "customer": "Globex",
+      "region": "Asia Pacific",
+      "date": "2026-12-08",
+      "amount": 8276.86,
+      "status": "Delayed"
+    },
+    {
+      "id": "NW-20504",
+      "customer": "Soylent Co",
+      "region": "Middle East & Africa",
+      "date": "2026-12-07",
+      "amount": 2093.52,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20505",
+      "customer": "Wayne Foods",
+      "region": "Europe",
+      "date": "2026-12-07",
+      "amount": 5368.83,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20506",
+      "customer": "Pied Piper",
+      "region": "Middle East & Africa",
+      "date": "2026-12-06",
+      "amount": 9015.91,
+      "status": "Delivered"
+    },
+    {
+      "id": "NW-20507",
+      "customer": "Tyrell Parts",
+      "region": "Asia Pacific",
+      "date": "2026-12-06",
+      "amount": 4880.39,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20508",
+      "customer": "Globex",
+      "region": "Asia Pacific",
+      "date": "2026-12-05",
+      "amount": 8633.3,
+      "status": "In transit"
+    },
+    {
+      "id": "NW-20509",
+      "customer": "Gringotts",
+      "region": "Asia Pacific",
+      "date": "2026-12-05",
+      "amount": 2483.53,
+      "status": "Processing"
+    }
+  ]
+}

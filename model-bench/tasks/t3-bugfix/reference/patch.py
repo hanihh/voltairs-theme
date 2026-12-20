@@ -1,0 +1,11 @@
+import re,sys
+p=sys.argv[1]; s=open(p).read()
+s=s.replace("return self.start <= other.end and other.start <= self.end","return self.start < other.end and other.start < self.end")
+s=s.replace("bookings: list[Booking] = []):","bookings: list[Booking] | None = None):").replace("self.bookings = bookings","self.bookings = list(bookings) if bookings is not None else []")
+s=s.replace("while current.date() < until:","while current.date() <= until:")
+s=s.replace("""        offset = datetime.combine(day, time(0), tzinfo=timezone.utc).astimezone(self.tz).utcoffset()
+        fixed = timezone(offset)
+        start = datetime.combine(day, time(open_hour), tzinfo=fixed)
+        close = datetime.combine(day, time(close_hour), tzinfo=fixed)""","""        start = datetime.combine(day, time(open_hour), tzinfo=self.tz).astimezone(timezone.utc)
+        close = datetime.combine(day, time(close_hour), tzinfo=self.tz).astimezone(timezone.utc)""")
+open(p,'w').write(s)
