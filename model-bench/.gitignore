@@ -3,3 +3,4 @@ skills/src/
 skills/vendor/
 arena/dist/
 logs/
+__pycache__/
